@@ -1,0 +1,102 @@
+/* The build manifest contains only first-party, content-verified game assets. */
+'use strict';
+importScripts('./exhibit/expedition-pack.js');
+
+const game = new URL('./', self.location.href);
+const root = new URL('exhibit/', game);
+const prefix = 'btm-expedition:' + root.pathname + ':';
+const cacheName = prefix + self.ExpeditionPack.version;
+const files = new Map(self.ExpeditionPack.assets.map(([path, hash]) => [new URL(path, root).href, hash]));
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const existed = await caches.has(cacheName);
+      const cache = await caches.open(cacheName);
+      const remaining = files.entries();
+      const workers = Array.from({ length: 6 }, async () => {
+        for (const [url, hash] of remaining) {
+          const response = await fetch(
+            new Request(url, { cache: 'reload', integrity: hash, priority: 'low' }),
+          );
+          if (!response.ok) throw new Error('Cannot prepare the expedition for offline play');
+          await cache.put(url, response);
+        }
+      });
+      const results = await Promise.allSettled(workers);
+      if (results.some((result) => result.status === 'rejected')) {
+        if (!existed) await caches.delete(cacheName);
+        throw new Error('Incomplete expedition installation');
+      }
+      // Let tabs using the previous release finish with its matching code and audio.
+    })(),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(
+        names
+          .filter((name) => name.startsWith(prefix) && name !== cacheName)
+          .map((name) => caches.delete(name)),
+      );
+      await self.clients.claim();
+    })(),
+  );
+});
+
+async function mediaRange(response, range) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+  // A full 200 response is valid when a server does not process a multirange.
+  if (!match || (!match[1] && !match[2])) return response;
+  const blob = await response.blob();
+  const size = blob.size;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  }
+  return new Response(blob.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') || 'application/octet-stream',
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(end - start + 1),
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+    },
+  });
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== root.origin) return;
+  const entry = new URL('index.html', root);
+  const workshop = new URL('workshop.html', root);
+  const isEntry =
+    request.mode === 'navigate' && (url.pathname === root.pathname || url.pathname === entry.pathname);
+  const isRedirect =
+    request.mode === 'navigate' &&
+    (url.pathname === game.pathname || url.pathname === game.pathname + 'index.html');
+  const assetUrl =
+    request.mode === 'navigate' && url.pathname === workshop.pathname
+      ? workshop.href
+      : isEntry
+        ? entry.href
+        : isRedirect
+          ? new URL('index.html', game).href
+          : url.href;
+  if (!files.has(assetUrl)) return;
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(cacheName);
+      const response = await cache.match(assetUrl);
+      if (!response) return fetch(request);
+      const range = request.headers.get('Range');
+      return range ? mediaRange(response, range) : response;
+    })(),
+  );
+});

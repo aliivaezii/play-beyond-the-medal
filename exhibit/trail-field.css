@@ -1,0 +1,581 @@
+.tf-field {
+  --field-ink: #183e40;
+  --field-paper: #fff6db;
+  --field-green: #146c65;
+  --field-gold: #ffca52;
+  container-type: inline-size;
+  color: var(--field-ink);
+  width: min(100%, 990px);
+  margin: 0 auto;
+  padding: 3px 0 8px;
+  font-weight: 800;
+}
+
+.tf-intro,
+.tf-intro h2,
+.tf-score,
+.tf-actions > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1cqw, 12px);
+}
+
+.tf-intro {
+  justify-content: flex-start;
+  margin: 0 0 12px;
+}
+
+.tf-intro h2 {
+  margin: 0;
+  font-size: clamp(19px, 3.4cqw, 31px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.tf-intro h2 svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.tf-model {
+  font-size: clamp(12px, 2cqw, 15px);
+  color: #fff8df;
+  background: var(--field-green);
+  border-radius: 9px;
+  padding: 5px 10px;
+}
+
+.tf-score {
+  margin-left: auto;
+  background-color: var(--field-paper);
+  border: 2px solid currentColor;
+  border-radius: 16px;
+  padding: 4px 11px;
+  box-shadow: 0 3px var(--field-ink);
+  font-size: clamp(14px, 2.45cqw, 19px);
+}
+
+.tf-score svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.tf-score strong,
+.tf-score b {
+  text-align: center;
+  font-size: 1.25em;
+  line-height: 1.25;
+  min-width: 1em;
+}
+
+.tf-score strong {
+  color: var(--field-green);
+}
+
+.tf-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tf-stage {
+  grid-area: 1 / 1;
+  position: relative;
+  box-shadow: 0 5px 0 #183e40;
+  border: 3px solid currentColor;
+  border-radius: clamp(15px, 3cqw, 27px);
+  isolation: isolate;
+  overflow: hidden;
+  line-height: 1;
+  background: #ecb757;
+}
+
+.tf-scene {
+  display: block;
+  width: 100%;
+}
+
+/* A clipping can be inspected without losing a setting or a harvest result.
+   The short crop shows the team of horses. The album shows the full image. */
+.tf-ad {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  z-index: 1;
+  position: relative;
+  width: 19.5cqw;
+  margin: 1.8cqw 0 0 2cqw;
+  padding: 5px;
+  background: #fff5d8;
+  border: 2px solid #774925;
+  color: #5e391e;
+  box-shadow:
+    0 3px 0 #875733,
+    0 6px 12px #20301c40;
+  border-radius: 6px;
+  rotate: -3deg;
+  transition:
+    rotate 220ms ease,
+    transform 220ms ease;
+}
+.tf-ad:hover,
+.tf-ad:focus-visible {
+  rotate: 0deg;
+  transform: translateY(-2px);
+}
+.tf-ad img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.45;
+  object-fit: cover;
+  object-position: center 45%;
+  border: 1px solid #ba9966;
+  border-radius: 2px;
+}
+.tf-ad i {
+  position: absolute;
+  right: -10px;
+  top: -9px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--field-ink);
+  background: var(--field-gold);
+  border-radius: 50%;
+  border: 2px solid var(--field-ink);
+  box-shadow: 0 2px var(--field-ink);
+}
+.tf-ad span {
+  display: block;
+  line-height: 1.15;
+  font-size: clamp(14px, 1.65cqw, 17px);
+  padding: 5px 0 2px;
+}
+.tf-ad small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tf-discovery .tf-ad small,
+.tf-field[data-phase='jam'] .tf-ad small,
+.tf-field[data-phase='drive'] .tf-ad small,
+.tf-ad strong {
+  display: none;
+}
+.tf-discovery .tf-ad {
+  rotate: -1deg;
+}
+.tf-discovery .tf-ad strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--field-green);
+  animation: tf-ink 280ms ease-out;
+}
+@keyframes tf-ink {
+  from {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+}
+@container (min-width: 840px) {
+  .tf-field[data-phase='jam'] .tf-ad,
+  .tf-field[data-phase='drive'] .tf-ad {
+    transform-origin: top left;
+    scale: 0.8;
+  }
+}
+
+.tf-sails {
+  animation: tf-spin 22s linear infinite;
+}
+@keyframes tf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tf-cut {
+  transition: transform 0.28s cubic-bezier(0.27, 1.8, 0.5, 1);
+}
+.tf-low .tf-cut {
+  transform: translateY(28px);
+}
+.tf-dew {
+  transition: opacity 0.25s ease;
+}
+.tf-dry .tf-dew {
+  opacity: 0;
+}
+
+.tf-field[data-phase='drive'] .tf-machine {
+  animation: tf-bump 0.15s alternate infinite ease-in-out;
+}
+@keyframes tf-bump {
+  to {
+    transform: translateY(-2.2px);
+  }
+}
+
+.tf-field[data-phase='jam'] .tf-machine {
+  animation: tf-jolt 0.34s;
+}
+@keyframes tf-jolt {
+  30% {
+    transform: translateX(5px) rotate(4deg);
+  }
+  65% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+}
+
+.tf-flakes {
+  display: none;
+}
+.tf-field[data-phase='drive'] .tf-flakes {
+  display: inline;
+}
+.tf-flakes path {
+  animation: tf-spray 0.65s var(--delay) ease-out infinite;
+}
+@keyframes tf-spray {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+.tf-field .tf-wheel {
+  position: absolute;
+  top: 73.06%;
+  min-width: 52px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  color: var(--field-ink);
+  border: 5px solid #fffbd9;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px #f46939,
+    0 0 0 7px var(--field-ink),
+    inset 0 0 26px 8px #fff875;
+  background: transparent;
+  touch-action: manipulation;
+  animation: tf-light 0.85s alternate infinite;
+}
+
+.tf-wheel[hidden],
+.tf-flag[hidden] {
+  display: none;
+}
+
+.tf-wheel span,
+.tf-flag {
+  position: absolute;
+  border-radius: 14px;
+  color: var(--field-ink);
+  border: 3px solid var(--field-ink);
+  background: var(--field-gold);
+  font-weight: 900;
+  font-size: clamp(14px, 3cqw, 22px);
+  padding: 0.5em 0.8em;
+  box-shadow: 0 4px var(--field-ink);
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.tf-wheel span {
+  left: 50%;
+  bottom: calc(100% + 24px);
+  transform: translateX(-50%);
+}
+
+.tf-wheel span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 3px solid var(--field-ink);
+  border-top: 0;
+  border-left: 0;
+  width: 15px;
+  height: 15px;
+  background: var(--field-gold);
+}
+
+@keyframes tf-light {
+  to {
+    box-shadow:
+      0 0 0 6px #f46939,
+      0 0 0 8px var(--field-ink),
+      inset 0 0 30px 15px #fff875,
+      0 0 20px 11px #fffa77;
+  }
+}
+
+.tf-flag {
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%) rotate(-2deg);
+  animation: tf-boing 0.35s cubic-bezier(0.17, 1.8, 0.33, 0.94);
+}
+
+@keyframes tf-boing {
+  from {
+    transform: translateX(-50%) scale(0.6);
+  }
+}
+
+.tf-actions {
+  width: min(100%, 805px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) 0.72fr;
+  gap: clamp(7px, 1.6cqw, 16px);
+  margin: 19px auto 0;
+}
+
+.tf-actions > * {
+  min-height: 61px;
+  font-size: clamp(15px, 2.5cqw, 19px);
+  color: var(--field-ink);
+  font-weight: 850;
+  line-height: 1.08;
+  padding: 6px 9px;
+}
+
+.tf-actions svg {
+  width: 1.8em;
+  height: 1.8em;
+  flex: none;
+}
+
+.tf-actions .tf-setting {
+  border-radius: 16px;
+  background-color: var(--field-paper);
+  border: 2px solid currentColor;
+  box-shadow: 0 4px var(--field-ink);
+}
+
+.tf-setting[aria-pressed='true'] {
+  background-color: #bce9c7;
+}
+
+.tf-setting[data-field='blade'][aria-pressed='true'] svg,
+.tf-low .tf-current:first-child svg {
+  transform: scaleY(-1);
+}
+
+.tf-switch {
+  position: relative;
+  border-radius: 99px;
+  width: 2.15em;
+  height: 1.15em;
+  border: 2px solid var(--field-ink);
+  background-color: #ecd8ab;
+  flex: none;
+}
+
+.tf-switch::after {
+  content: '';
+  width: 0.66em;
+  height: 0.66em;
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0.11em;
+  background-color: var(--field-ink);
+  transition: left 0.18s ease;
+}
+
+.tf-setting[aria-pressed='true'] .tf-switch {
+  background-color: var(--field-green);
+}
+.tf-setting[aria-pressed='true'] .tf-switch::after {
+  background-color: white;
+  left: 1em;
+}
+
+.tf-actions [data-field='go'] {
+  font-size: clamp(19px, 3.3cqw, 25px);
+}
+.tf-actions [data-field='go'] svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.tf-actions .tf-current {
+  background-color: #fff6dbad;
+  border-radius: 16px;
+}
+.tf-actions .tf-difference {
+  font-size: clamp(14px, 2.1cqw, 18px);
+}
+
+/* Keep the machine in place through a run and when a jam brings the guide back. */
+.tf-meter {
+  display: none;
+}
+.tf-field[data-phase='drive'] .tf-meter {
+  position: absolute;
+  top: 8%;
+  width: 44%;
+  left: 28%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+}
+.tf-meter svg {
+  width: 31px;
+  height: 31px;
+}
+.tf-meter svg:last-child {
+  transform: scaleX(-1);
+}
+.tf-meter > div {
+  width: min(60%, 450px);
+  height: 22px;
+  border: 3px solid var(--field-ink);
+  background: var(--field-paper);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.tf-meter i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(120deg, #ed953b 0 8px, #ffca52 8px 18px);
+  transform-origin: left center;
+}
+
+@container (max-width: 839px) {
+  .tf-ad {
+    grid-area: 3 / 1;
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: clamp(8px, 2cqw, 15px);
+    width: min(100%, 460px);
+    margin: 22px 0 0;
+    padding: 6px;
+    rotate: 0deg;
+    text-align: left;
+  }
+  .tf-discovery .tf-ad {
+    rotate: 0deg;
+  }
+  .tf-ad img {
+    width: clamp(96px, 33%, 160px);
+    aspect-ratio: 1.75;
+    flex: none;
+  }
+  .tf-ad span {
+    flex: 1;
+    padding: 2px 0;
+    font-size: clamp(14px, 3.9cqw, 17px);
+  }
+  .tf-ad i {
+    position: static;
+    flex: none;
+    margin-right: 3px;
+  }
+  .tf-ad small,
+  .tf-field[data-phase='drive'] .tf-ad small,
+  .tf-field[data-phase='jam'] .tf-ad small {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .tf-discovery .tf-ad small {
+    display: none;
+  }
+  .tf-discovery .tf-ad strong {
+    font-size: clamp(13px, 3.5cqw, 15px);
+  }
+}
+
+@container (max-width: 665px) {
+  .tf-intro {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .tf-intro h2 {
+    justify-content: flex-start;
+  }
+  .tf-model {
+    grid-row: 2;
+    justify-self: start;
+    padding: 4px 7px;
+  }
+  .tf-score {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .tf-actions > * {
+    flex-direction: column;
+    padding: 6px 4px;
+    font-size: 14px;
+  }
+  .tf-actions svg {
+    width: 23px;
+    height: 23px;
+  }
+  .tf-setting[aria-pressed='true'] {
+    box-shadow:
+      0 4px var(--field-ink),
+      inset 0 0 0 2px var(--field-green);
+  }
+  .tf-switch,
+  .tf-actions .tf-difference svg {
+    display: none;
+  }
+  .tf-actions .tf-difference {
+    gap: 0;
+  }
+}
+
+@container (max-width: 365px) {
+  .tf-intro h2 svg,
+  .tf-score svg {
+    display: none;
+  }
+  .tf-score {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  .tf-intro h2 {
+    font-size: 16px;
+  }
+  .tf-actions > * {
+    font-size: 13px;
+  }
+  .tf-wheel span,
+  .tf-flag {
+    font-size: 13px;
+  }
+  .tf-actions [data-field='keep'] {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-field *,
+  .tf-field .tf-wheel,
+  .tf-field[data-phase] .tf-machine {
+    animation: none;
+    transition: none;
+  }
+  .tf-field[data-phase='drive'] .tf-flakes {
+    display: none;
+  }
+}

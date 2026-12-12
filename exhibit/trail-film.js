@@ -1,0 +1,205 @@
+/* The same shot list drives the MP4, readable story and source links. */
+(() => {
+  const T = window.Trail;
+  const stills = [
+    'art/history/palace-1851.jpg',
+    'art/history/transept-1851.jpg',
+    '../assets/hussey.jpg',
+    '../assets/jury232.jpg',
+    'art/pusey.webp',
+    '../assets/hussey_statement_p48.png',
+    'art/thompson-chain.webp',
+    '../assets/hussey.jpg',
+    'art/hussey-signature.webp',
+    '../assets/hussey_statement_p48.png',
+    'art/history/transept-1851.jpg',
+    'art/trail-pose-0.webp',
+    '../hussey-room/assets/crystal-palace.webp',
+  ];
+  T.film = ({ root, run, state: s, t, lang, text, icon, go, onLeave, muted, celebrate, say }) => {
+    const $ = (q) => root.querySelector(q),
+      reel = T.reel,
+      wall = run.done.wall;
+    let live = true,
+      frame = -1;
+    const timeLabel = (sec) => Math.floor(sec / 60) + ':' + String(Math.floor(sec) % 60).padStart(2, '0');
+    const locate = (time) =>
+      Math.max(
+        0,
+        reel.findLastIndex(([start]) => start <= time),
+      );
+    const key = (i) => 'film-' + reel[i][1];
+    const label = (i) => reel[i][lang === 'en' ? 3 : 4];
+    const source = () => go('album', reel[frame][1] === 'change' && wall.added ? wall.added : reel[frame][2]);
+    function finish() {
+      if (!live) return;
+      go('coda');
+    }
+    const controls = `<div class="film-actions">
+      <button id="film-source" title="${text('film-source')}">${icon('book')} <span></span></button>
+      <button id="film-mode">${icon(s.reading ? 'play' : 'captions')} ${s.reading ? t('Watch film', 'Guarda il film') : t('Read story', 'Leggi la storia')}</button>
+      <button id="film-skip">${t('My front page', 'Prima pagina')} ${icon('arrow')}</button>
+    </div>`;
+    const changeMode = () => {
+      s.reading = !s.reading;
+      go('film');
+    };
+    const actions = () => {
+      $('#film-skip').onclick = () => {
+        go('front');
+        celebrate();
+      };
+      $('#film-source').onclick = source;
+      $('#film-mode').onclick = changeMode;
+    };
+    if (s.reading) {
+      // A child can turn each page by hand, with narration on demand.
+      root.innerHTML = `<section class="cinema story-mode">
+        <article class="film-leaf">
+          <button id="film-still" aria-label="${text('film-source')}"><img alt=""></button>
+          <div><small></small><p aria-live="polite"></p>
+          <div class="story-steps">
+          <button id="film-prev" aria-label="${t('Previous', 'Indietro')}">${icon('arrow')}</button>
+          <button id="film-listen">${icon('speak')} ${t('Listen', 'Ascolta')}</button>
+          <button id="film-next" aria-label="${t('Next', 'Avanti')}">${icon('arrow')}</button>
+          </div></div>
+        </article>${controls}</section>`;
+      actions();
+      $('#film-still').onclick = source;
+      $('#film-listen').onclick = () => say(key(frame));
+      $('#film-prev').onclick = () => leaf(frame - 1);
+      $('#film-next').onclick = () => (frame === reel.length - 1 ? finish() : leaf(frame + 1));
+      function leaf(i) {
+        say([]);
+        frame = i;
+        s.time = reel[frame][0];
+        s.paused = false;
+        $('#film-still img').src = stills[i];
+        $('.film-leaf small').textContent =
+          `${i + 1} / ${reel.length}   ·   ${T.lines[key(i)].speaker === 'niko' ? 'Niko' : 'Mira'}`;
+        $('.film-leaf p').textContent = text(key(i));
+        $('#film-prev').disabled = i === 0;
+        $('#film-source span').textContent = label(i);
+      }
+      leaf(locate(s.time || 0));
+      onLeave(() => {
+        live = false;
+      });
+      return;
+    }
+    const paused = t('Pause', 'Pausa'),
+      play = t('Play', 'Riproduci');
+    root.innerHTML = `<section class="cinema">
+      <div class="screen-crop"><div class="film-screen">
+        <video playsinline preload="auto" aria-label="${t('The story behind the medal', 'La storia della medaglia')}"></video>
+        <div class="film-cards" hidden aria-hidden="true">${wall.cards.map((k) => `<img src="art/prop-${k}.webp" alt="">`).join('')}</div>
+        <button id="film-play" hidden aria-label="${play}">${icon('play')}</button>
+      </div></div>
+      <div class="phone-subtitles"><strong></strong> <span></span></div>
+      <div class="film-bar">
+        <button id="film-toggle" aria-label="${paused}">${icon('pause')}</button>
+        <button id="film-restart" aria-label="${t('Start over', 'Da capo')}">${icon('replay')}</button>
+        <button id="film-sound" aria-label="${t('Film sound', 'Audio del film')}" aria-pressed="${!muted}">${icon(muted ? 'ear' : 'speak')}</button>
+        <input id="film-time" type="range" min="0" max="${T.reelLength}" step=".1" value="0" aria-label="${t('Film position', 'Posizione nel film')}">
+        <time></time>
+        <button id="film-full" aria-label="${t('Full screen', 'Schermo intero')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
+      </div>${controls}
+    </section>`;
+    const video = $('video'),
+      panel = $('.cinema'),
+      range = $('#film-time'),
+      overlay = $('.film-cards');
+    actions();
+    function sync(time) {
+      const i = locate(time);
+      if (i !== frame) {
+        frame = i;
+        $('#film-source span').textContent = label(i);
+        $('.phone-subtitles strong').textContent = T.lines[key(i)].speaker === 'niko' ? 'Niko' : 'Mira';
+        $('.phone-subtitles span').textContent = text(key(i));
+      }
+      overlay.hidden = time < 75 || time >= 79;
+      range.value = time;
+      $('time').textContent = timeLabel(time) + ' / ' + timeLabel(T.reelLength);
+    }
+    const status = () => {
+      if (!live) return;
+      $('#film-toggle').setAttribute('aria-label', video.paused ? play : paused);
+      $('#film-toggle').innerHTML = icon(video.paused ? 'play' : 'pause');
+      $('#film-play').hidden = !video.paused;
+    };
+    const start = () => video.play().catch(status);
+    const toggle = () => (video.paused ? start() : video.pause());
+    const jump = (n) => {
+      s.time = n;
+      video.currentTime = n;
+      sync(n);
+    };
+    $('#film-play').onclick = start;
+    $('#film-toggle').onclick = toggle;
+    $('#film-restart').onclick = () => {
+      jump(0);
+      start();
+    };
+    $('#film-sound').onclick = () => document.querySelector('#hud [data-nav=audio]').click();
+    video.onvolumechange = () => {
+      if (!live) return;
+      $('#film-sound').innerHTML = icon(video.muted ? 'ear' : 'speak');
+      $('#film-sound').setAttribute('aria-pressed', String(!video.muted));
+    };
+    video.onclick = toggle;
+    range.oninput = () => jump(Number(range.value));
+    const expand = $('#film-full');
+    const fullscreen = () => {
+      const wide = document.fullscreenElement === panel || panel.classList.contains('projector');
+      expand.setAttribute('aria-pressed', String(wide));
+      expand.setAttribute(
+        'aria-label',
+        wide ? t('Exit full screen', 'Esci da schermo intero') : t('Full screen', 'Schermo intero'),
+      );
+    };
+    document.addEventListener('fullscreenchange', fullscreen);
+    expand.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (panel.classList.contains('projector')) panel.classList.remove('projector');
+        else if (panel.requestFullscreen) await panel.requestFullscreen();
+        else panel.classList.add('projector');
+      } catch {
+        // A classroom browser may refuse system fullscreen. Keep the controls
+        // and the personal newspaper on screen in the available viewport.
+        if (live && !document.fullscreenElement) panel.classList.add('projector');
+      }
+      fullscreen();
+    };
+    const visibility = () => {
+      if (document.hidden) video.pause();
+    };
+    document.addEventListener('visibilitychange', visibility);
+    video.onplay = video.onpause = status;
+    video.ontimeupdate = () => {
+      if (live && video.readyState) sync(video.currentTime);
+    };
+    video.onended = finish;
+    video.onerror = () => {
+      if (live) changeMode();
+    };
+    video.muted = muted;
+    video.src = 'film/history-' + lang + '.mp4';
+    if (s.time) video.currentTime = s.time;
+    sync(s.time || 0);
+    if (!s.paused) start();
+    else status();
+    onLeave(() => {
+      live = false;
+      document.removeEventListener('visibilitychange', visibility);
+      document.removeEventListener('fullscreenchange', fullscreen);
+      if (video.readyState) s.time = video.currentTime;
+      s.paused = video.paused;
+      video.onpause = video.onplay = video.ontimeupdate = video.onerror = video.onended = null;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+  };
+})();

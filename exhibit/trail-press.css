@@ -1,0 +1,537 @@
+.jp {
+  width: min(100%, 900px);
+  margin: auto;
+}
+.jp-top,
+.jp-route,
+.jp-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.jp-top {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.jp h2,
+.jp-sheet h2 {
+  margin: 0;
+  line-height: 1.04;
+  font-size: clamp(23px, 3vw, 34px);
+  letter-spacing: -0.04em;
+}
+.jp-top button {
+  min-width: 102px;
+}
+.jp-desk {
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow:
+    0 6px var(--ink),
+    inset 0 0 25px #321701;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  padding: 28px;
+  background:
+    linear-gradient(90deg, #4f250452, #4f25042b),
+    url(art/archive-desk.webp) center/cover;
+}
+.jp-box,
+.jp-engine {
+  background: linear-gradient(125deg, #2c6560, #103737 60%);
+  border: 4px solid #e6a845;
+  box-shadow:
+    0 0 0 3px #502711,
+    0 6px #60320f,
+    0 12px 22px #29120dd1,
+    inset 0 0 0 3px #663510;
+  border-radius: 26px;
+  padding: 17px;
+}
+.jp-box {
+  width: 53%;
+  max-width: 455px;
+}
+.jp-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #0e292b;
+  border-radius: 15px;
+  box-shadow: 0 0 0 2px #af863c;
+}
+.jp-track button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #467774, #184344);
+  box-shadow:
+    inset 0 0 0 2px #0d2b2c,
+    inset 0 4px #679890,
+    inset 0 -5px #112f30;
+}
+.jp-track button:not(:disabled):hover {
+  background: #366c6a;
+}
+.jp-track .jp-next {
+  background: linear-gradient(130deg, #528a7c, #20645f);
+  outline: 3px solid #ffd36d;
+  z-index: 1;
+}
+.jp-track button:after {
+  content: '';
+  position: absolute;
+  right: 9%;
+  bottom: 9%;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c59b56;
+  box-shadow:
+    inset -2px -2px #76522b,
+    0 2px 3px #0c3031;
+}
+.jp-track .jp-on:after {
+  background: #ffffab;
+  box-shadow: 0 0 8px #fbc348;
+}
+.jp-track svg {
+  width: 100%;
+  fill: none;
+}
+.jp-track g {
+  transform-origin: 50% 50%;
+  transition: transform 0.28s cubic-bezier(0.27, 0.53, 0.44, 1.3);
+}
+.jp-channel {
+  stroke: #092726;
+  stroke-width: 25;
+}
+.jp-rail {
+  stroke: #b88c57;
+  stroke-width: 16;
+}
+.jp-news {
+  stroke: #68411e;
+  stroke-width: 10;
+}
+.jp-on .jp-rail {
+  stroke: #ffe089;
+}
+.jp-on .jp-news {
+  stroke: #fff4ab;
+  stroke-width: 8;
+  stroke-dasharray: 6 6;
+  animation: travel 0.9s linear infinite;
+  filter: drop-shadow(0 0 4px #ffc100);
+}
+.jp-guide {
+  display: none;
+  stroke: #ffea84;
+  stroke-width: 5;
+  stroke-dasharray: 1 10;
+  stroke-linecap: round;
+}
+.jp-power .jp-guide {
+  display: block;
+}
+.jp-track small {
+  position: absolute;
+  top: 6%;
+  font-size: clamp(10px, 1.3vw, 15px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  padding: 4px 6px;
+  background: #ffe8a6;
+  border-radius: 12px;
+  color: #522e1d;
+  font-weight: 900;
+}
+.jp-route {
+  font-weight: bold;
+  font-size: 22px;
+  color: var(--gold);
+  margin-top: 12px;
+}
+.jp-route i {
+  background: var(--cream);
+  padding: 4px;
+  border-radius: 12px;
+  color: var(--ink);
+  display: flex;
+}
+.jp-engine {
+  width: 32%;
+  padding: 20px 10px 24px;
+  text-align: center;
+  position: relative;
+}
+.jp-gears {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(42px, 6.6vw, 84px);
+  height: 1.1em;
+  color: #d8953c;
+  filter: drop-shadow(0 4px 0 #502711);
+}
+.jp-gears .ico {
+  fill: #8c561c;
+  stroke: #ffc768;
+  stroke-width: 1;
+}
+.jp-gears .ico + svg {
+  width: 0.81em;
+  height: 0.81em;
+  margin-left: -0.1em;
+  align-self: start;
+}
+.jp-ready svg.ico:first-child {
+  animation: roll 6s linear infinite;
+}
+.jp-ready .jp-gears svg + svg {
+  animation: roll 4s linear infinite reverse;
+}
+.jp-letter {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(14px, 2vw, 24px);
+  width: 84%;
+  margin: 12px auto -4px;
+  padding-top: 5px;
+  background: var(--cream);
+  border-radius: 3px;
+  box-shadow: 0 3px 6px #0006;
+  transition: transform 0.4s;
+}
+.jp-ready .jp-letter {
+  transform: translateY(-8px);
+}
+.jp-roller {
+  width: 97%;
+  height: 28px;
+  margin: auto;
+  background: linear-gradient(#c68c36, #fff3a7 26%, #c97c22 60%, #6a3613);
+  border: 3px solid #542306;
+  border-radius: 9px;
+  position: relative;
+}
+.jp-engine button {
+  margin-top: 18px;
+}
+.jp-engine button:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+.jp-engine button .ico {
+  rotate: 90deg;
+}
+.jp-progress {
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 750;
+  margin: 20px auto 0;
+}
+.jp-progress strong {
+  padding: 5px 13px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 20px;
+}
+.jp-sheet {
+  width: min(100%, 914px);
+  margin: auto;
+  padding: clamp(13px, 2vw, 24px);
+  animation: jp-paper 0.44s ease-out;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.22;
+  font-weight: 650;
+}
+.jp-sheet h2 {
+  font:
+    400 clamp(24px, 2.5vw, 33px)/1.14 Gloock,
+    serif;
+  margin: 0 0 16px;
+  text-align: center;
+  text-wrap: balance;
+  outline: none;
+}
+.jp-sheet p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.jp-sheet p.voicing,
+.jp-sheet h2.voicing {
+  color: #983d19;
+}
+.jp-case,
+.jp-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.jp-case {
+  padding: 8px 14px 12px;
+  align-items: center;
+  background: #dce6cd;
+  border-radius: 14px;
+}
+.jp-account,
+.jp-byline,
+.jp-actions,
+.jp-source,
+#jp-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jp-account > img {
+  width: clamp(54px, 6vw, 75px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff4d3;
+  box-shadow: 0 0 0 2px #866133;
+}
+.jp-source {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  color: #085950;
+  font-weight: 900;
+  gap: 6px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 10px;
+}
+.jp-account .jp-source {
+  margin: -4px 0;
+}
+.jp-byline {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 17px 0 10px;
+  color: #754724;
+  font-weight: 850;
+  gap: 4px;
+}
+.jp-byline small,
+#jp-hint {
+  font-size: clamp(14px, 1.2vw, 16px);
+}
+#jp-hint {
+  color: var(--teal);
+  gap: 4px;
+}
+.jp-clue {
+  background: #fffcf0;
+  border: 1.5px solid #cfac6b;
+  box-shadow: 0 3px #d9b477;
+  border-radius: 13px;
+  padding: 12px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jp-actions {
+  margin-top: auto;
+}
+.jp-actions .jp-source {
+  background: #f0e5c4;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px var(--ink);
+  font-size: 18px;
+}
+.jp-actions .primary {
+  flex: 1;
+  padding-inline: 8px;
+  text-wrap: balance;
+}
+.jp-zoom {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--jp-ratio);
+  min-height: 44px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e7c68b;
+  box-shadow: 0 0 0 1px #885b3066;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.jp-zoom > * {
+  pointer-events: none;
+}
+.jp-print {
+  position: absolute;
+  inset: 50% 0 auto;
+  aspect-ratio: var(--jp-ratio);
+  translate: 0 -50%;
+  transform-origin: var(--jp-focus, 35%) 50%;
+  transition: transform 0.24s ease-out;
+}
+.jp-print img {
+  position: absolute;
+  max-width: none;
+}
+.jp-print i {
+  position: absolute;
+  background: #ffdc52ce;
+  mix-blend-mode: multiply;
+  border-radius: 5px 1px 5px 2px;
+  box-shadow: inset 0 -2px #c46b05a6;
+}
+.jp-loupe {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+  border-radius: 50%;
+  color: var(--ink);
+  border: 2px solid;
+  background: #ffecab;
+  box-shadow: 0 2px 3px #54341680;
+}
+.jp-zoom[aria-pressed='true'] {
+  cursor: zoom-out;
+  box-shadow: 0 0 0 2px var(--teal);
+}
+.jp-zoom[aria-pressed='true'] .jp-print {
+  transform: scale(1.42);
+}
+.jp-zoom[aria-pressed='true'] .jp-loupe {
+  visibility: hidden;
+}
+.jp-moving .jp-print {
+  transition: none;
+}
+@keyframes jp-paper {
+  from {
+    transform: translateY(15px) rotate(4deg);
+    opacity: 0;
+  }
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 680px) {
+  .jp-desk {
+    flex-direction: column;
+    padding: 17px 8px;
+    gap: 16px;
+  }
+  .jp-box {
+    width: min(96%, 380px);
+    padding: 10px;
+  }
+  .jp-track small {
+    font-size: clamp(10px, 3.2vw, 13px);
+  }
+  .jp-route {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .jp-engine {
+    display: flex;
+    width: min(96%, 380px);
+    padding: 8px 8px 12px;
+    align-items: center;
+    justify-content: space-around;
+    gap: 5px;
+  }
+  .jp-gears {
+    font-size: clamp(24px, 8vw, 40px);
+  }
+  .jp-letter {
+    height: 42px;
+    width: auto;
+    margin: 0;
+    padding: 4px 7px;
+    font-size: 15px;
+  }
+  .jp-letter .ico,
+  .jp-roller {
+    display: none;
+  }
+  .jp-engine button {
+    margin: 0;
+  }
+}
+@media (max-width: 630px) {
+  .jp-sheet h2 {
+    margin: 0 0 8px;
+  }
+  .jp-sheet {
+    padding: 10px 11px 12px;
+    font-size: 15px;
+  }
+  .jp-zoom {
+    max-height: 46px;
+  }
+  .jp-loupe {
+    width: 26px;
+    height: 26px;
+    right: 3px;
+    top: 3px;
+    font-size: 12px;
+  }
+  .jp-case,
+  .jp-evidence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .jp-case {
+    gap: 8px;
+    padding: 4px 10px 10px;
+  }
+  .jp-clue {
+    padding: 8px 10px 12px;
+    gap: 7px;
+  }
+  .jp-byline {
+    margin: 9px 0 6px;
+    justify-content: center;
+    column-gap: 12px;
+  }
+  .jp-actions .primary {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+}
+@media (min-width: 451px) and (max-width: 630px) {
+  .jp-zoom {
+    max-height: 65px;
+  }
+}
+.jp-route .voicing {
+  color: var(--ink);
+  background: var(--gold);
+  transform: scale(1.13) rotate(-6deg);
+  box-shadow: 0 0 16px #fbc348;
+}
+@media (min-width: 761px) and (max-height: 765px) {
+  .jp-desk {
+    padding-block: 17px;
+  }
+}
