@@ -1,18 +1,18 @@
-/* The four sparks mark specific words on scans. All overlays and reactions
+/* Four clues are aligned to words and dates on the original scans. All overlays and reactions
    belong to the game. The two authors do not speak for the workers. */
 (function () {
   'use strict';
   const { line } = window.Trail;
   line(
     'archive-start',
-    'Drag the lens across the pages to catch four sparks. Tap the star for help!',
-    'Trascina la lente sulle pagine per catturare quattro scintille. Tocca la stella per un aiuto!',
+    'Drag the handle to search each page. Find two words and two dates. Tap the star for a hint!',
+    'Trascina il manico della lente su ogni pagina. Cerca due parole e due date. Tocca la stella per un aiuto!',
     'mira',
   );
   line(
     'archive-power',
-    'Archivist power! Your lens pulls in sparks from farther away.',
-    'Potere da archivista! La tua lente attira le scintille da più lontano.',
+    'Archivist power! Your lens spots clues from farther away.',
+    'Potere da archivista! La tua lente trova gli indizi da più lontano.',
     'niko',
   );
   line(
@@ -104,10 +104,9 @@
     const found = (state.found ||= []);
     const need = () => ids.filter((id) => !found.includes(id));
     const burst = '<i class="ar-fizz" aria-hidden="true"></i>'.repeat(6);
-    let focusX = 0.44,
-      focusY = 0.24,
-      pointer = null,
-      snapped = null;
+    let focusX = 0.77, focusY = 0.24;
+    let drag, frame, rect, centres, radius, diameter, reach, timer, fieldHeight;
+    const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 
     function cropStyle(scan, crop, prefix) {
       const [, width, , , , , dx, dy, mark] = scan;
@@ -129,7 +128,7 @@
       const { label, portrait, scan, stamp, compact } = notes[id];
       const geometry = cropStyle(scan, scan.slice(2, 6), 'large') + cropStyle(scan, compact, 'small');
       const button = !zoom
-        ? `<button type="button" class="ar-spark" data-spark="${id}" aria-label="${t('Search', 'Cerca')} · ${label}">${sparkle}${burst}</button>`
+        ? `<button type="button" class="ar-spark" data-spark="${id}" aria-label="${t('Search', 'Cerca')} · ${label}"></button>`
         : '';
       return `<div class="ar-slip ar-${id}" data-note="${id}">
         <div class="ar-tab">${portrait ? `<img alt="" src="${portrait}">` : ''}<span>${label}</span></div>
@@ -148,67 +147,100 @@
 
     root.innerHTML = `<section class="ar-room${magnet ? ' ar-magnet' : ''}">
       <div class="ar-top">
-        <h2>${t('Hunt the sparks', 'Caccia alle scintille')}</h2>
+        <h2>${t('Hidden clues', 'Indizi nascosti')}</h2>
         <div class="ar-count" aria-live="polite"></div>
         <button type="button" class="ar-help" data-voice="archive-help" data-archive-help>${sparkle}<span>${t('Hint', 'Aiuto')}</span></button>
       </div>
       <div class="ar-desk">
-        <div class="ar-field" tabindex="0" role="group" aria-label="${t('Move the lens with the arrow keys or use Tab to find a spark.', 'Muovi la lente con le frecce o usa Tab per trovare una scintilla.')}">
+        <div class="ar-field" tabindex="0" role="group" aria-label="${t('Move the lens with the arrow keys or press Tab to search each page.', 'Muovi la lente con le frecce o usa Tab per cercare in ogni pagina.')}">
           ${pages()}
+          <div class="ar-rail" aria-hidden="true">${hand}${t('Slide to search', 'Scorri per cercare')}</div>
           <div class="ar-lens" aria-hidden="true">
-            <div class="ar-grip"></div>
+            <div class="ar-hinge"><div class="ar-grip"></div></div>
             <div class="ar-glass">${pages(true)}</div>
           </div>
         </div>
       </div>
+      <label class="ar-tools">
+        <span>${icon('search')}Zoom</span>
+        <input type="range" min="1.5" max="4" step="0.1" value="${innerWidth < 720 ? 2.5 : 2}" aria-label="${t('Lens zoom', 'Ingrandimento della lente')}">
+        <output></output>
+      </label>
     </section>`;
     const q = (s) => root.querySelector(s);
     const field = q('.ar-field'),
       glass = q('.ar-lens'),
       zoom = q('.ar-zoom');
-    const help = q('.ar-help');
+    const help = q('.ar-help'), paper = q('.ar-pages'), desk = q('.ar-desk');
+    const hinge = q('.ar-hinge'), grip = q('.ar-grip'), scale = q('.ar-tools input'), dial = q('.ar-tools output');
     const sparks = Object.fromEntries(ids.map((id) => [id, q(`[data-spark="${id}"]`)]));
-    let rect, radius, centres, timer;
 
     function markFound(id) {
       root.querySelectorAll(`[data-note="${id}"]`).forEach((note) => note.classList.add('ar-found'));
       sparks[id].disabled = true;
+      sparks[id].classList.remove('ar-hinted');
+      sparks[id].innerHTML = burst;
     }
     function score() {
       q('.ar-count').innerHTML =
         `<span aria-hidden="true">${ids.map((_, i) => `<i class="${i < found.length ? 'ar-lit' : ''}">${sparkle}</i>`).join('')}</span>${found.length} / 4`;
     }
     function measure() {
-      rect = field.getBoundingClientRect();
+      rect = paper.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       zoom.style.width = rect.width + 'px';
       zoom.style.height = rect.height + 'px';
-      centres = Object.fromEntries(
-        ids.map((id) => {
-          const r = sparks[id].getBoundingClientRect();
-          return [id, [r.left + r.width / 2 - rect.left, r.top + r.height / 2 - rect.top]];
-        }),
-      );
-      radius = glass.offsetWidth * (magnet ? 0.58 : 0.38);
-      if (snapped) position(...centres[snapped]);
-      else position(focusX * rect.width, focusY * rect.height);
+      centres = Object.fromEntries(ids.map((id) => {
+        const r = sparks[id].getBoundingClientRect();
+        return [id, [r.left + r.width / 2 - rect.left, r.top + r.height / 2 - rect.top]];
+      }));
+      fieldHeight = field.clientHeight;
+      diameter = glass.offsetWidth;
+      reach = diameter / 2 + 32;
+      radius = diameter * (magnet ? 0.36 : 0.24);
+      if (!drag) position(focusX * rect.width, focusY * rect.height);
     }
-    function position(x, y) {
-      focusX = Math.min(1, Math.max(0, x / rect.width));
-      focusY = Math.min(1, Math.max(0, y / rect.height));
-      const scale = snapped
-        ? Math.min(3.2, Math.max(1.25, (glass.offsetWidth * 0.72) / sparks[snapped].parentNode.offsetWidth))
-        : Math.max(1.82, 760 / rect.width);
-      glass.style.left = 100 * focusX + '%';
-      glass.style.top = 100 * focusY + '%';
-      zoom.style.transform = `scale(${scale}) translate(${-focusX * rect.width}px, ${-focusY * rect.height}px)`;
+
+    // The sample point is in page coordinates. The glass may move inward at
+    // an edge while still magnifying that exact point. A pivot keeps the wood
+    // under the finger even in the bottom corners of a narrow phone.
+    function position(x, y, finger) {
+      x = clamp(x, 0, rect.width);
+      y = clamp(y, 0, rect.height);
+      focusX = x / rect.width;
+      focusY = y / rect.height;
+      const rim = diameter / 2 + 3;
+      let cx = clamp(x, rim, rect.width - rim);
+      let cy = clamp(y, rim, fieldHeight - rim);
+      let dx = 0, dy = reach;
+      if (finger) {
+        cy = Math.max(rim - rect.top, finger.y - reach);
+        dy = finger.y - cy;
+        // At the extreme top of a scrolled screen make room beside the
+        // finger, instead of obscuring the glass or clipping its contents.
+        if (dy < reach) {
+          const side = finger.x < rect.width / 2 ? 1 : -1;
+          cx = clamp(finger.x + side * Math.sqrt(Math.max(0, reach ** 2 - dy ** 2)), rim, rect.width - rim);
+        }
+        dx = finger.x - cx;
+      } else if (cy + reach + 36 > fieldHeight) {
+        // Rest the handle sideways if there isn't room beneath the glass.
+        dy = (fieldHeight - cy - 14) * reach / (reach + 36);
+        dx = (cx < rect.width / 2 ? 1 : -1) * Math.sqrt(reach ** 2 - dy ** 2);
+      }
+      glass.style.transform = `translate3d(${cx - diameter / 2}px,${cy - diameter / 2}px,0)`;
+      hinge.style.transform = `rotate(${-Math.atan2(dx, dy)}rad)`;
+      grip.style.height = Math.hypot(dx, dy) - diameter / 2 + 37 + 'px';
+      zoom.style.transform = `scale(${scale.value}) translate3d(${-x}px,${-y}px,0)`;
+    }
+    function magnify() {
+      dial.value = Number(scale.value).toFixed(1) + '×';
+      position(focusX * rect.width, focusY * rect.height);
     }
     function capture(id) {
       if (found.includes(id)) return;
       found.push(id);
       save();
-      snapped = id;
-      position(...centres[id]);
       sfx('spark');
       markFound(id);
       score();
@@ -221,25 +253,25 @@
         timer = setTimeout(showWitnesses, 800);
       }
     }
-    function search(x, y) {
-      snapped = null;
-      position(x, y);
-      let nearest = null,
-        distance = Infinity;
+    function search(x, y, finger) {
+      position(x, y, finger);
+      let nearest, distance = radius;
       for (const id of need()) {
         const [cx, cy] = centres[id];
         const d = Math.hypot(x - cx, y - cy);
-        sparks[id].classList.toggle('ar-hot', d < radius * 2.2);
-        if (d < distance) {
+        if (d <= distance) {
           distance = d;
           nearest = id;
         }
       }
-      if (distance <= radius) capture(nearest);
+      if (nearest) capture(nearest);
     }
 
     function showWitnesses() {
       observer.disconnect();
+      cancelAnimationFrame(frame);
+      desk.classList.remove('ar-lift');
+      q('.ar-tools').remove();
       const focused = field.contains(document.activeElement) || document.activeElement === help;
       q('.ar-top h2').textContent = t('A missing voice', 'Una voce mancante');
       help.hidden = true;
@@ -303,6 +335,7 @@
     const observer = new ResizeObserver(measure);
     onLeave(() => {
       clearTimeout(timer);
+      cancelAnimationFrame(frame);
       observer.disconnect();
     });
     score();
@@ -313,34 +346,71 @@
     }
     found.forEach(markFound);
     measure();
-    observer.observe(field);
+    observer.observe(paper);
+    magnify();
+    scale.addEventListener('input', magnify);
     help.addEventListener('click', () => {
       const hint = need()[0];
       if (!hint) return;
       sfx('pop');
       sparks[hint].classList.add('ar-hinted');
+      sparks[hint].innerHTML = sparkle;
       say('archive-help');
     });
-    const trace = (e) => {
-      const { left, top } = field.getBoundingClientRect();
-      search(e.clientX - left, e.clientY - top);
-    };
+    function trace() {
+      frame = null;
+      if (!drag || !need().length) return;
+      const { x, y, handle } = drag;
+      search(x, handle ? y - reach : y, handle ? drag : null);
+    }
     field.addEventListener('pointerdown', (e) => {
-      if (!e.isPrimary || e.button !== 0 || !need().length) return;
-      pointer = e.pointerId;
-      field.setPointerCapture(pointer);
+      if (drag || !e.isPrimary || e.button !== 0 || !need().length) return;
+      e.preventDefault();
       measure();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      const gripBox = grip.getBoundingClientRect();
+      const onGrip = e.clientX >= gripBox.left - 10 && e.clientX <= gripBox.right + 10 &&
+        e.clientY >= gripBox.top && e.clientY <= gripBox.bottom;
+      drag = {
+        id: e.pointerId, x, y, startX: x, startY: y, moved: false,
+        handle: e.pointerType !== 'mouse' || onGrip, onGrip,
+        target: e.target.closest('[data-spark]:enabled')?.dataset.spark
+      };
+      field.setPointerCapture(e.pointerId);
       field.focus({ preventScroll: true });
-      const target = e.target.closest('[data-spark]:enabled');
-      if (target) capture(target.dataset.spark);
-      else trace(e);
+      desk.classList.add('ar-lift');
+      // Don't discover anything on initial contact. A quick tap examines
+      // the tapped spot. Once the handle moves, only the glass investigates.
+      if (drag.handle) position(x, y - reach, drag);
+      else position(x, y);
     });
     field.addEventListener('pointermove', (e) => {
-      if (pointer === e.pointerId && need().length) trace(e);
+      if (drag?.id !== e.pointerId || !need().length) return;
+      rect = paper.getBoundingClientRect();
+      drag.x = e.clientX - rect.left;
+      drag.y = e.clientY - rect.top;
+      if (!drag.moved && Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 4) return;
+      drag.moved = true;
+      if (!frame) frame = requestAnimationFrame(trace);
     });
-    field.addEventListener('lostpointercapture', () => {
-      pointer = null;
-    });
+    function release(e) {
+      if (drag?.id !== e.pointerId) return;
+      cancelAnimationFrame(frame);
+      frame = null;
+      if (e.type === 'pointerup' && need().length) {
+        if (drag.moved || (drag.onGrip && !drag.target)) trace();
+        else if (drag.target) {
+          position(...centres[drag.target]);
+          capture(drag.target);
+        } else search(drag.x, drag.y);
+      }
+      drag = null;
+      desk.classList.remove('ar-lift');
+      position(focusX * rect.width, focusY * rect.height);
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      field.addEventListener(event, release);
+    }
     field.addEventListener('keydown', (e) => {
       const step = Math.max(16, radius * 0.8);
       const dir = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[
@@ -351,7 +421,11 @@
       search(focusX * rect.width + dir[0], focusY * rect.height + dir[1]);
     });
     // Keyboard, assistive tools and browsers dispatching a click without a pointer.
-    Object.entries(sparks).forEach(([id, spark]) => spark.addEventListener('click', () => capture(id)));
+    Object.entries(sparks).forEach(([id, spark]) => spark.addEventListener('click', (e) => {
+      if (e.detail !== 0) return;
+      position(...centres[id]);
+      capture(id);
+    }));
     say(magnet ? ['archive-start', 'archive-power'] : 'archive-start');
   };
 })();

@@ -21,8 +21,8 @@
   line('choose', 'Pick a detective power!', 'Scegli un potere da detective!');
   line(
     'archivist',
-    'Archivist. Catch sparks with a magic lens.',
-    'Archivista. Cattura le scintille con la lente magica.',
+    'Archivist. Use a magic lens to find hidden words.',
+    'Archivista. Trova le parole nascoste con una lente magica.',
   );
   line(
     'investigator',
@@ -35,7 +35,7 @@
     'Progettista. Vedi il percorso segreto nella tipografia.',
   );
   line('begin', 'Where should we look first?', 'Dove cerchiamo prima?', 'niko');
-  line('map-archive', 'Hunt for sparks in the archive.', 'Cerca le scintille in archivio.');
+  line('map-archive', 'Look for clues on the old pages.', 'Cerca gli indizi nelle vecchie pagine.');
   line('map-field', 'Race through the wheat field.', 'Corri nel campo di grano.');
   line(
     'map-jury',

@@ -416,6 +416,37 @@
     padding: 5px;
   }
 }
+.tc-chronology {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+  border-top: 2px solid #ac8554;
+  color: #295555;
+}
+.tc-chronology button {
+  padding: 8px 0 5px;
+  line-height: 1.24;
+  font-size: clamp(12px, 1.5vw, 16px);
+  overflow-wrap: anywhere;
+}
+.tc-chronology button::before {
+  display: block;
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: -14px auto 5px;
+  background: #875029;
+}
+.tc-chronology b { display:block; font-size: 1.1em; }
+.tc-chronology button[aria-current=step] {
+  background: #ffe192;
+  color: #123737;
+  border-radius: 0 0 12px 12px;
+}
+@container (max-width: 370px) {
+  .tc-chronology { grid-template-columns: repeat(2, 1fr); gap: 12px 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tc-book,
   .tc-proof,

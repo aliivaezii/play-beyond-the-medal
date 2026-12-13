@@ -129,7 +129,7 @@
     }</div>
       <div class="nav-right">${
         playing && view !== 'film'
-          ? nav('album', 'book', t('Source album', 'Fonti'), '<span>' + t('Sources', 'Fonti') + '</span>') +
+          ? nav('album', 'book', t('Source album', 'Album delle fonti'), '<span>Album</span>') +
             nav(
               'studio',
               'photo',
@@ -138,11 +138,16 @@
             )
           : ''
       }
+      <button data-nav="sources" aria-label="${t('Sources on this screen', 'Fonti di questa schermata')}" title="${t('Sources on this screen', 'Fonti di questa schermata')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5M11 16h2M12 7v.25"/></svg><span>${t('Sources','Fonti')}</span></button>
       ${score}${mute}${languages}</div>`;
     hud.classList.toggle('muted', muted);
     hud.onclick = (e) => {
       const action = e.target.closest('button')?.dataset.nav;
       if (!action) return;
+      if (action === 'sources') {
+        T.sourceDesk({ root, lang, t, icon, text, run, role }, view, e.target.closest('button'));
+        return;
+      }
       if (action === 'credits') {
         $('#credits').showModal();
         return;
@@ -188,7 +193,7 @@
     <p>${t('The photographs and printed pages come from historical collections. Tap the book during play to check a source.', 'Le foto e le pagine provengono da raccolte storiche. Durante il gioco tocca il libro per verificare una fonte.')}</p>
     <p>${t('Niko and Mira are fictional. We used AI for illustrations and synthetic voices. The map, field experiment and newspaper are our inventions.', 'Niko e Mira sono personaggi di fantasia. Abbiamo usato l’IA per illustrazioni e voci sintetiche. La mappa, l’esperimento e il giornale sono nostre invenzioni.')}</p>
     <small>Digital Heritage · Politecnico di Torino · Group 1</small><form method="dialog"><button class="primary">${t('Back', 'Indietro')}</button></form></dialog><div class="cover">
-      <div class="cover-art"><img alt="" src="art/trail-niko.webp"><i class="shine">✦</i></div>
+      <div class="cover-art"><img alt="" src="art/trail-niko.webp"></div>
       <section class="cover-title">
         <div class="dateline">${t('London', 'Londra')} <i>✦</i> 1851</div>
         <h1>${t('Beyond <em><small>the</small> Medal</em>', 'Oltre <em><small>la</small> medaglia</em>')}</h1>
@@ -196,7 +201,6 @@
         <button id="start" class="primary">${icon('play')} ${resume ? t('Continue', 'Continua') : t('Play', 'Gioca')}</button>
         ${resume ? `<button id="choose" class="job-switch">${icon('person')} ${t('Choose a detective', 'Scegli un detective')}</button>` : ''}
       </section>
-      <div class="motes" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="left:${(i * 47) % 100}%;bottom:${(i * 19) % 84}%;animation-delay:-${i * 0.43}s"></i>`).join('')}</div>
     </div>`;
     $('#start').onclick = () => {
       sfx('spark');
@@ -258,7 +262,7 @@
       : !d.wall
         ? t('Fix Niko’s headline', 'Correggi il titolo di Niko')
         : t('Your front page is ready!', 'La prima pagina è pronta!');
-    root.innerHTML = `<section class="atlas"><div class="map-goal"><strong>${goal}</strong><button id="restart" title="${t('Restart this case', 'Ricomincia il caso')}" aria-label="${t('Restart this case', 'Ricomincia il caso')}">${icon('replay')}</button></div>
+    root.innerHTML = `<section class="atlas"><div class="map-goal"><strong>${goal}</strong><button id="map-hint" aria-pressed="false" aria-label="${t('Hint', 'Aiuto')}">${t('Hint', 'Aiuto')}</button><button id="restart" title="${t('Restart this case', 'Ricomincia il caso')}" aria-label="${t('Restart this case', 'Ricomincia il caso')}">${icon('replay')}</button></div>
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" class="route" aria-hidden="true">
         <path d="M470 530Q470 423 236 366Q165 260 400 251T587 171Q695 225 775 183 M470 530Q580 430 738 389Q790 287 600 262Q550 250 587 171"/>
       </svg>
@@ -266,7 +270,7 @@
         .map(
           (
             k,
-          ) => `<button class="pin pin-${k} ${unlocked(k) ? (d[k] ? 'complete' : '') : 'locked'} ${suggested.includes(k) ? 'next' : ''}" data-mission="${k}" data-voice="map-${k}">
+          ) => `<button class="pin pin-${k} ${unlocked(k) ? (d[k] ? 'complete' : '') : 'locked'}" data-mission="${k}" data-voice="map-${k}">
         <i>${icon(stationArt[k])}${unlocked(k) ? (d[k] ? '<b>' + icon('check') + '</b>' : '') : '<b class="padlock"></b>'}</i><span>${names()[k]}</span></button>`,
         )
         .join('')}
@@ -280,6 +284,15 @@
        <form method="dialog"><button class="secondary">${t('Keep playing', 'Continua')}</button><button class="primary" value="restart">${t('Restart', 'Ricomincia')}</button></form></dialog>
     </section>`;
     $('#restart').onclick = () => $('#reset').showModal();
+    const hint = $('#map-hint');
+    hint.onclick = () => {
+      const on = hint.getAttribute('aria-pressed') !== 'true';
+      hint.setAttribute('aria-pressed', String(on));
+      const options = suggested.length ? suggested : ['wall'];
+      for (const id of options) root.querySelector('[data-mission="' + id + '"]').classList.toggle('hinted', on);
+      if (on) say(options.map(id => 'map-' + id));
+      else say('begin');
+    };
     $('#real-palace').onclick = () => open('album', 'exterior');
     $('#map-lens').onclick = () => open('lens');
     $('#reset').onclose = (e) => {
@@ -296,7 +309,6 @@
     );
     say([
       ...(d.wall ? ['saved'] : d.jury ? ['open-wall'] : d.archive || d.field ? ['open-jury'] : ['begin']),
-      ...suggested.map((k) => 'map-' + k),
       ...(!d.jury ? ['film-real'] : []),
       'photo-game',
     ]);
@@ -366,7 +378,7 @@
     burst.className = 'celebration';
     burst.setAttribute('aria-hidden', 'true');
     const ink = ['#ffbe26', '#fff4ac', '#f47549', '#0d9887', '#52abdf'];
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < (window.innerWidth < 760 ? 14 : 32); i++) {
       const piece = document.createElement('i');
       const sign = i % 2 ? -1 : 1;
       piece.style.cssText = 'background:' + ink[i % ink.length] + ';left:' + (50 + sign * 35) + '%';
@@ -417,6 +429,7 @@
   }
   function render(top = true) {
     const serial = ++rev;
+    root.getAnimations?.().forEach((a) => a.cancel());
     cleanups.forEach((fn) => fn());
     cleanups = [];
     say([]);
@@ -457,16 +470,14 @@
     }
     if (top) {
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && root.animate) {
-        if (view === 'film') root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420 });
-        if (['archive', 'jury', 'field', 'wall', 'album', 'studio', 'map'].includes(view)) {
-          root.animate(
-            [
-              { clipPath: 'polygon(0 0,7% 0,0 100%,0 100%)' },
-              { clipPath: 'polygon(0 0,126% 0,100% 100%,0 100%)' },
-            ],
-            { duration: 335, easing: 'cubic-bezier(.16,.68,.18,1)' },
-          );
-        }
+        // Avoid per-frame full viewport clipping on iOS. Use a composited
+        // entrance and keep videos and fixed overlays in their own coordinate space.
+        const inset = view === 'film' || view === 'map' ? 0 : 13;
+        if (view !== 'title') root.animate(
+          [{ opacity: 0.14, transform: `translate3d(0,${inset}px,0)` },
+           { opacity: 1, transform: 'translate3d(0,0,0)' }],
+          { duration: view === 'film' ? 410 : 315, easing: 'cubic-bezier(.2,.6,.25,1)' },
+        );
       }
       root.focus({ preventScroll: true });
       window.scrollTo(0, 0);

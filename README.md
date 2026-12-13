@@ -6,6 +6,10 @@ What can a medal tell us about the Great Exhibition of 1851? Help Niko check the
 
 Che cosa racconta una medaglia della Grande Esposizione del 1851? Aiuta Niko a leggere il rapporto della giuria, indaga sul blocco di una mietitrice e scegli gli indizi per il giornale. Salva la prima pagina per scoprire il finale.
 
+Tap the information icon for the sources behind a scene. In the archive, drag the wooden handle below the glass. Use Hint for a clue. If a browser pauses the narrator, use Tap to listen.
+
+Tocca l’icona delle informazioni per scoprire le fonti della scena. In archivio trascina il manico di legno sotto la lente. Usa Aiuto per avere un indizio. Se il browser interrompe la voce, tocca il pulsante di ascolto.
+
 Your progress and notes stay in this browser. Omit personal details from notes. The game has no account system. The first visit downloads both language editions for offline use in supported browsers.
 
 I progressi e gli appunti restano in questo browser. Evita dati personali negli appunti. Puoi giocare senza un account. Nei browser compatibili la prima visita scarica entrambe le versioni per giocare anche senza connessione.

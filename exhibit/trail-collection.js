@@ -307,6 +307,12 @@
       later: ['clog', t('Compare the first jam', 'Confronta il primo blocco')],
     };
     const initial = aliases[state.page] || state.page;
+    const dates = [
+      ['exterior', '1851', t('Exhibition','Esposizione'), 'S7'],
+      ['signature', '1852', t('Statement','Racconto'), 'S5 · p. 49'],
+      ['reprint', '1897', t('Reprint','Ristampa'), 'S5'],
+      ['harvest', '1900–1912', t('Harvest','Mietitura'), 'S9'],
+    ];
     let index = Math.max(0, ids.indexOf(initial));
     const find = (id) => root.querySelector(`[data-collection="${id}"]`);
     function render(first, focus) {
@@ -358,7 +364,14 @@
         <label class="tc-index">${icon('book')}${t('Find a page', 'Trova una pagina')}
           <select aria-label="${t('Find a page', 'Trova una pagina')}">${ids.map((k, i) => `<option value="${k}"${i === index ? ' selected' : ''}>${i + 1} · ${xml(list[k].title)}</option>`).join('')}</select>
         </label>
+        <nav class="tc-chronology" aria-label="${t('Follow the dates', 'Segui le date')}">
+          ${dates.map(([page, year, what, id]) => `<button type="button" aria-current="${page === ids[index] ? 'step' : 'false'}" data-collection="date-${page}" title="${what} · ${id}"><b>${year}</b>${what}</button>`).join('')}
+        </nav>
       </section>`;
+      for (const [page] of dates) find('date-' + page).onclick = () => {
+        turn(ids.indexOf(page), 'date-' + page);
+        root.querySelector('.tc-book').scrollIntoView({block:'nearest'});
+      };
       find('back').onclick = back;
       find('previous').onclick = () => turn(index - 1, 'previous');
       find('next').onclick = () => turn(index + 1, 'next');
@@ -374,7 +387,7 @@
         sfx(open ? 'pop' : 'tick');
         zoom.querySelector('.tc-window').scrollTo(0, 0);
       };
-      if (focus) (focus === 'index' ? chooser : find(focus)).focus({ preventScroll: true });
+      if (focus) (focus === 'index' ? chooser : find(focus) || find('listen')).focus({ preventScroll: true });
       say(first ? [...reading, 'album-turn'] : reading);
     }
     function turn(n, focus) {
@@ -616,7 +629,49 @@
     </svg>`;
   }
 
+  // Only print visitors need the embedded scans. Local script URLs also
+  // work when someone opens a freshly extracted ZIP without a server.
+  const pending = new Map();
+  function plateFile(src, key) {
+    if (window[key]) return Promise.resolve();
+    if (!pending.has(src)) pending.set(src, new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.onload = () => window[key] ? resolve() : reject();
+      el.onerror = reject;
+      document.head.appendChild(el);
+    }).catch(() => {
+      pending.delete(src);
+      throw new Error(src);
+    }));
+    return pending.get(src);
+  }
   window.Trail.studio = function (ctx) {
+    const {root, onLeave, t, back} = ctx;
+    if (!Object.keys(ctx.run.done).length || (window.MuseumPrintPlates && window.HarvestPlate)) {
+      studio(ctx);
+      return;
+    }
+    let active = true;
+    onLeave(() => {active = false;});
+    function load() {
+      root.innerHTML = `<section class="paper tc-empty"><p role="status">${t('Preparing your prints…','Prepariamo le tue stampe…')}</p><button class="secondary" data-collection="back">${t('Back','Indietro')}</button></section>`;
+      root.querySelector('[data-collection=back]').onclick = back;
+      Promise.all([plateFile('expedition-print-plates.js', 'MuseumPrintPlates'), plateFile('photo-plate.js', 'HarvestPlate')])
+        .then(() => {if (active) studio(ctx);}, () => {
+          if (!active) return;
+          const label = root.querySelector('[role=status]');
+          label.textContent = t('The scans could not load. Check your connection.', 'Impossibile caricare le scansioni. Controlla la connessione.');
+          const retry = document.createElement('button');
+          retry.textContent = t('Try again','Riprova');
+          retry.className = 'primary';
+          retry.onclick = load;
+          label.after(retry);
+        });
+    }
+    load();
+  };
+  function studio(ctx) {
     const { root, run, state, t, lang, icon, say, sfx, back, save, onLeave } = ctx;
     const list = records(ctx);
     const title = {

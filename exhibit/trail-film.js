@@ -23,11 +23,10 @@
     let live = true,
       frame = -1;
     const timeLabel = (sec) => Math.floor(sec / 60) + ':' + String(Math.floor(sec) % 60).padStart(2, '0');
-    const locate = (time) =>
-      Math.max(
-        0,
-        reel.findLastIndex(([start]) => start <= time),
-      );
+    const locate = (time) => {
+      for (let i = reel.length - 1; i > 0; --i) if (reel[i][0] <= time) return i;
+      return 0;
+    };
     const key = (i) => 'film-' + reel[i][1];
     const label = (i) => reel[i][lang === 'en' ? 3 : 4];
     const source = () => go('album', reel[frame][1] === 'change' && wall.added ? wall.added : reel[frame][2]);
@@ -91,9 +90,9 @@
       play = t('Play', 'Riproduci');
     root.innerHTML = `<section class="cinema">
       <div class="screen-crop"><div class="film-screen">
-        <video playsinline preload="auto" aria-label="${t('The story behind the medal', 'La storia della medaglia')}"></video>
+        <video playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="${t('The story behind the medal', 'La storia della medaglia')}"></video>
         <div class="film-cards" hidden aria-hidden="true">${wall.cards.map((k) => `<img src="art/prop-${k}.webp" alt="">`).join('')}</div>
-        <button id="film-play" hidden aria-label="${play}">${icon('play')}</button>
+        <button id="film-play" hidden>${icon('play')} ${t('Tap to play', 'Tocca per avviare')}</button>
       </div></div>
       <div class="phone-subtitles"><strong></strong> <span></span></div>
       <div class="film-bar">
@@ -128,11 +127,30 @@
       $('#film-toggle').innerHTML = icon(video.paused ? 'play' : 'pause');
       $('#film-play').hidden = !video.paused;
     };
-    const start = () => video.play().catch(status);
+    // Keep an explicit playback action above the poster if activation is
+    // denied or the connection stalls. Never autoplay muted to evade a denial.
+    let waiting;
+    function loading() {
+      clearTimeout(waiting);
+      waiting = setTimeout(() => {
+        if (live && !video.ended && (video.paused || video.readyState < 3)) {
+          video.pause();
+          status();
+        }
+      }, 6500);
+    }
+    function start() {
+      if (!live) return;
+      loading();
+      video.play().catch(() => {
+        if (live && video.paused) status();
+      });
+    }
     const toggle = () => (video.paused ? start() : video.pause());
     const jump = (n) => {
       s.time = n;
-      video.currentTime = n;
+      // Some mobile players discard currentTime until metadata is available.
+      if (video.readyState >= 1) video.currentTime = n;
       sync(n);
     };
     $('#film-play').onclick = start;
@@ -141,7 +159,11 @@
       jump(0);
       start();
     };
-    $('#film-sound').onclick = () => document.querySelector('#hud [data-nav=audio]').click();
+    $('#film-sound').onclick = () => {
+      const wasPlaying = !video.paused;
+      document.querySelector('#hud [data-nav=audio]').click();
+      if (!video.muted && wasPlaying) start();
+    };
     video.onvolumechange = () => {
       if (!live) return;
       $('#film-sound').innerHTML = icon(video.muted ? 'ear' : 'speak');
@@ -153,6 +175,7 @@
     const fullscreen = () => {
       const wide = document.fullscreenElement === panel || panel.classList.contains('projector');
       expand.setAttribute('aria-pressed', String(wide));
+      document.body.classList.toggle('film-wide', wide);
       expand.setAttribute(
         'aria-label',
         wide ? t('Exit full screen', 'Esci da schermo intero') : t('Full screen', 'Schermo intero'),
@@ -163,19 +186,31 @@
       try {
         if (document.fullscreenElement) await document.exitFullscreen();
         else if (panel.classList.contains('projector')) panel.classList.remove('projector');
-        else if (panel.requestFullscreen) await panel.requestFullscreen();
+        // On a phone expand the whole panel in the page. A native video
+        // overlay would hide our sources, transcript and newspaper exit.
+        else if (panel.requestFullscreen && !matchMedia('(pointer: coarse), (max-width: 760px)').matches)
+          await panel.requestFullscreen();
         else panel.classList.add('projector');
       } catch {
         // A classroom browser may refuse system fullscreen. Keep the controls
         // and the personal newspaper on screen in the available viewport.
         if (live && !document.fullscreenElement) panel.classList.add('projector');
       }
-      fullscreen();
+      if (live) fullscreen();
     };
-    const visibility = () => {
-      if (document.hidden) video.pause();
+    const visibility = (event) => {
+      if (document.hidden || event.type === 'pagehide') video.pause();
     };
     document.addEventListener('visibilitychange', visibility);
+    window.addEventListener('pagehide', visibility);
+    video.onwaiting = loading;
+    video.onplaying = () => {
+      clearTimeout(waiting);
+      status();
+    };
+    video.onloadedmetadata = () => {
+      if (live && s.time) jump(s.time);
+    };
     video.onplay = video.onpause = status;
     video.ontimeupdate = () => {
       if (live && video.readyState) sync(video.currentTime);
@@ -184,19 +219,24 @@
     video.onerror = () => {
       if (live) changeMode();
     };
+    video.playsInline = true;
     video.muted = muted;
+    video.poster = stills[locate(s.time || 0)];
     video.src = 'film/history-' + lang + '.mp4';
-    if (s.time) video.currentTime = s.time;
     sync(s.time || 0);
     if (!s.paused) start();
     else status();
     onLeave(() => {
       live = false;
+      clearTimeout(waiting);
+      document.body.classList.remove('film-wide');
+      window.removeEventListener('pagehide', visibility);
       document.removeEventListener('visibilitychange', visibility);
       document.removeEventListener('fullscreenchange', fullscreen);
       if (video.readyState) s.time = video.currentTime;
       s.paused = video.paused;
       video.onpause = video.onplay = video.ontimeupdate = video.onerror = video.onended = null;
+      video.onloadedmetadata = video.onvolumechange = video.onplaying = video.onwaiting = null;
       video.pause();
       video.removeAttribute('src');
       video.load();

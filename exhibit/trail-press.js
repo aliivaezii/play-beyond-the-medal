@@ -86,7 +86,8 @@
             <i style="left:${pct(left - x, w)};top:${pct(top - y, h)};width:${pct(length, w)};height:${pct(height, h)}"></i>
           </span>
           <span class="jp-loupe">${icon('search')}</span>
-        </button>`;
+        </button><input class="jp-pan" type="range" min="0" max="100" step="1"
+          aria-label="${t('Slide to read the enlarged line','Scorri per leggere la riga ingrandita')} · ${phrase}" hidden>`;
       };
       const source = (id) => {
         const citation = id === 'defence' ? 'Hussey · p. 48' : 'Pusey · p. 232';
@@ -139,11 +140,15 @@
         dragged,
         position = centre;
       const active = () => button.getAttribute('aria-pressed') === 'true';
+      const handle = button.nextElementSibling;
+      handle.oninput = () => zoom(true, +handle.value);
       function zoom(on, x = centre) {
         if (on && !active()) say($('#jp-' + button.dataset.fragment).dataset.voice);
         position = Math.max(0, Math.min(100, x));
         button.style.setProperty('--jp-focus', position + '%');
         button.setAttribute('aria-pressed', String(on));
+        handle.hidden = !on;
+        handle.value = Math.round(position);
       }
       button.onpointerdown = (event) => {
         if (!event.isPrimary || event.button !== 0) return;

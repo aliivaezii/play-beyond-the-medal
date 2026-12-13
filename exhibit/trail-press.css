@@ -372,6 +372,20 @@
 .jp-zoom > * {
   pointer-events: none;
 }
+.jp-pan {
+  display: none;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 36px;
+  accent-color: #784424;
+  touch-action: pan-y;
+}
+.jp-case .jp-pan { grid-column: -2 / -1; }
+@media (pointer:coarse), (max-width:760px) {
+  .jp-pan:not([hidden]) { display:block; }
+  .jp-pan::-webkit-slider-thumb { transform:scale(1.22); }
+}
 .jp-print {
   position: absolute;
   inset: 50% 0 auto;

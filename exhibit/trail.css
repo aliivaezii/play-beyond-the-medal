@@ -684,8 +684,21 @@ body[data-view='map'] {
 .pin.voicing span {
   background: #ffcd49;
 }
-.pin.next i {
-  animation: mark 2.4s ease-in-out infinite alternate;
+.pin.hinted i {
+  box-shadow: inset 0 0 0 4px #fff5be, 0 0 0 6px #fff7bc, 0 0 0 10px var(--teal);
+}
+#map-hint {
+  width: auto;
+  padding: 0 13px;
+  border-radius: 30px;
+  background: #144e49;
+  color: #fff3cc;
+  font-size: 15px;
+  font-weight: 850;
+}
+#map-hint[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink);
 }
 .pin.locked i {
   background: #c9c7af;
@@ -805,15 +818,6 @@ body[data-view='map'] {
   from {
     transform: translateY(28px);
     opacity: 0;
-  }
-}
-@keyframes mark {
-  to {
-    transform: translateY(-6px);
-    box-shadow:
-      inset 0 0 0 4px #ffffdb,
-      0 0 0 7px #ffdb70b0,
-      0 0 42px 12px #fff4a8;
   }
 }
 @keyframes float {
@@ -984,10 +988,12 @@ body[data-view='map'] {
     white-space: nowrap;
   }
   .pin i {
-    width: 58px;
+    width: 49px;
+    border-width: 3px;
   }
   .pin span {
-    padding: 7px 13px;
+    padding: 6px 11px;
+    font-size: 15px;
   }
   .route {
     display: none;
@@ -1092,6 +1098,7 @@ body[data-view='map'] {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -1154,8 +1161,14 @@ body[data-view='field'] #dock {
     margin: 5px 0;
   }
   .map-goal {
-    font-size: 15px;
-    max-width: 97%;
+    font-size: 14px;
+    width: max-content;
+    max-width: 94%;
+    padding-left: 12px;
+    gap: 5px;
+  }
+  .map-goal button {
+    flex-shrink: 0;
   }
   .map-goal strong {
     white-space: normal;
@@ -1196,4 +1209,59 @@ body[data-view='field'] #dock {
   #face{ width:65px; height:65px }
   .speech{ font-size:16px }
   .trail-game{ padding-block:10px }
+}
+/* Keep the reference control visible while retaining generous touch targets. */
+#hud [data-nav='sources'] {
+  color: #ffe4a0;
+  box-shadow: inset 0 0 0 1px #ffdb8780;
+  padding-inline: 12px;
+}
+@media (max-width: 979px) {
+  #hud .nav-right button span { display: none; }
+  #hud .nav-right, #hud .nav-left { gap: 2px; }
+  #hud [data-nav='sources'] { padding-inline: 5px; }
+}
+@media (max-width: 760px) {
+  :root { --hud: 54px; }
+  #hud { gap: 2px; padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); }
+  #hud button { min-width: 42px; min-height: 42px; padding: 4px; }
+  #hud .ico { width: 20px; height: 20px; }
+  #hud .langs button { min-height: 36px; min-width: 36px; font-size: 13px; }
+  #hud [data-nav='studio'] { position: relative; }
+  .token { position: absolute; right: 0; top: 0; font-size: 11px; min-width: 16px; padding: 1px 3px; }
+  #hud [data-nav='sources'] { box-shadow: none; }
+  #hud [data-nav='sources'] .ico { width: 22px; height: 22px; }
+  body[data-view='title'] #hud [data-nav='sources'] span,
+  body[data-view='roles'] #hud [data-nav='sources'] span { display: inline; font-size: 14px; }
+  #dock { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .pin i > .ico { width: 45%; height: 45%; }
+  .pin .padlock { scale: .85; }
+  .pin:hover { transform:none; }
+  #face.speaking { animation-iteration-count: 2; }
+  .map-goal { z-index: 1; }
+  #sound-controls .ico { width: 19px; height: 19px; }
+}
+@media (max-width: 575px) {
+  .stamps, #hud .nav-left button span { display: none; }
+  #hud { justify-content: space-between; }
+  body[data-view='title'] #hud [data-nav='credits'] span { display: inline; font-size: 13px; }
+}
+@media (max-width: 460px) {
+  body[data-view='title'] #hud [data-nav='credits'] span { display: none; }
+}
+@media (max-width: 360px) {
+  #hud { padding-inline: 3px; }
+  #hud button { min-width: 38px; min-height: 42px; }
+  #hud .langs button { min-width: 34px; }
+  #hud .nav-right, #hud .nav-left { gap: 1px; }
+  #hud .langs { padding: 2px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #hud, #dock { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  #hud .stamps, #hud button span { display: none; }
+  .trail-game { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+  .atlas { min-height: 415px; }
+}
+@media (hover: none) {
+  button:hover:not(:disabled), a:hover { filter: none; }
 }

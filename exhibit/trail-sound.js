@@ -4,12 +4,21 @@
   const T = window.Trail;
   const $ = (id) => document.getElementById(id);
   const clips = { ...window.ExpeditionLines, ...window.ExpeditionSourceLines };
+  // Keep the element the player started. WebKit may require a new gesture for
+  // a new <audio>, even when the previous sentence ended normally.
+  const voice = document.createElement('audio');
+  voice.id = 'trail-voice';
+  voice.hidden = true;
+  voice.preload = 'auto';
+  $('dock').append(voice);
   let ac,
+    effects,
     current,
     index = 0,
     queue = [],
     ticket = 0,
     timer = 0,
+    retry = false,
     config,
     muted = false,
     paused = false,
@@ -87,29 +96,58 @@
       }
       ramp = requestAnimationFrame(step);
     }
-    if (score.paused) score.play().catch(() => {}); // Retry on a user gesture.
+    // A denied music request must never prevent narration. A later real
+    // gesture retries the same score element without losing the loop position.
+    if (score.paused) score.play().catch(() => {});
   }
   function music(enabled) {
     requested = Boolean(enabled);
     mixScore();
   }
+  function resumeContext() {
+    if (!ac || document.hidden || muted) return;
+    if (ac.state === 'suspended' || ac.state === 'interrupted') ac.resume().catch(() => {});
+  }
   function unlock() {
     try {
-      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state !== 'running') ac.resume().catch(() => {});
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        effects = ac.createGain();
+        effects.connect(ac.destination);
+        effects.gain.value = muted ? 0 : 1;
+        ac.onstatechange = () => {
+          if (ac.state === 'interrupted' && !document.hidden) resumeContext();
+        };
+      }
+      resumeContext();
     } catch {
-      /* captions and recordings still work */
+      /* Media elements and captions work independently of Web Audio. */
     }
     if (requested && score?.paused) mixScore();
   }
-  document.addEventListener('pointerdown', unlock);
-  document.addEventListener('keydown', unlock);
+  // An iPhone tap activates media on release. The click handler still invokes
+  // play synchronously, including on the very first Play and on unmute.
+  document.addEventListener('touchend', unlock, { capture: true, passive: true });
+  document.addEventListener('keydown', unlock, true);
   document.addEventListener('click', unlock, true);
-  document.addEventListener('visibilitychange', mixScore);
-  window.addEventListener('pagehide', silenceScore);
-  window.addEventListener('pageshow', mixScore);
+  function hide() {
+    silenceScore();
+    if (ac?.state === 'running') ac.suspend().catch(() => {});
+    if (queue.length && !paused) {
+      if (current) askToListen();
+      else pause();
+    }
+  }
+  function show() {
+    if (document.hidden) return;
+    resumeContext();
+    mixScore();
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? hide() : show());
+  window.addEventListener('pagehide', hide);
+  window.addEventListener('pageshow', show);
   function sfx(name) {
-    if (muted || !ac || ac.state !== 'running') return;
+    if (muted || !effects || document.hidden) return;
     const at = ac.currentTime;
     if (['camera', 'paper', 'sweep', 'whoosh', 'click'].includes(name)) {
       const len = { camera: 0.13, paper: 0.21, sweep: 0.31, whoosh: 0.34, click: 0.045 }[name];
@@ -123,7 +161,7 @@
       f.frequency.value = name === 'paper' ? 3500 : 1700;
       f.frequency.exponentialRampToValueAtTime(name === 'camera' ? 3000 : 430, at + len);
       n.buffer = b;
-      n.connect(f).connect(g).connect(ac.destination);
+      n.connect(f).connect(g).connect(effects);
       g.gain.value = 0.001;
       g.gain.linearRampToValueAtTime(0.14, at + len * 0.22);
       if (name === 'camera') {
@@ -150,7 +188,7 @@
       o.frequency.value = freq;
       if (short || name === 'pop')
         o.frequency.exponentialRampToValueAtTime(freq * (short ? 0.61 : 1.12), start + duration);
-      o.connect(g).connect(ac.destination);
+      o.connect(g).connect(effects);
       g.gain.value = 0.0001;
       g.gain.linearRampToValueAtTime(short ? 0.047 : 0.079, start + 0.009);
       g.gain.exponentialRampToValueAtTime(0.0001, start + duration);
@@ -161,10 +199,11 @@
   function stop() {
     ++ticket;
     clearTimeout(timer);
+    retry = false;
+    $('listen-now')?.remove();
     if (current) {
-      current.onended = current.onerror = current.onplaying = null;
-      current.pause();
-      current.remove();
+      voice.onended = voice.onerror = voice.onplaying = voice.onpause = voice.onwaiting = null;
+      voice.pause();
       current = null;
     }
     document.querySelectorAll('.voicing').forEach((el) => el.classList.remove('voicing'));
@@ -176,46 +215,79 @@
     const control = (id, symbol, label, attr = '') =>
       `<button type="button" id="${id}" aria-label="${label}" title="${label}" ${attr}>${icon(symbol)}</button>`;
     $('sound-controls').innerHTML =
-      control('cc', 'captions', t('Captions', 'Sottotitoli'), `aria-pressed="${captions || muted}"`) +
+      control('cc', 'captions', t('Captions', 'Sottotitoli'), `aria-pressed="${captions || muted || retry}"`) +
       control('repeat', 'replay', t('Listen again', 'Riascolta')) +
       control('pause', paused ? 'play' : 'pause', paused ? t('Continue', 'Continua') : t('Pause', 'Pausa'));
-    $('words').hidden = !captions && !muted;
+    $('words').hidden = !captions && !muted && !retry;
     $('repeat').onclick = () => say(queue);
     $('cc').onclick = () => {
       captions = !captions;
       buttons();
     };
-    $('pause').onclick = () => {
-      if (paused) {
-        paused = false;
-        if (current) {
-          const id = ticket;
-          current.play().catch(() => {
-            if (id === ticket) fallback();
-          });
-        } else play();
-      } else {
-        paused = true;
-        current?.pause();
-        clearTimeout(timer);
-        $('face').classList.remove('speaking');
-      }
-      held = paused;
-      mixScore();
-      buttons();
-    };
+    $('pause').onclick = () => paused ? resume() : pause();
+    $('listen-now')?.remove();
+    if (retry) {
+      const listen = document.createElement('button');
+      listen.id = 'listen-now';
+      listen.innerHTML = icon('play') + t('Tap to listen', 'Tocca per ascoltare');
+      listen.onclick = resume;
+      listen.setAttribute('aria-describedby', 'words');
+      // The speaker dock can sit below the fold on a short phone.
+      $('hud').after(listen);
+    }
   }
-  function fallback() {
+  function pause() {
+    clearTimeout(timer);
+    held = paused = true;
+    current?.pause();
+    $('face').classList.remove('speaking');
+    mixScore();
+    buttons();
+  }
+  function resume() {
+    retry = held = paused = false;
+    if (!current || voice.error) play();
+    else {
+      buttons();
+      startVoice();
+    }
+  }
+  function askToListen() {
+    // Never consume an unheard cue because of a playback policy, interruption
+    // or stalled connection. Keep its words and its position for the next tap.
+    if (!current || paused || muted) return;
+    retry = true;
+    pause();
+  }
+  function watchStart() {
+    clearTimeout(timer);
+    const id = ticket;
+    timer = setTimeout(() => {
+      if (id === ticket && current && !voice.ended && (voice.paused || voice.readyState < 3 || !voice.currentTime))
+        askToListen();
+    }, 5000);
+  }
+  function startVoice() {
+    const id = ticket;
+    const blocked = () => {
+      if (id === ticket && !paused) askToListen();
+    };
+    watchStart();
+    try {
+      voice.play().catch(blocked);
+    } catch {
+      blocked();
+    }
+    mixScore();
+  }
+  function readCaptions() {
     clearTimeout(timer);
     mixScore();
     $('words').hidden = false;
     const id = ticket;
-    timer = setTimeout(
-      () => {
-        if (ticket === id) next();
-      },
-      Math.max(1800, text(queue[index]).length * 48),
-    );
+    timer = setTimeout(() => {
+      if (id === ticket && !paused) next();
+    }, Math.max(1800, text(queue[index]).length * 48));
   }
   function next() {
     stop();
@@ -262,25 +334,29 @@
     document.querySelectorAll('[data-voice="' + key + '"]').forEach((el) => el.classList.add('voicing'));
     const src = T.lines[key] ? window.TrailVoice?.[lang]?.[key] : window.AdventureClips?.[lang]?.[key]?.[0];
     if (muted || !src) {
-      fallback();
+      readCaptions();
       return;
     }
-    current = new Audio(T.lines[key] ? 'audio/trail/' + src : src);
-    mixScore();
-    current.hidden = true;
-    $('dock').append(current);
-    current.onplaying = () => {
-      if (id === ticket) $('face').classList.add('speaking');
+    current = voice;
+    const url = T.lines[key] ? 'audio/trail/' + src : src;
+    if (voice.getAttribute('src') !== url || voice.error) voice.src = url;
+    else voice.currentTime = 0;
+    voice.onplaying = () => {
+      if (id !== ticket || paused || voice.paused) return;
+      clearTimeout(timer);
+      $('face').classList.add('speaking');
     };
-    current.onended = () => {
-      if (id === ticket) next();
+    voice.onended = () => {
+      if (id === ticket && voice.ended && !paused) next();
     };
-    current.onerror = () => {
-      if (id === ticket && !paused) fallback();
+    voice.onerror = () => {
+      if (id === ticket && voice.error) askToListen();
     };
-    current.play().catch(() => {
-      if (id === ticket && !paused) fallback();
-    });
+    voice.onwaiting = watchStart;
+    voice.onpause = () => {
+      if (id === ticket && voice.paused && !voice.ended) askToListen();
+    };
+    startVoice();
   }
   function say(keys) {
     stop();
@@ -304,7 +380,15 @@
     music,
     mute(value) {
       muted = value;
-      say(queue);
+      if (effects) effects.gain.value = muted ? 0 : 1;
+      if (!muted) unlock();
+      if (queue.length && (!paused || retry)) {
+        held = paused = false;
+        play();
+      } else {
+        if (queue.length) buttons();
+        mixScore();
+      }
     },
   };
 })();

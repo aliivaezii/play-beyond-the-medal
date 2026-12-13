@@ -150,6 +150,7 @@ body[data-view='title'] #hud [data-nav='credits'] {
 body[data-view='coda'] {
   background: radial-gradient(ellipse at 29% 42%, #276a64, #062b2e 80%);
   color: var(--cream);
+  overflow-x: clip;
 }
 .editor-scene {
   display: grid;
@@ -246,8 +247,8 @@ body[data-view='coda'] {
   overflow: hidden;
 }
 .ed-workers .ed-subject img {
-  object-fit: cover;
-  animation: unframe 3.4s both;
+  object-fit: contain;
+  animation: unframe 1.65s both;
 }
 .ed-workers .ed-cut {
   display: none;
@@ -284,10 +285,12 @@ body[data-view='coda'] {
 }
 @keyframes unframe {
   from {
-    clip-path: inset(0 0 0 54%);
+    transform: translateX(-8%) scale(1.37);
+    opacity: .25;
   }
   to {
-    clip-path: inset(0);
+    transform: translateX(0) scale(1);
+    opacity: 1;
   }
 }
 @keyframes wind-up {
@@ -462,6 +465,21 @@ body[data-view='coda'] {
   text-align: center;
 }
 @media (max-width: 760px) {
+  .editor-scene {
+    /* The oversized animated seal must not widen the iPhone's layout viewport. */
+    overflow: hidden;
+    overflow: clip;
+    padding-block: 10px;
+  }
+  .ed-seal {
+    animation-name: seal-mobile;
+    animation-delay: .6s;
+  }
+  @keyframes seal-mobile {
+    from { opacity: 0; transform: scale(.64) rotate(-15deg); }
+    70% { transform: scale(1.05) rotate(4deg); }
+    to { opacity: 1; transform: none; }
+  }
   .front .actions {
     grid-template-columns: 1fr 1fr;
   }

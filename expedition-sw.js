@@ -14,8 +14,22 @@ self.addEventListener('install', (event) => {
       const existed = await caches.has(cacheName);
       const cache = await caches.open(cacheName);
       const remaining = files.entries();
-      const workers = Array.from({ length: 6 }, async () => {
+      // Prioritise play over offline preparation on the first visit. A
+      // returning device already has most recordings and both large films.
+      const previousName = (await caches.keys()).find(n => n.startsWith(prefix) && n !== cacheName);
+      const previous = previousName && await caches.open(previousName);
+      const workers = Array.from({ length: 3 }, async () => {
         for (const [url, hash] of remaining) {
+          if (previous) {
+            const cached = await previous.match(url);
+            if (cached?.ok) {
+              const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await cached.clone().arrayBuffer()));
+              if ('sha256-' + btoa(String.fromCharCode(...digest)) === hash) {
+                await cache.put(url, cached);
+                continue;
+              }
+            }
+          }
           const response = await fetch(
             new Request(url, { cache: 'reload', integrity: hash, priority: 'low' }),
           );

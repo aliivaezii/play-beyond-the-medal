@@ -218,8 +218,10 @@ body[data-view='film'] .stamps {
   inset: 0;
   z-index: 10;
   overflow: auto;
+  overscroll-behavior: contain;
+  justify-content: safe center;
 }
-body:has(.cinema.projector) #hud {
+body.film-wide #hud {
   visibility: hidden;
 }
 .cinema:is(:fullscreen, .projector) {
@@ -228,6 +230,9 @@ body:has(.cinema.projector) #hud {
   padding-inline: max(0px, (100vw - (100svh - var(--chrome)) * 16/9)/2);
   width: 100%;
   height: 100%;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 .screen-crop {
   overflow: hidden;
@@ -283,23 +288,37 @@ body:has(.cinema.projector) #hud {
     transform: scale(0.3) rotate(-8deg);
   }
 }
-#film-play {
+#listen-now,
+.cinema #film-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: clamp(14px, 2.8vw, 19px);
+  font-weight: 850;
+  line-height: 1.1;
+  padding: 8px 14px;
+  border: 2px solid;
+  border-radius: 24px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+#listen-now {
+  position: sticky;
+  top: max(6px, env(safe-area-inset-top));
+  z-index: 6;
+  align-self: center;
+  margin: 8px auto 0;
+  flex: none;
+}
+.cinema #film-play {
   position: absolute;
   left: 50%;
   top: 37%;
   transform: translate(-50%, -50%);
-  background: var(--gold);
-  color: var(--ink);
-  border: 3px solid;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: clamp(22px, 4vw, 37px);
-  width: 2.1em;
-  height: 2.1em;
-  box-shadow:
-    0 4px 0 var(--ink),
-    0 0 0 8px #fff3;
+  white-space: nowrap;
 }
 .phone-subtitles {
   display: none;
@@ -412,6 +431,7 @@ body:has(.cinema.projector) #hud {
     max-width: 96%;
   }
   .screen-crop {
+    flex: none;
     aspect-ratio: 1280/574;
   }
   .phone-subtitles {
@@ -598,13 +618,6 @@ body:has(.cinema.projector) #hud {
   }
 }
 @media (max-width: 370px) {
-  #hud button {
-    min-width: 37px;
-    padding: 4px;
-  }
-  #hud .langs button {
-    min-width: 31px;
-  }
   .front .headline img {
     width: 20%;
   }
@@ -618,7 +631,7 @@ body:has(.cinema.projector) #hud {
     width: min(99%, 760px);
   }
   .cinema:is(:fullscreen, .projector) {
-    padding: 0 2%;
+    padding-inline: max(2%, env(safe-area-inset-left)) max(2%, env(safe-area-inset-right));
   }
   body[data-view='film'] #scene {
     padding-block: 3px;
@@ -629,7 +642,7 @@ body:has(.cinema.projector) #hud {
     margin: auto;
   }
   .cinema:is(:fullscreen, .projector) .screen-crop {
-    width: calc((100svh - 145px) * 1280 / 574);
+    width: calc((100svh - 145px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) * 1280 / 574);
   }
   .phone-subtitles {
     min-height: 3.3em;

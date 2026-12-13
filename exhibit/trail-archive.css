@@ -246,16 +246,9 @@
   width: var(--large-mark);
   transform: translate(-50%, -50%);
 }
-.ar-found .ar-word:before {
-  content: '';
-  position: absolute;
-  inset: -0.5em -4%;
-  background: #ffc2195b;
-  mix-blend-mode: multiply;
-  border-bottom: 2px solid #b95924;
-  border-radius: 30%;
-}
-.ar-spark {
+/* Keep a real button for each keyboard-accessible search. Before a hint
+   there is no visible target, hover effect, special cursor or nearby glow. */
+.ar-field .ar-spark {
   width: 50px;
   height: 50px;
   position: absolute;
@@ -263,57 +256,29 @@
   top: -25px;
   border-radius: 50%;
   touch-action: none;
+  cursor: inherit;
   z-index: 1;
 }
-.ar-spark svg {
-  display: block;
-  width: 32px;
-  margin: auto;
-  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #f7a20f);
-  animation: ar-twinkle 2.8s ease-in-out infinite;
+.ar-spark:focus-visible {
+  outline: none;
+  box-shadow: none !important;
 }
-.ar-clog .ar-spark svg {
-  animation-delay: -1.5s;
+.ar-slip:has(.ar-spark:focus-visible) {
+  outline: 4px solid #027aae;
+  outline-offset: 3px;
 }
-.ar-copy .ar-spark svg {
-  animation-delay: -0.6s;
-}
-.ar-signed .ar-spark svg {
-  animation-delay: -1.9s;
-}
-.ar-hot svg,
-.ar-spark:focus-visible svg,
-.ar-spark:hover svg {
-  animation: ar-glint 0.55s infinite alternate;
+.ar-spark.ar-hinted {
+  outline: 3px dashed #af4a27;
+  outline-offset: 3px;
+  cursor: pointer;
 }
 .ar-hinted svg {
-  animation: ar-glint 0.52s infinite alternate;
+  display: block;
   width: 50px;
-}
-.ar-spark:focus-visible,
-.ar-hinted {
-  outline: 3px dashed #af4a27;
-  outline-offset: 6px;
+  filter: drop-shadow(0 0 4px white);
 }
 .ar-found .ar-spark {
   pointer-events: none;
-  outline: none;
-}
-.ar-found .ar-spark svg {
-  opacity: 0;
-  animation: none;
-}
-.ar-spark:not(:disabled) .ar-fizz {
-  position: absolute;
-  top: 45%;
-  left: 45%;
-  width: 7px;
-  height: 7px;
-  background: #fffdd1;
-  box-shadow:
-    0 0 1px 1px #ffc14c,
-    0 0 6px 3px #ffd175;
-  animation: ar-motes 2.8s ease-in-out infinite;
 }
 .ar-found .ar-fizz {
   position: absolute;
@@ -366,11 +331,50 @@
   animation: ar-in 0.28s ease-out;
 }
 
+.ar-field {
+  --diameter: clamp(100px, 12.2vw, 144px);
+}
+.ar-rail { display: none }
+.ar-desk.ar-lift {
+  overflow: visible;
+  z-index: 2;
+}
+.ar-desk:not(.ar-lift) .ar-lens,
+.ar-desk:not(.ar-lift) .ar-zoom,
+.ar-desk:not(.ar-lift) .ar-hinge {
+  transition: transform 150ms ease-out;
+}
+.ar-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-weight: 850;
+  margin-top: 9px;
+}
+.ar-tools span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ar-tools input {
+  width: min(45%, 200px);
+  height: 44px;
+  margin: 0;
+  accent-color: #146c65;
+  cursor: pointer;
+}
+.ar-tools output {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+}
 .ar-lens {
   position: absolute;
-  width: clamp(89px, 12.2vw, 144px);
+  width: var(--diameter);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  top: 0;
+  left: 0;
+  will-change: transform;
   pointer-events: none;
   border-radius: 50%;
   box-shadow:
@@ -419,14 +423,16 @@
   );
   border-radius: 50%;
 }
+.ar-hinge {
+  position: absolute;
+  inset: 0;
+}
 .ar-grip {
   position: absolute;
-  top: 94%;
-  left: 41.5%;
-  width: 17%;
-  height: 81%;
-  transform: rotate(-41deg);
-  transform-origin: 50% -53%;
+  top: calc(100% - 3px);
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 69px;
   border: 2px solid #502506;
   border-radius: 24% 24% 45% 45%;
   background: linear-gradient(to right, #4c1a0d, #b8602a 25%, #8d3616 40%, #4c1f0f 80%, #37110c);
@@ -707,8 +713,8 @@
     height: clamp(210px, 54svh, 278px);
     border-radius: 17px;
   }
-  .ar-lens {
-    width: 82px;
+  .ar-field {
+    --diameter: 82px;
   }
   .ar-scan,
   .ar-copy .ar-scan,
@@ -751,37 +757,41 @@
     padding: 4px;
   }
 }
-@keyframes ar-twinkle {
-  0%,
-  65%,
-  100% {
-    opacity: 0.23;
-    transform: scale(0.25);
+/* Reserve a continuous touch surface below the sheets. Even the bottom
+   edge of each scan can be reached with a finger on the wooden handle. */
+@media (any-pointer: coarse), (max-width: 720px) {
+  .ar-desk:has(.ar-field) {
+    height: clamp(342px, 54svh, 510px);
   }
-  28%,
-  42% {
-    opacity: 1;
-    transform: scale(0.9);
+  .ar-field > .ar-pages {
+    bottom: calc(var(--diameter) * .5 + 44px);
   }
+  .ar-rail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-weight: 850;
+    color: #ffe9bf;
+    font-size: 15px;
+    position: absolute;
+    bottom: 0;
+    height: calc(var(--diameter) * .5 + 44px);
+    inset-inline: 8%;
+    transition: opacity .12s;
+  }
+  .ar-rail svg { width: 25px; color: #653318 }
+  .ar-rail::before, .ar-rail::after {
+    content: "";
+    border-top: 2px dashed currentColor;
+    opacity: .65;
+    flex: 1;
+  }
+  .ar-lift .ar-rail { opacity: 0 }
 }
-@keyframes ar-motes {
-  0%,
-  100% {
-    opacity: 0.95;
-    transform: rotate(var(--turn, 0deg)) translateY(-18px) scale(0.8) rotate(45deg);
-  }
-  50% {
-    opacity: 0.1;
-    transform: rotate(var(--turn, 0deg)) translateY(-32px) scale(0.4) rotate(90deg);
-  }
-}
-@keyframes ar-glint {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.32) rotate(12deg);
-  }
+@media (orientation: landscape) and (max-height: 520px) {
+  .ar-desk:has(.ar-field) { height: 276px }
+  .ar-tools { margin-top: 4px }
 }
 @keyframes ar-in {
   from {
@@ -808,6 +818,7 @@
   .ar-room *:before,
   .ar-room *:after {
     animation: none !important;
+    transition: none !important;
   }
   .ar-room .ar-fizz {
     display: none;
