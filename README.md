@@ -10,6 +10,10 @@ Tap the information icon for the sources behind a scene. In the archive, drag th
 
 Tocca l’icona delle informazioni per scoprire le fonti della scena. In archivio trascina il manico di legno sotto la lente. Usa Aiuto per avere un indizio. Se il browser interrompe la voce, tocca il pulsante di ascolto.
 
+On iPhone, open the game in Safari while online. If an earlier edition still appears, close all game tabs and reopen the link. Look for the information icon in the game.
+
+Su iPhone, apri il gioco in Safari con una connessione attiva. Se vedi ancora la versione precedente, chiudi tutte le schede del gioco e riapri il link. Cerca l’icona delle informazioni nel gioco.
+
 Your progress and notes stay in this browser. Omit personal details from notes. The game has no account system. The first visit downloads both language editions for offline use in supported browsers.
 
 I progressi e gli appunti restano in questo browser. Evita dati personali negli appunti. Puoi giocare senza un account. Nei browser compatibili la prima visita scarica entrambe le versioni per giocare anche senza connessione.
