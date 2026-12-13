@@ -62,8 +62,8 @@
   );
   line(
     'film-palace',
-    'London, 1851. See that glass palace in the photo? Our mystery starts here!',
-    'Londra, 1851. Vedi il palazzo di vetro? Qui inizia il mistero!',
+    'London, 1851. My headline says “Best reaper in the world!” Can I prove it?',
+    'Londra, 1851. Ho scritto «La miglior mietitrice del mondo!» Posso provarlo?',
     'niko',
   );
   line(
@@ -74,20 +74,20 @@
   );
   line(
     'film-horses',
-    'At the Great Exhibition, judges tested two American reapers. Horses pulled these machines to cut grain.',
-    'Alla Grande Esposizione i giudici provarono due mietitrici americane. Trainate da cavalli, tagliavano il grano.',
+    'Visitors admired the Crystal Palace. Out in the wheat, judges tested two American machines that cut grain.',
+    'Il pubblico ammirava il Palazzo di Cristallo. Nei campi i giudici provarono due mietitrici americane.',
     'mira',
   );
   line(
     'film-medal',
-    'Both reapers could earn a medal. McCormick’s did. Hussey’s sometimes jammed.',
-    'Entrambe potevano vincere una medaglia. Vinse quella di McCormick. Quella di Hussey a volte si bloccava.',
+    'The judges could reward both. McCormick earned a Council Medal. Hussey’s reaper sometimes jammed.',
+    'Potevano vincere entrambe. McCormick ebbe la medaglia del Consiglio. La macchina di Hussey a volte si bloccava.',
     'mira',
   );
   line(
     'film-view',
-    'Wait! On this very page, the jury chairman, Pusey, thought Hussey deserved a medal too!',
-    'Aspetta! Qui Pusey, presidente della giuria, scrisse che anche Hussey meritava una medaglia!',
+    'But look! Pusey, the jury chairman, thought Hussey deserved a medal too. That was his opinion.',
+    'Ma guarda! Per Pusey, presidente della giuria, anche Hussey meritava una medaglia. Era la sua opinione.',
     'niko',
   );
   line(
@@ -104,68 +104,68 @@
   );
   line(
     'film-missing',
-    'A clue! We still can’t be sure. These pages leave out the workers’ voices.',
-    'Un indizio! Ci resta un dubbio. Qui manca la voce di chi guidava la macchina.',
+    'So it might be the setup. But we can’t ask the drivers what went wrong that first day.',
+    'Forse era regolata male. Ma non possiamo chiedere a chi la guidava cosa andò storto.',
     'niko',
   );
   line(
     'film-dates',
-    'Hussey signed his account in 1852. The publishers printed this copy in 1897.',
-    'Hussey firmò nel 1852. Gli editori ristamparono il racconto nel 1897.',
+    'You found two dates. Hussey signed his account in 1852. In 1897, a publisher printed it again.',
+    'Hai due date. Hussey firmò nel 1852. Il testo fu ristampato nel 1897.',
     'mira',
   );
   line(
     'film-archive',
-    'Someone scanned this page. Now I can zoom in and read Hussey’s words from home!',
-    'Qualcuno ha scansionato la pagina. Da casa posso ingrandire le parole di Hussey!',
+    'Someone scanned the book. Now I can zoom in from home and check Hussey’s exact words!',
+    'Hanno scansionato il libro. Da casa posso ingrandire e controllare le parole di Hussey!',
     'niko',
   );
   line(
     'film-use',
-    'The museum dates this photo to 1851. Details like the date and place are called metadata.',
-    'Il museo data la foto al 1851. Informazioni come la data e il luogo si chiamano metadati.',
+    'This museum record names the place and date. Those details are metadata. They help us check a photo.',
+    'La scheda del museo indica il luogo e la data. Questi dettagli sono metadati. Ci aiutano a verificare una foto.',
     'mira',
   );
   line(
     'film-change',
-    'Your swap changed my story! A medal tells me who won. It can’t explain a jam.',
-    'Con il tuo scambio hai cambiato la mia storia! La medaglia dice chi ha vinto. Non spiega il blocco.',
+    'Your swap fixed my headline! The medal tells us who won. It can’t prove which machine was best.',
+    'Lo scambio ha corretto il titolo! La medaglia dice chi ha vinto. Non prova quale macchina fosse migliore.',
     'niko',
   );
   line(
     'film-harvest',
-    'Is this our trial? Look at the date! This harvest happened about fifty years later.',
-    'È la nostra prova? Guarda la data! Questa mietitura avvenne circa cinquant’anni dopo.',
+    'Can this photo show the trial? Its date says nineteen hundred to nineteen twelve. That’s decades too late!',
+    'È la foto della prova? Leggo la data, dal 1900 al 1912. Decenni dopo!',
     'niko',
   );
   line(
     'film-crop',
-    'I can only see the machine. Let’s widen the frame. Oh! Who’s working beside it?',
-    'Vedo solo la macchina. Allarghiamo l’inquadratura. Oh! Chi ci lavora accanto?',
+    'Just a wheel? Pull back. There’s the driver. Wider still… Three people! The crop hid their work.',
+    'Solo una ruota? Allarghiamo. Ecco chi guida. Ancora un po’… Tre persone! Il ritaglio nascondeva il loro lavoro.',
     'niko',
   );
   line(
     'film-choices',
-    'I widened the frame to show the workers. A note explaining that choice is called paradata.',
-    'Ho allargato la foto per mostrare chi lavora. Le note che spiegano queste scelte si chiamano paradati.',
+    'I wrote down why I widened the frame. That note is paradata. It explains a choice I made.',
+    'Ho scritto perché ho allargato l’inquadratura. Note così si chiamano paradati. Spiegano una mia scelta.',
     'mira',
   );
   line(
-    'film-voices',
-    'Hussey built this reaper. Why might he defend it? Compare his words with the jury report.',
-    'Hussey costruì la mietitrice. Perché la difendeva? Confronta le sue parole con il rapporto della giuria.',
-    'mira',
+    'film-copies',
+    'What if a file gets damaged? Save a second copy. Compare their digital fingerprints to spot a change.',
+    'E se il file si rovina? Salva una copia. Confronta le due impronte digitali per scoprire se cambia qualcosa.',
+    'niko',
   );
   line(
     'film-keep',
-    'Keep the whole photo, its museum record and your note together. That’s how digital heritage helps the next detective check your story.',
+    'Keep the whole photograph, its museum record and your note together. That’s how digital heritage lets another detective check your story.',
     'Conserva la foto intera, la scheda del museo e la tua nota. Così il patrimonio digitale aiuta il prossimo detective a verificare la storia.',
     'mira',
   );
   line(
     'film-close',
-    'What would you ask the people who drove those reapers?',
-    'Che cosa chiederesti a chi guidava quelle mietitrici?',
+    'We have the report. What would you ask the people who drove those reapers?',
+    'Abbiamo il rapporto. Cosa chiederesti a chi guidava quelle mietitrici?',
     'niko',
   );
   line('film-replay', 'Watch the film again.', 'Riguarda il film.', 'mira');
@@ -209,7 +209,7 @@ window.Trail.reel = [
   [79, 'harvest', 'harvest', 'Date of the photo', 'Data della foto'],
   [86.5, 'crop', 'harvest', 'Full photograph', 'Foto intera'],
   [94, 'choices', 'harvest', 'Check the frame', 'Controlla il taglio'],
-  [101.5, 'voices', 'defence', 'His words · p. 48', 'Le parole · p. 48'],
+  [101.5, 'copies', 'harvest', 'File check', 'Controllo file'],
   [109, 'keep', 'harvest', 'Yorkshire Museum', 'Yorkshire Museum'],
   [119, 'close', 'fieldPrint', 'Reaper print', 'Stampa'],
 ];

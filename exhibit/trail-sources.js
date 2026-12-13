@@ -402,6 +402,19 @@
       ),
     );
     made(
+      'fileCheck',
+      'S9-jpg · F-' + lang,
+      t('Preserving a file', 'Conservare un file'),
+      t('Same photo, different code?', 'Stessa foto, codice diverso?'),
+      t(
+        'We changed one byte in a test copy. The film shows the first eight characters of each file’s SHA-256 code. Compare the full codes to check a copy. To date the photo, read the museum record.',
+        'Abbiamo cambiato un byte in una copia di prova. Il film mostra i primi otto caratteri dei codici SHA-256. Confronta i codici interi per verificare la copia. Per la data, leggi la scheda del museo.',
+      ),
+      'history/field-1900-1912.jpg',
+      null,
+      'Yorkshire Museum · YORYM S79',
+    );
+    made(
       'voices',
       'V1-' + lang + ' · V2-' + lang,
       t('Voices and readings', 'Voci e letture'),
@@ -527,11 +540,14 @@
         const frame = T.reel.filter((r) => r[0] <= time).pop() || T.reel[0];
         const shown =
           {
-            medal: ['mccormickFace', 'clog'],
+            medal: ['mccormickFace', 'portrait', 'clog'],
             hall: ['bronte','bronteFace','interior'],
             view: ['puseyFace'],
             defence: ['portrait'],
-            voices: ['portrait', 'later'],
+            copies: ['fileCheck', 'camera'],
+            missing: ['defence', 'later'],
+            horses: ['hall'],
+            palace: ['cards'],
             harvest: ['camera'],
             crop: ['camera'],
             choices: ['camera', 'edition'],

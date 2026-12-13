@@ -70,33 +70,38 @@
 
   window.Trail.archive = function ({ root, role, t, state, say, sfx, finish, save, onLeave, go, icon }) {
     const magnet = role === 'archivist';
-    // [file, original width, crop x/y/w/h, highlighted word centre x/y, width].
-    // Coordinates use the bundled images. The text always stays on the page.
+    // Scan: [file, original width, crop x/y/w/h, hit centre x/y].
+    // Ink: [first x, last x, baseline y] measured on the original image.
+    // The target can be much larger than the letters underlined on the scan.
     const notes = {
       defence: {
         label: 'Hussey · p. 48',
         portrait: hussey,
         stamp: t('Bad setup?', 'Regolazione?'),
-        scan: ['../hussey-room/assets/testimony-detail.webp', 1038, 8, 124, 1019, 345, 317, 302, 128],
+        scan: ['../hussey-room/assets/testimony-detail.webp', 1038, 8, 124, 1019, 345, 320, 302],
+        ink: [260, 380, 317], word: 'adjusted',
         compact: [50, 165, 540, 255],
       },
       clog: {
         label: 'Pusey · p. 232',
         portrait: pusey,
         stamp: t('A jam!', 'Si inceppa!'),
-        scan: ['../assets/jury232.jpg', 1400, 68, 1059, 643, 218, 147, 1237, 85],
+        scan: ['../assets/jury232.jpg', 1400, 68, 1059, 643, 218, 147, 1237],
+        ink: [107, 187, 1249], word: 'clogged',
         compact: [52, 1072, 386, 206],
       },
       signed: {
         label: 'Hussey · p. 49',
         stamp: t('Signed · 1852', 'Firma · 1852'),
-        scan: ['art/hussey-signature.webp', 1400, 0, 24, 1400, 202, 540, 179, 100],
+        scan: ['art/hussey-signature.webp', 1400, 0, 24, 1400, 202, 540, 179],
+        ink: [500, 581, 205], word: '1852',
         compact: [120, 21, 615, 205],
       },
       copy: {
         label: t('Title page', 'Frontespizio'),
         stamp: t('Reprint · 1897', 'Ristampa · 1897'),
-        scan: ['art/hussey-reprint.webp', 1000, 104, 268, 650, 168, 424, 395, 62],
+        scan: ['art/hussey-reprint.webp', 1000, 104, 268, 650, 168, 421, 395],
+        ink: [396, 446, 408], word: '1897',
         compact: [235, 250, 375, 194],
       },
     };
@@ -108,8 +113,9 @@
     let drag, frame, rect, centres, radius, diameter, reach, timer, fieldHeight;
     const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 
-    function cropStyle(scan, crop, prefix) {
-      const [, width, , , , , dx, dy, mark] = scan;
+    function cropStyle({scan, ink}, crop, prefix) {
+      const [, width, , , , , dx, dy] = scan;
+      const [start, end, baseline] = ink;
       const [x, y, w, h] = crop;
       return Object.entries({
         aspect: w / h,
@@ -118,7 +124,9 @@
         imageY: (-100 * y) / h + '%',
         spotX: (100 * (dx - x)) / w + '%',
         spotY: (100 * (dy - y)) / h + '%',
-        mark: (100 * mark) / w + '%',
+        inkX: (100 * (start - x)) / w + '%',
+        inkY: (100 * (baseline - y)) / h + '%',
+        mark: (100 * (end - start)) / w + '%',
       })
         .map(([key, value]) => `--${prefix}-${key}:${value};`)
         .join('');
@@ -126,7 +134,7 @@
 
     function note(id, zoom) {
       const { label, portrait, scan, stamp, compact } = notes[id];
-      const geometry = cropStyle(scan, scan.slice(2, 6), 'large') + cropStyle(scan, compact, 'small');
+      const geometry = cropStyle(notes[id], scan.slice(2, 6), 'large') + cropStyle(notes[id], compact, 'small');
       const button = !zoom
         ? `<button type="button" class="ar-spark" data-spark="${id}" aria-label="${t('Search', 'Cerca')} · ${label}"></button>`
         : '';
@@ -144,12 +152,23 @@
     function pages(zoom = false) {
       return `<div class="ar-pages${zoom ? ' ar-zoom' : ''}">${ids.map((id) => note(id, zoom)).join('')}</div>`;
     }
+    // Keep the discoveries visible beside the witness cards too. The inset
+    // repeats the marked pixels, never a retyped version of the source.
+    function clipping(id) {
+      const {scan, ink: [start, end, y]} = notes[id];
+      const w = (end - start) * 1.16;
+      const box = [(start + end - w) / 2, y - w * .53, w, w * .64];
+      return `<span class="ar-sample" aria-hidden="true" style="${cropStyle(notes[id], box, 'large')}">
+        <span class="ar-cut"><img alt="" src="${scan[0]}"><span class="ar-ink"></span></span>
+      </span>`;
+    }
 
     root.innerHTML = `<section class="ar-room${magnet ? ' ar-magnet' : ''}">
       <div class="ar-top">
         <h2>${t('Hidden clues', 'Indizi nascosti')}</h2>
         <div class="ar-count" aria-live="polite"></div>
         <button type="button" class="ar-help" data-voice="archive-help" data-archive-help>${sparkle}<span>${t('Hint', 'Aiuto')}</span></button>
+        <button type="button" class="ar-help" data-archive-review hidden></button>
       </div>
       <div class="ar-desk">
         <div class="ar-field" tabindex="0" role="group" aria-label="${t('Move the lens with the arrow keys or press Tab to search each page.', 'Muovi la lente con le frecce o usa Tab per cercare in ogni pagina.')}">
@@ -172,14 +191,22 @@
       glass = q('.ar-lens'),
       zoom = q('.ar-zoom');
     const help = q('.ar-help'), paper = q('.ar-pages'), desk = q('.ar-desk');
+    const review = q('[data-archive-review]'), tools = q('.ar-tools');
     const hinge = q('.ar-hinge'), grip = q('.ar-grip'), scale = q('.ar-tools input'), dial = q('.ar-tools output');
     const sparks = Object.fromEntries(ids.map((id) => [id, q(`[data-spark="${id}"]`)]));
 
-    function markFound(id) {
-      root.querySelectorAll(`[data-note="${id}"]`).forEach((note) => note.classList.add('ar-found'));
+    function markFound(id, fresh = false) {
+      root.querySelectorAll(`[data-note="${id}"]`).forEach((note) => {
+        note.classList.add('ar-found');
+        const ink = document.createElement('span');
+        ink.className = fresh ? 'ar-ink ar-writing' : 'ar-ink';
+        ink.setAttribute('aria-hidden', 'true');
+        note.querySelector('.ar-cut').append(ink);
+      });
       sparks[id].disabled = true;
+      sparks[id].setAttribute('aria-label', notes[id].label + ' · ' + t('Underlined', 'Sottolineato') + ' · ' + notes[id].word);
       sparks[id].classList.remove('ar-hinted');
-      sparks[id].innerHTML = burst;
+      sparks[id].innerHTML = fresh ? burst : '';
     }
     function score() {
       q('.ar-count').innerHTML =
@@ -242,7 +269,7 @@
       found.push(id);
       save();
       sfx('spark');
-      markFound(id);
+      markFound(id, true);
       score();
       if (field.contains(document.activeElement)) field.focus({ preventScroll: true });
       if (need().length) {
@@ -250,7 +277,7 @@
       } else {
         help.disabled = true;
         say(['archive-' + id, 'archive-gap', 'archive-keep']);
-        timer = setTimeout(showWitnesses, 800);
+        if (!drag) revealAfterReading();
       }
     }
     function search(x, y, finger) {
@@ -267,17 +294,25 @@
       if (nearest) capture(nearest);
     }
 
+    function revealAfterReading() {
+      // The final underline gets a full reading pause after the hand lifts.
+      // Keep the original, zoomable desk for a return visit at any time.
+      desk.classList.add('ar-collected');
+      timer = setTimeout(showWitnesses, 2200);
+    }
+
     function showWitnesses() {
-      observer.disconnect();
       cancelAnimationFrame(frame);
-      desk.classList.remove('ar-lift');
-      q('.ar-tools').remove();
-      const focused = field.contains(document.activeElement) || document.activeElement === help;
-      q('.ar-top h2').textContent = t('A missing voice', 'Una voce mancante');
+      desk.classList.remove('ar-lift', 'ar-collected');
+      const focused = desk.contains(document.activeElement) || document.activeElement === help;
       help.hidden = true;
+      review.hidden = false;
       const heading = t('Mark the empty frame', 'Segna la cornice vuota');
       const replay = t('Replay clue', 'Riascolta l’indizio');
-      q('.ar-desk').innerHTML = `<div class="ar-witnesses">
+      const result = document.createElement('div');
+      result.className = 'ar-desk ar-result';
+      desk.after(result);
+      result.innerHTML = `<div class="ar-witnesses">
         <div class="ar-pair">
           <button type="button" data-voice="archive-signed" title="${replay}"><img src="${quill}" alt="">${speaker}${notes.signed.stamp}</button>
           <button type="button" data-voice="archive-copy" title="${replay}">${speaker}${notes.copy.stamp}</button>
@@ -306,8 +341,8 @@
       pages.innerHTML = `<strong>${icon('book')}${inspect}</strong>
         ${ids
           .map(
-            (id) => `<button type="button" data-archive-source="${source[id]}">
-          <img alt="" src="${notes[id].scan[0]}"><span>${notes[id].label.replace('p. ', 'p.&nbsp;')}</span>${icon('search')}
+            (id) => `<button type="button" data-archive-source="${source[id]}" aria-label="${notes[id].label} · ${notes[id].word}">
+          ${clipping(id)}<span>${notes[id].label.replace('p. ', 'p.&nbsp;')}</span>${icon('search')}
         </button>`,
           )
           .join('')}`;
@@ -319,6 +354,20 @@
       });
       q('.ar-room').append(pages);
       const keep = q('[data-archive-keep]');
+      function display(reading) {
+        result.hidden = reading;
+        desk.hidden = tools.hidden = !reading;
+        q('.ar-top h2').textContent = reading ? t('Your clues', 'I tuoi indizi') : t('A missing voice', 'Una voce mancante');
+        review.textContent = reading ? t('Back', 'Indietro') : t('Review clues', 'Rivedi indizi');
+        if (reading) measure();
+      }
+      display(!!state.reviewing);
+      review.onclick = () => {
+        state.reviewing = !state.reviewing;
+        save();
+        display(state.reviewing);
+        (state.reviewing ? field : keep).focus({preventScroll: true});
+      };
       // Children can catch sparks faster than the recordings. Keep all four
       // clues available in the final scene, including after a language change.
       root.querySelectorAll('.ar-witnesses [data-voice]:not([data-archive-keep])').forEach((button) => {
@@ -339,12 +388,7 @@
       observer.disconnect();
     });
     score();
-    if (!need().length) {
-      showWitnesses();
-      say(['archive-gap', 'archive-keep']);
-      return;
-    }
-    found.forEach(markFound);
+    found.forEach(id => markFound(id));
     measure();
     observer.observe(paper);
     magnify();
@@ -359,12 +403,12 @@
     });
     function trace() {
       frame = null;
-      if (!drag || !need().length) return;
+      if (!drag) return;
       const { x, y, handle } = drag;
       search(x, handle ? y - reach : y, handle ? drag : null);
     }
     field.addEventListener('pointerdown', (e) => {
-      if (drag || !e.isPrimary || e.button !== 0 || !need().length) return;
+      if (drag || !e.isPrimary || e.button !== 0 || desk.classList.contains('ar-collected')) return;
       e.preventDefault();
       measure();
       const x = e.clientX - rect.left, y = e.clientY - rect.top;
@@ -385,7 +429,7 @@
       else position(x, y);
     });
     field.addEventListener('pointermove', (e) => {
-      if (drag?.id !== e.pointerId || !need().length) return;
+      if (drag?.id !== e.pointerId) return;
       rect = paper.getBoundingClientRect();
       drag.x = e.clientX - rect.left;
       drag.y = e.clientY - rect.top;
@@ -397,7 +441,7 @@
       if (drag?.id !== e.pointerId) return;
       cancelAnimationFrame(frame);
       frame = null;
-      if (e.type === 'pointerup' && need().length) {
+      if (e.type === 'pointerup') {
         if (drag.moved || (drag.onGrip && !drag.target)) trace();
         else if (drag.target) {
           position(...centres[drag.target]);
@@ -407,6 +451,7 @@
       drag = null;
       desk.classList.remove('ar-lift');
       position(focusX * rect.width, focusY * rect.height);
+      if (!need().length && review.hidden) revealAfterReading();
     }
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       field.addEventListener(event, release);
@@ -416,7 +461,7 @@
       const dir = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[
         e.key
       ];
-      if (!dir || !need().length) return;
+      if (!dir) return;
       e.preventDefault();
       search(focusX * rect.width + dir[0], focusY * rect.height + dir[1]);
     });
@@ -426,6 +471,9 @@
       position(...centres[id]);
       capture(id);
     }));
-    say(magnet ? ['archive-start', 'archive-power'] : 'archive-start');
+    if (!need().length) {
+      showWitnesses();
+      say(state.reviewing ? 'archive-' + found[found.length - 1] : ['archive-gap', 'archive-keep']);
+    } else say(magnet ? ['archive-start', 'archive-power'] : 'archive-start');
   };
 })();

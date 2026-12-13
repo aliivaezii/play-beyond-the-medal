@@ -1,6 +1,39 @@
 /* The same shot list drives the MP4, readable story and source links. */
 (() => {
   const T = window.Trail;
+  // Pause timings measured from the recorded lines. Each pair is the film
+  // time and the first word of the following caption, in English then Italian.
+  // Read story keeps the paragraph intact. The MP4 and phone use these breaks.
+  const breaks = {
+    palace: [[[2.27, 2], [4.53, 10]], [[2.712, 2], [5.032, 9]]],
+    hall: [[[9.567, 7]], [[9.54, 7]]],
+    horses: [[[14.277, 5]], [[14.79, 7]]],
+    medal: [[[21.265, 5], [23.215, 10]], [[20.792, 3], [22.982, 9]]],
+    view: [[[28.39, 6], [30.18, 12]], [[28.8, 7], [30.61, 12]]],
+    defence: [[[34.225, 3]], [[34.105, 3]]],
+    repair: [[[39.33, 3]], [[39.441, 4]]],
+    missing: [[[45.405, 6]], [[45.565, 4]]],
+    dates: [[[51.48, 4], [54.05, 10]], [[53.66, 7]]],
+    archive: [[[59.648, 4]], [[60.078, 4]]],
+    use: [[[67.105, 8], [69.045, 12]], [[67.125, 10], [68.995, 14]]],
+    change: [[[74.14, 5], [75.64, 11]], [[74.42, 6], [76.04, 12]]],
+    harvest: [[[81.34, 6], [83.92, 14]], [[80.91, 5], [84.47, 12]]],
+    crop: [[[88.45, 5], [90.16, 10]], [[88.63, 4], [90.25, 10]]],
+    choices: [[[96.89, 8], [98.59, 12]], [[97.18, 6], [99.16, 11]]],
+    copies: [[[103.8, 6], [105.19, 10]], [[104.486, 9], [106.606, 14]]],
+    keep: [[[113.63, 11]], [[113.12, 12]]],
+    close: [[[120.706, 4]], [[120.83, 3]]],
+  };
+  T.filmCaption = (i, time, lang) => {
+    const name = T.reel[i][1];
+    const words = T.lines['film-' + name][lang].split(' ');
+    let from = 0;
+    for (const [at, next] of breaks[name][lang === 'it' ? 1 : 0]) {
+      if (time < at) return words.slice(from, next).join(' ');
+      from = next;
+    }
+    return words.slice(from).join(' ');
+  };
   const illustrations = {
     palace: 'art/history/palace-1851.jpg',
     hall: 'art/history/transept-1851.jpg',
@@ -14,7 +47,6 @@
     archive: '../assets/hussey_statement_p48.png',
     use: 'art/history/transept-1851.jpg',
     change: 'art/trail-pose-0.webp',
-    voices: '../assets/hussey_statement_p48.png',
     close: '../assets/hussey.jpg',
   };
   T.film = ({ root, run, state: s, t, lang, text, icon, go, save, onLeave, muted, celebrate, say }) => {
@@ -152,9 +184,11 @@
         frame = i;
         $('#film-source span').textContent = label(i);
         $('.phone-subtitles strong').textContent = T.filmReader(key(i), lang);
-        $('.phone-subtitles span').textContent = text(key(i));
       }
-      overlay.hidden = reel[i][1] !== 'change';
+      const subtitle = T.filmCaption(i, time, lang);
+      const phone = $('.phone-subtitles span');
+      if (phone.textContent !== subtitle) phone.textContent = subtitle;
+      overlay.hidden = reel[i][1] !== 'change' || time < reel[i][0] + 2.13;
       range.value = time;
       $('time').textContent = timeLabel(time) + ' / ' + timeLabel(T.reelLength);
     }

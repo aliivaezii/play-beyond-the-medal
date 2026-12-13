@@ -65,6 +65,7 @@
 .ar-room .ar-help[hidden] {
   display: none;
 }
+.ar-room .ar-help:disabled { visibility: hidden; }
 .ar-help svg {
   width: 28px;
 }
@@ -239,6 +240,37 @@
   max-width: none;
   display: block;
 }
+/* The underline shares the clipping rectangle and rotation of the scan.
+   Keep it independent of the touch target, the lens and the hint star. */
+.ar-ink {
+  position: absolute;
+  pointer-events: none;
+  left: var(--large-inkX);
+  top: var(--large-inkY);
+  width: var(--large-mark);
+  height: clamp(2.4px, .31vw, 3.8px);
+  transform: translateY(-50%) rotate(-.8deg);
+  transform-origin: left center;
+  background: #c01923;
+  border-radius: 45% 28% 42% 23%;
+  mix-blend-mode: multiply;
+}
+.ar-ink.ar-writing {
+  animation: ar-write .28s ease-out;
+}
+.ar-zoom .ar-ink { height: clamp(1.6px, .23vw, 2.8px); }
+@keyframes ar-write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+.ar-desk.ar-collected .ar-lens {
+  visibility: hidden;
+  opacity: 0;
+}
+.ar-desk.ar-collected:not(.ar-lift) .ar-lens { transition: opacity .25s .9s, visibility 0s 1.15s; }
+.ar-collected .ar-rail { visibility: hidden; }
+.ar-tools[hidden] { display: none; }
+.ar-room [data-archive-review] { background: #ffce5c; padding-inline: 14px; }
 .ar-word {
   position: absolute;
   left: var(--large-spotX);
@@ -624,10 +656,15 @@
   .ar-crop {
     --aspect: var(--small-aspect);
   }
-  .ar-cut img {
+  .ar-field .ar-cut img {
     width: var(--small-imageWidth);
     left: var(--small-imageX);
     top: var(--small-imageY);
+  }
+  .ar-field .ar-ink {
+    left: var(--small-inkX);
+    top: var(--small-inkY);
+    width: var(--small-mark);
   }
   .ar-word {
     width: var(--small-mark);
@@ -639,7 +676,7 @@
   }
   .ar-stamp {
     top: auto;
-    bottom: -7px;
+    bottom: -14px;
     right: 0;
     line-height: 1.2;
     text-align: center;
@@ -859,16 +896,17 @@
 .ar-sources span {
   flex: 1;
 }
-.ar-sources img {
+.ar-sources .ar-sample {
+  position: relative;
   flex: none;
-  width: 32px;
-  height: 33px;
-  object-fit: cover;
-  border: 1px solid #986b2e;
+  width: 58px;
+  aspect-ratio: 1 / .64;
+  outline: 1px solid #986b2e;
   border-radius: 3px;
-  transform: rotate(-4deg);
-  box-shadow: 0 1px #835111;
+  transform: rotate(-3deg);
+  overflow: hidden;
 }
+.ar-sample .ar-ink { height: 2.5px; }
 .ar-sources button .ico {
   width: 18px;
   height: 18px;
@@ -890,9 +928,7 @@
     gap: 5px;
     padding-inline: 5px;
   }
-  .ar-sources img {
-    width: 26px;
-  }
+  .ar-sources .ar-sample { width: clamp(41px,12vw,55px); }
   .ar-sources span {
     font-size: clamp(12px, 3.6vw, 15px);
   }
