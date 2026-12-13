@@ -116,14 +116,14 @@
   );
   line(
     'film-archive',
-    'A scan makes a digital copy. I can zoom in and check his words!',
-    'La scansione è una copia digitale. Posso ingrandirla e controllare le sue parole!',
+    'Someone scanned this page. Now I can zoom in and read Hussey’s words from home!',
+    'Qualcuno ha scansionato la pagina. Da casa posso ingrandire le parole di Hussey!',
     'niko',
   );
   line(
     'film-use',
-    'This old photo, saved online, is digital heritage! Keep its date and a link to the museum.',
-    'Questa foto d’epoca online fa parte del patrimonio digitale! Conserva la data e il link al museo.',
+    'The museum dates this photo to 1851. Details like the date and place are called metadata.',
+    'Il museo data la foto al 1851. Informazioni come la data e il luogo si chiamano metadati.',
     'mira',
   );
   line(
@@ -133,9 +133,39 @@
     'niko',
   );
   line(
+    'film-harvest',
+    'Is this our trial? Look at the date! This harvest happened about fifty years later.',
+    'È la nostra prova? Guarda la data! Questa mietitura avvenne circa cinquant’anni dopo.',
+    'niko',
+  );
+  line(
+    'film-crop',
+    'I can only see the machine. Let’s widen the frame. Oh! Who’s working beside it?',
+    'Vedo solo la macchina. Allarghiamo l’inquadratura. Oh! Chi ci lavora accanto?',
+    'niko',
+  );
+  line(
+    'film-choices',
+    'I widened the frame to show the workers. A note explaining that choice is called paradata.',
+    'Ho allargato la foto per mostrare chi lavora. Le note che spiegano queste scelte si chiamano paradati.',
+    'mira',
+  );
+  line(
+    'film-voices',
+    'Hussey wrote these words. We used AI to read them aloud. His real voice remains a mystery.',
+    'Le parole sono di Hussey. La voce è creata con l’intelligenza artificiale. Come parlava davvero?',
+    'mira',
+  );
+  line(
+    'film-keep',
+    'Keep the whole photo, its museum record and your note together. That’s how digital heritage helps the next detective check your story.',
+    'Conserva la foto intera, la scheda del museo e la tua nota. Così il patrimonio digitale aiuta il prossimo detective a verificare la storia.',
+    'mira',
+  );
+  line(
     'film-close',
-    'You chose the clues. Whose side would you look for next?',
-    'Hai scelto gli indizi. Ora chi vorresti ascoltare?',
+    'What would you ask the people who drove those reapers?',
+    'Che cosa chiederesti a chi guidava quelle mietitrici?',
     'niko',
   );
   line('film-replay', 'Watch the film again.', 'Riguarda il film.', 'mira');
@@ -176,6 +206,11 @@ window.Trail.reel = [
   [57.75, 'archive', 'defence', 'Scan · p. 48', 'Scansione · p. 48'],
   [63.875, 'use', 'interior', 'Photo record', 'Scheda della foto'],
   [72, 'change', 'both', 'Your clue', 'Il tuo indizio'],
-  [79, 'close', 'hall', 'Palace print', 'Litografia'],
+  [79, 'harvest', 'harvest', 'Date of the photo', 'Data della foto'],
+  [86.5, 'crop', 'harvest', 'Full photograph', 'Foto intera'],
+  [94, 'choices', 'harvest', 'Check the frame', 'Controlla il taglio'],
+  [101.5, 'voices', 'defence', 'His words · p. 48', 'Le parole · p. 48'],
+  [109, 'keep', 'harvest', 'Yorkshire Museum', 'Yorkshire Museum'],
+  [119, 'close', 'fieldPrint', 'Reaper print', 'Stampa'],
 ];
-window.Trail.reelLength = 85;
+window.Trail.reelLength = 125;

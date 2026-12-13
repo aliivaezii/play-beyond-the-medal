@@ -410,10 +410,20 @@ body.film-wide #hud {
   color: #a54726;
   font-size: 17px;
 }
-#film-still img {
+#film-still { min-width: 0; display: block; }
+#film-still span { display:block; font-size:14px; font-weight:800; margin-top:4px; }
+#film-still :is(img,svg) {
   width: 100%;
   height: min(40svh, 360px);
   object-fit: contain;
+}
+#film-still svg[viewBox] {
+  display: block;
+  margin: auto;
+  width: min(100%, 58svh);
+  height: auto;
+  aspect-ratio: 3/2;
+  overflow: hidden;
 }
 .story-steps button {
   color: var(--cream);
@@ -473,7 +483,7 @@ body.film-wide #hud {
   .story-steps {
     justify-content: center;
   }
-  #film-still img {
+  #film-still :is(img,svg) {
     height: min(26svh, 230px);
   }
   .front .actions {

@@ -224,6 +224,7 @@
     const last = read('last'),
       resume = roles.includes(last) && !!read(last);
     root.innerHTML = `<dialog id="credits"><h2>${t('Behind the game', 'Dietro il gioco')}</h2>
+    ${T.creatorCredits?.(t) || ''}
     <p>${t('The photographs and printed pages come from historical collections. Tap the book during play to check a source.', 'Le foto e le pagine provengono da raccolte storiche. Durante il gioco tocca il libro per verificare una fonte.')}</p>
     <p>${t('Niko and Mira are fictional. We used AI for illustrations and synthetic voices. The map, field experiment and newspaper are our inventions.', 'Niko e Mira sono personaggi di fantasia. Abbiamo usato l’IA per illustrazioni e voci sintetiche. La mappa, l’esperimento e il giornale sono nostre invenzioni.')}</p>
     <small>Digital Heritage · Politecnico di Torino · Group 1</small><form method="dialog"><button class="primary">${t('Back', 'Indietro')}</button></form></dialog><div class="cover">

@@ -579,3 +579,73 @@ body[data-view='coda'] {
 #my-ending:hover {
   text-decoration: underline;
 }
+
+/* Keep the class credits readable at the end and in the title dialog. */
+.creator-credits {
+  text-align: center;
+  margin: 20px auto 0;
+  width: min(100%, 840px);
+  border-top: 1px solid #c29957;
+  padding: 14px 0 3px;
+  line-height: 1.18;
+}
+.creator-credits h3 {
+  font: 400 clamp(22px,2.1vw,30px)/1.12 Gloock,Georgia,serif;
+  margin: 0 0 12px;
+}
+.creator-credits > div {
+  display: grid;
+  gap: 12px 8px;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  justify-items: center;
+}
+.creator-credits figure {
+  margin: 0;
+  text-align: left;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+.creator-credits b { display:block; font-size: 1.08em; }
+.creator-credits img {
+  width: clamp(60px,5vw,78px);
+  height: auto;
+  border-radius: 50%;
+  border: 2px solid #e8ba6a;
+  background: #ffe4a3;
+}
+.creator-credits small { display:block; margin-top: 11px; font-size: 12px; }
+#credits:has(.creator-credits) {
+  max-width: min(94vw,640px);
+  max-height: 89svh;
+  padding: clamp(16px,3vw,30px);
+  font-size: 16px;
+  line-height: 1.35;
+}
+#credits:has(.creator-credits) h2 { font: 400 30px Gloock, Georgia, serif; }
+#credits .creator-credits { margin: 16px 0; border-top: none; padding-top: 0; }
+#credits .creator-credits figure { flex-direction:column; text-align:center; gap:5px; }
+#credits .creator-credits img { width: clamp(72px,8vw,95px); }
+#credits .creator-credits h3 { font: 800 17px DM,sans-serif; }
+#credits:has(.creator-credits) p { text-align: left; margin: .7em 0; }
+#credits:has(.creator-credits) form {
+  position: sticky;
+  bottom: -1px;
+  background: var(--cream);
+  padding-block: 4px 8px;
+}
+body[data-view='coda'] .trail-game:has(.creator-credits) .ed-stage { height: min(43svh,410px); }
+body[data-view='coda'] .trail-game:has(.creator-credits) .ed-result h2 { font-size: clamp(31px,3.55vw,52px); }
+body[data-view='coda'] .trail-game:has(.creator-credits) .ed-result p { font-size: clamp(17px,1.7vw,22px); margin-block: 10px; }
+@media (max-width:760px) {
+  .creator-credits { margin-top: 10px; }
+  .creator-credits figure { flex-direction:column; text-align:center; gap:4px; font-size:14px; }
+  body[data-view='coda'] .trail-game:has(.creator-credits) .ed-stage { height: clamp(150px,22svh,245px); }
+  body[data-view='coda'] .trail-game:has(.creator-credits) .ed-result h2 { font-size: 28px; }
+}
+@media (max-width:510px) {
+  .creator-credits > div { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  body[data-view='coda'] .creator-credits figure { flex-direction:row; width:100%; text-align:left; font-size:13px; gap:6px; }
+  body[data-view='coda'] .creator-credits img { width: clamp(46px,14vw,61px); }
+}

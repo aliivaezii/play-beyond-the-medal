@@ -1,21 +1,22 @@
 /* The same shot list drives the MP4, readable story and source links. */
 (() => {
   const T = window.Trail;
-  const stills = [
-    'art/history/palace-1851.jpg',
-    'art/history/transept-1851.jpg',
-    '../assets/hussey.jpg',
-    '../assets/jury232.jpg',
-    'art/pusey.webp',
-    '../assets/hussey_statement_p48.png',
-    'art/thompson-chain.webp',
-    '../assets/hussey.jpg',
-    'art/hussey-signature.webp',
-    '../assets/hussey_statement_p48.png',
-    'art/history/transept-1851.jpg',
-    'art/trail-pose-0.webp',
-    '../hussey-room/assets/crystal-palace.webp',
-  ];
+  const illustrations = {
+    palace: 'art/history/palace-1851.jpg',
+    hall: 'art/history/transept-1851.jpg',
+    horses: '../assets/hussey.jpg',
+    medal: '../assets/jury232.jpg',
+    view: 'art/pusey.webp',
+    defence: '../assets/hussey_statement_p48.png',
+    repair: 'art/thompson-chain.webp',
+    missing: '../assets/hussey.jpg',
+    dates: 'art/hussey-signature.webp',
+    archive: '../assets/hussey_statement_p48.png',
+    use: 'art/history/transept-1851.jpg',
+    change: 'art/trail-pose-0.webp',
+    voices: '../assets/hussey_statement_p48.png',
+    close: '../assets/hussey.jpg',
+  };
   T.film = ({ root, run, state: s, t, lang, text, icon, go, save, onLeave, muted, celebrate, say }) => {
     const $ = (q) => root.querySelector(q),
       reel = T.reel,
@@ -28,6 +29,8 @@
       return 0;
     };
     const key = (i) => 'film-' + reel[i][1];
+    const still = (i) => reel[i][2] === 'harvest'
+      ? 'art/history/field-1900-1912.jpg' : illustrations[reel[i][1]];
     const label = (i) => reel[i][lang === 'en' ? 3 : 4];
     const source = () => go('album', reel[frame][1] === 'change' && wall.added ? wall.added : reel[frame][2]);
     function finish() {
@@ -90,7 +93,19 @@
         frame = i;
         s.time = reel[frame][0];
         s.paused = false;
-        $('#film-still img').src = stills[i];
+        const picture = $('#film-still');
+        const shot = reel[i][1];
+        picture.innerHTML = '<img alt="">';
+        if (reel[i][2] === 'harvest') {
+          // Use the same source pixels as Photo hunt. Turning the page widens
+          // the frame even with reduced motion or no video decoder.
+          const plate = T.lensPhoto(shot === 'crop' ? 'machine' : 'group', t);
+          if (shot === 'crop' || shot === 'choices') {
+            picture.innerHTML = `<svg viewBox="${plate.crop.join(' ')}" aria-hidden="true">
+              <image href="${plate.image}" width="${plate.size[0]}" height="${plate.size[1]}"/></svg>`;
+          } else picture.querySelector('img').src = plate.image;
+          picture.insertAdjacentHTML('beforeend', `<span>${plate.date} · ${plate.ref}</span>`);
+        } else picture.querySelector('img').src = still(i);
         $('.film-leaf small').textContent =
           `${i + 1} / ${reel.length}   ·   ${T.filmReader(key(i), lang)}`;
         $('.film-leaf p').textContent = text(key(i));
@@ -139,16 +154,19 @@
         $('.phone-subtitles strong').textContent = T.filmReader(key(i), lang);
         $('.phone-subtitles span').textContent = text(key(i));
       }
-      overlay.hidden = time < reel[11][0] || time >= reel[12][0];
+      overlay.hidden = reel[i][1] !== 'change';
       range.value = time;
       $('time').textContent = timeLabel(time) + ' / ' + timeLabel(T.reelLength);
     }
+    let needsTap = false;
     const status = () => {
       if (!live) return;
       $('#film-toggle').setAttribute('aria-label', video.paused ? play : paused);
       $('#film-toggle').innerHTML = icon(video.paused ? 'play' : 'pause');
-      $('#film-play').hidden = !video.paused;
-      $('#film-narrate').hidden = !video.paused || video.ended || video.muted;
+      // When a reader pauses to inspect a scan, keep the page unobstructed.
+      // Reserve the recovery prompts for a refused start or a stalled stream.
+      $('#film-play').hidden = !video.paused || !needsTap;
+      $('#film-narrate').hidden = !video.paused || !needsTap || video.ended || video.muted;
     };
     // Keep an explicit playback action above the poster if activation is
     // denied or the connection stalls. Never autoplay muted to evade a denial.
@@ -156,7 +174,8 @@
     function loading() {
       clearTimeout(waiting);
       waiting = setTimeout(() => {
-        if (live && !video.ended && (video.paused || video.readyState < 3)) {
+        if (live && !video.ended && video.readyState < 3) {
+          needsTap = true;
           video.pause();
           status();
         }
@@ -166,7 +185,10 @@
       if (!live) return;
       loading();
       video.play().catch(() => {
-        if (live && video.paused) status();
+        if (live && video.paused) {
+          needsTap = true;
+          status();
+        }
       });
     }
     const toggle = () => (video.paused ? start() : video.pause());
@@ -234,6 +256,7 @@
     video.onwaiting = loading;
     video.onplaying = () => {
       clearTimeout(waiting);
+      needsTap = false;
       status();
     };
     video.onloadedmetadata = () => {
@@ -249,7 +272,7 @@
     };
     video.playsInline = true;
     video.muted = muted;
-    video.poster = stills[locate(s.time || 0)];
+    video.poster = still(locate(s.time || 0));
     video.src = 'film/history-' + lang + '.mp4';
     sync(s.time || 0);
     if (!s.paused) start();

@@ -171,7 +171,8 @@
       <section class="heritage-rule"><strong>${t('Digital heritage','Patrimonio digitale')}</strong>
       <span>${text('sources-rule')}</span></section>
       <div class="actions"><button id="edition-source" class="secondary">${icon('book')} ${t('Source', 'Fonte')}</button>
-      <button id="edition-front" data-voice="editor-next" class="primary">${t('My newspaper', 'Il mio giornale')} ${icon('arrow')}</button></div></div></section>`;
+      <button id="edition-front" data-voice="editor-next" class="primary">${t('My newspaper', 'Il mio giornale')} ${icon('arrow')}</button></div></div></section>
+      ${T.creatorCredits?.(t) || ''}`;
     root.querySelector('#edition-front').onclick = () => {
       go('front');
       celebrate();
