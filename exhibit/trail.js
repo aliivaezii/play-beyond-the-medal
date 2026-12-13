@@ -129,6 +129,41 @@
     control.querySelector('span').textContent = playing
       ? t('Music on', 'Musica attiva') : t('Play music', 'Avvia musica');
   }
+  const behind = () => t('Behind the game', 'Dietro il gioco');
+  const creditsLabel = () => T.creators ? t('Created by', 'Un gioco di') : behind();
+
+  // Keep the title and ending in place, including the current narration cue.
+  // The classroom portraits only enter the document when the player opens it.
+  T.openCredits = (trigger) => {
+    if ($('#credits')) return;
+    const dialog = document.createElement('dialog');
+    dialog.id = 'credits';
+    dialog.setAttribute('aria-labelledby', 'credits-title');
+    dialog.innerHTML = `<div class="credits-content" tabindex="0">
+      <header><span>${T.creators?.course || 'Digital Heritage'}</span>
+        <h2 id="credits-title">${creditsLabel()}</h2></header>
+      ${T.creators?.portraits(t) || ''}
+      <section class="credit-story">
+        ${T.creators ? `<h3>${behind()}</h3>` : ''}
+        <p>${t('Open Sources to find the original pages and photos.', 'Apri Fonti per trovare le pagine e le foto originali.')}</p>
+        <p>${t('Niko and Mira are fictional. The readings of historical texts are modern.', 'Niko e Mira sono di fantasia. Le letture dei testi storici sono moderne.')}</p>
+      </section>
+      </div>
+      <form method="dialog"><button class="primary" autofocus>${icon('arrow')}${t('Back', 'Indietro')}</button></form>`;
+    const pause = $('#dock:not([hidden]) #pause');
+    let resume;
+    if (pause?.getAttribute('aria-label') === t('Pause', 'Pausa')) {
+      pause.click();
+      resume = $('#pause');
+    }
+    dialog.onclose = () => {
+      dialog.remove();
+      if (resume?.isConnected) resume.click();
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+  };
   function header() {
     const nav = (id, name, label, caption = '') =>
       `<button data-nav="${id}" aria-label="${label}" title="${label}">${name ? icon(name) : ''}${caption}</button>`;
@@ -163,9 +198,9 @@
           ? nav('title', 'home', t('Home', 'Inizio'))
           : nav(
               'credits',
-              'book',
-              t('Behind the game', 'Dietro il gioco'),
-              '<span>' + t('Behind the game', 'Dietro il gioco') + '</span>',
+              T.creators ? 'person' : 'book',
+              creditsLabel(),
+              '<span>' + creditsLabel() + '</span>',
             )
     }</div>
       <div class="nav-right">${
@@ -181,6 +216,7 @@
       }
       <button data-nav="sources" aria-label="${t('Sources on this screen', 'Fonti di questa schermata')}" title="${t('Sources on this screen', 'Fonti di questa schermata')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5M11 16h2M12 7v.25"/></svg><span>${t('Sources','Fonti')}</span></button>
       ${score}${mute}${languages}</div>`;
+    hud.querySelector('[data-nav=credits]')?.setAttribute('aria-haspopup', 'dialog');
     hud.classList.toggle('muted', muted);
     hud.onclick = (e) => {
       const action = e.target.closest('button')?.dataset.nav;
@@ -190,7 +226,7 @@
         return;
       }
       if (action === 'credits') {
-        $('#credits').showModal();
+        T.openCredits(e.target.closest('button'));
         return;
       }
       if (action === 'music') {
@@ -223,11 +259,7 @@
   function title() {
     const last = read('last'),
       resume = roles.includes(last) && !!read(last);
-    root.innerHTML = `<dialog id="credits"><h2>${t('Behind the game', 'Dietro il gioco')}</h2>
-    ${T.creatorCredits?.(t) || ''}
-    <p>${t('The photographs and printed pages come from historical collections. Tap the book during play to check a source.', 'Le foto e le pagine provengono da raccolte storiche. Durante il gioco tocca il libro per verificare una fonte.')}</p>
-    <p>${t('Niko and Mira are fictional. We used AI for illustrations and synthetic voices. The map, field experiment and newspaper are our inventions.', 'Niko e Mira sono personaggi di fantasia. Abbiamo usato l’IA per illustrazioni e voci sintetiche. La mappa, l’esperimento e il giornale sono nostre invenzioni.')}</p>
-    <small>Digital Heritage · Politecnico di Torino · Group 1</small><form method="dialog"><button class="primary">${t('Back', 'Indietro')}</button></form></dialog><div class="cover">
+    root.innerHTML = `<div class="cover">
       <div class="cover-art"><img alt="" src="art/trail-niko.webp"></div>
       <section class="cover-title">
         <div class="dateline">${t('London', 'Londra')} <i>✦</i> 1851</div>

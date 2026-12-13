@@ -1,6 +1,6 @@
 # The museum album
 
-Beyond the Medal · Digital Heritage · Group 1
+Beyond the Medal · Digital Heritage
 
 The project uses the scanned pages, prints and photographs below. A jury decision,
 a personal opinion and an inventor’s explanation support different claims.
@@ -11,7 +11,7 @@ Niko the fox and Mira are fictional. The project used ImageGen for the character
 settings and clue symbols. The moving field, newspaper and press are modern
 interpretations. The field’s settings and results are invented for play.
 The closing films combine camera moves, highlighting and an illustrated scan
-with archival images, synthetic narration and original music.
+with archival images, readings and original music.
 
 [Photographs and download records](history/README.md) · [Readings](../audio/README.md)
 [DM Sans licence](LICENSE-dm-sans.txt) · [Gloock licence](LICENSE-gloock.txt) · [Icon licences](../vendor/LICENSE-lucide.txt)

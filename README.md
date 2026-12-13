@@ -20,4 +20,4 @@ I progressi e gli appunti restano in questo browser. Evita dati personali negli 
 
 [Sources and images](exhibit/art/README.md) · [Photographs](exhibit/art/history/README.md) · [Narration](exhibit/audio/README.md) · [Music](exhibit/audio/score/README.md)
 
-Digital Heritage · Group 1 · Politecnico di Torino
+Digital Heritage · Politecnico di Torino

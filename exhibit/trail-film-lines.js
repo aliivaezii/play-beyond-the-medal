@@ -152,8 +152,8 @@
   );
   line(
     'film-voices',
-    'Hussey wrote these words. We used AI to read them aloud. His real voice remains a mystery.',
-    'Le parole sono di Hussey. La voce è creata con l’intelligenza artificiale. Come parlava davvero?',
+    'Hussey built this reaper. Why might he defend it? Compare his words with the jury report.',
+    'Hussey costruì la mietitrice. Perché la difendeva? Confronta le sue parole con il rapporto della giuria.',
     'mira',
   );
   line(

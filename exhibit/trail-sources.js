@@ -271,7 +271,7 @@
       detail,
       image,
       url,
-      citation = 'Beyond the Medal · Digital Heritage · Group 1',
+      citation = 'Beyond the Medal · Digital Heritage',
     ) => {
       items[key] = {
         title,
@@ -404,11 +404,11 @@
     made(
       'voices',
       'V1-' + lang + ' · V2-' + lang,
-      t('Synthetic voices', 'Voci sintetiche'),
+      t('Voices and readings', 'Voci e letture'),
       t('Who is speaking?', 'Chi parla?'),
       t(
-        'We used Kokoro to read the scripts. The historical voices are modern readings. Our team adapted and translated the words.',
-        'Abbiamo usato Kokoro per leggere i testi. Le voci storiche sono letture moderne. Il gruppo ha adattato e tradotto i testi.',
+        'The historical passages are modern readings. Open the album to compare the words with the printed page. The Italian text is our translation.',
+        'I brani storici sono letture moderne. Apri l’album per confrontare le parole con la pagina stampata. La traduzione italiana è nostra.',
       ),
       null,
       'https://huggingface.co/hexgrad/Kokoro-82M',
@@ -531,7 +531,7 @@
             hall: ['bronte','bronteFace','interior'],
             view: ['puseyFace'],
             defence: ['portrait'],
-            voices: ['portrait', 'voices'],
+            voices: ['portrait', 'later'],
             harvest: ['camera'],
             crop: ['camera'],
             choices: ['camera', 'edition'],

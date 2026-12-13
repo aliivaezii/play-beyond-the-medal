@@ -77,8 +77,8 @@
   );
   line(
     'editor-credits',
-    'I’m a made-up reporter. My voice and pictures were made with AI. The old pages in your album are scans.',
-    'Sono un giornalista di fantasia. La mia voce e i miei disegni sono fatti con l’intelligenza artificiale. Le pagine antiche sono scansioni.',
+    'I’m a fictional reporter. My job is to find clues. You can check my story against the scanned pages in your album.',
+    'Sono un giornalista di fantasia. Cerco gli indizi. Puoi controllare la mia storia sulle pagine digitalizzate del tuo album.',
     'niko',
   );
   line('editor-change', 'Choose another point of view.', 'Scegli un altro punto di vista.', 'mira');
@@ -172,7 +172,13 @@
       <span>${text('sources-rule')}</span></section>
       <div class="actions"><button id="edition-source" class="secondary">${icon('book')} ${t('Source', 'Fonte')}</button>
       <button id="edition-front" data-voice="editor-next" class="primary">${t('My newspaper', 'Il mio giornale')} ${icon('arrow')}</button></div></div></section>
-      ${T.creatorCredits?.(t) || ''}`;
+      <footer class="edition-team">
+        ${T.creators ? `<strong>${t('Created by', 'Un gioco di')}</strong><div>${T.creators.names}</div>` : '<strong>Digital Heritage</strong>'}
+        <button id="edition-creators" aria-haspopup="dialog">
+          ${T.creators ? icon('person') + t('Meet the team', 'Il team') : icon('book') + t('Behind the game', 'Dietro il gioco')}
+        </button>
+      </footer>`;
+    root.querySelector('#edition-creators').onclick = event => T.openCredits(event.currentTarget);
     root.querySelector('#edition-front').onclick = () => {
       go('front');
       celebrate();
@@ -236,7 +242,7 @@
       title: ed.title,
       language: lang,
       recordCreated: r.printed || null,
-      recordType: 'Visitor interpretation · Beyond the Medal · Group 1',
+      recordType: 'Visitor interpretation · Beyond the Medal',
       angle,
       source: references.map((k) => ({
         key: k,

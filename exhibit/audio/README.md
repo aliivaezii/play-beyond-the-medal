@@ -1,6 +1,6 @@
 # Voices in the album
 
-The project used Kokoro v1.0 stock presets for these synthetic readings. The
+These are modern readings of historical passages. The
 historical speakers’ real voices are unknown. The project translated the Italian
 extracts. Mira also explains the print dates and the chain of reporting.
 
