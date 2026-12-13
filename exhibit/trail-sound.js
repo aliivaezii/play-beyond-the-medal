@@ -299,6 +299,9 @@
       index = 0;
       mixScore();
       buttons();
+      const completed = afterQueue;
+      afterQueue = undefined;
+      if (typeof completed === 'function') completed();
     }
   }
   function play() {
@@ -325,7 +328,7 @@
             : 'art/trail-pose-0.webp'
         : 'art/mira.webp');
     $('name').textContent = historical
-      ? historical.name + ' · ' + config.t('modern reading', 'lettura moderna')
+      ? historical.name + ' · ' + config.t('modern reading', 'lettura tradotta')
       : speaker === 'niko'
         ? 'Niko'
         : 'Mira';
@@ -358,7 +361,9 @@
     };
     startVoice();
   }
-  function say(keys) {
+  let afterQueue;
+  function say(keys, onComplete) {
+    afterQueue = onComplete;
     stop();
     index = 0;
     held = paused = false;

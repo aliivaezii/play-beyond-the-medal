@@ -34,7 +34,26 @@
     'Designer. See the secret path in the printing press.',
     'Progettista. Vedi il percorso segreto nella tipografia.',
   );
-  line('begin', 'Where should we look first?', 'Dove cerchiamo prima?', 'niko');
+  line('begin', 'Find four clues to open the palace. Where should we look first?', 'Trova quattro indizi per aprire il palazzo. Da dove iniziamo?', 'niko');
+  line('map-lens', 'Find three people in a harvest photo. Keep one view.', 'Trova tre persone nella foto della mietitura. Salva un’inquadratura.');
+  line('map-film', 'The cinema is open! Watch the real story behind the medal.', 'Il cinema è aperto! Guarda la storia vera dietro la medaglia.', 'niko');
+  line('lock-film', 'Save your front page at the palace to open the cinema.', 'Salva la prima pagina al palazzo per aprire il cinema.');
+  line('map-choice', 'Choose your next stop. Green means you’ve been there.', 'Scegli la prossima tappa. Il verde indica le tappe già fatte.', 'niko');
+  line('map-photo-kept', 'You saved a picture. The people you see depend on how you frame it!', 'Hai salvato una foto. Chi si vede dipende dall’inquadratura!', 'niko');
+  line('map-saved', 'Your newspaper is ready. One last stop. Meet me at the cinema!', 'Il tuo giornale è pronto. Ultima tappa. Ci vediamo al cinema!', 'niko');
+  line('map-end', 'Case closed! Play again or try a different headline.', 'Caso risolto! Gioca ancora o prova un altro titolo.', 'niko');
+  line('press-tiles', 'My words fell out of the press! Tap the missing words in order, then print your sentence.', 'Le parole sono cadute dalla pressa! Tocca quelle mancanti in ordine e stampa la frase.', 'niko');
+  line('tiles-dates', 'One date belongs to Hussey’s account. The other belongs to this copy.', 'Una data riguarda il racconto di Hussey. L’altra riguarda questa copia.');
+  line('tiles-opinion', 'Who gave the medal? Who thought someone else deserved one too?', 'Chi assegnò la medaglia? E chi pensava che la meritasse anche un altro?');
+  line('tiles-later', 'Who passed the news to the judge? Who fixed the machine?', 'Chi riferì la notizia al giudice? Chi sistemò la macchina?');
+  line('tiles-try', 'Some pieces are mixed up. Check the clues and try the empty spaces again.', 'Alcuni pezzi sono fuori posto. Controlla gli indizi e riprova negli spazi vuoti.');
+  line('tiles-help', 'I’ll set one piece for you. Can you finish the rest?', 'Metto un pezzo al posto giusto. Riesci a finire tu?', 'niko');
+  line('tiles-proof-dates', 'Hussey signed his account in 1852. This copy was printed in 1897.', 'Hussey firmò il suo racconto nel 1852. Questa copia fu stampata nel 1897.');
+  line('tiles-proof-opinion', 'The jury awarded McCormick a medal. Pusey thought Hussey deserved one too.', 'La giuria assegnò una medaglia a McCormick. Pusey pensava che anche Hussey la meritasse.');
+  line('tiles-proof-later', 'Thompson told Pusey that Hussey fixed the machine at a later test.', 'Thompson raccontò a Pusey che Hussey sistemò la macchina in una prova successiva.');
+  line('tiles-print', 'Print', 'Stampa');
+  line('sources-rule', 'Keep the original, record its date, and show what you changed. Now someone else can check your story.', 'Conserva l’originale, annota la data e mostra cosa hai cambiato. Così gli altri possono verificare il tuo racconto.');
+  line('voices-rule', 'These are modern voices telling the story from old pages.', 'Sono voci di oggi che raccontano la storia delle pagine antiche.');
   line('map-archive', 'Look for clues on the old pages.', 'Cerca gli indizi nelle vecchie pagine.');
   line('map-field', 'Race through the wheat field.', 'Corri nel campo di grano.');
   line(
@@ -51,8 +70,8 @@
   );
   line(
     'lock-wall',
-    'We need the jury’s missing page. Follow the gold pins!',
-    'Ci manca la pagina della giuria. Segui i segnaposti dorati!',
+    'Visit the archive, the field, the photo hunt and the jury. Tap Hint to see what’s left.',
+    'Visita l’archivio, il campo, la caccia alla foto e la giuria. Tocca Aiuto per vedere cosa manca.',
     'niko',
   );
   line(

@@ -235,7 +235,7 @@
         ),
         url: 'https://www.metmuseum.org/art/collection/search/263303',
         ref: 'The Met, 1982.1010.3',
-        voice: 'film-hall',
+        voice: 'album-hall',
         citation: t('Photo, 1851 · The Met · 1982.1010.3', 'Foto del 1851 · The Met · 1982.1010.3'),
         detail: t(
           'Look behind the fountain. A tree grew inside the palace! The reapers were tested out in the fields.',
@@ -272,6 +272,171 @@
       <image width="${w}" height="${h}" href="${xml(href)}"/></svg>`;
   }
 
+  // Keep the selected point in coordinates of the visible source or crop.
+  // Letterboxing is outside the picture and must not shift the point of focus.
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  function hit(box, aspect, event) {
+    if (!event?.detail || event.target.closest('.tc-lens')) return null;
+    const width = Math.min(box.width, box.height * aspect);
+    const height = width / aspect;
+    return {
+      x: clamp(.5 + (event.clientX - box.left - box.width / 2) / width, 0, 1),
+      y: clamp(.5 + (event.clientY - box.top - box.height / 2) / height, 0, 1),
+    };
+  }
+
+  // The album and photo hunt share one viewport. Magnification never changes
+  // which part of the glass plate the player keeps for the print.
+  window.Trail.pictureViewer = function ({ t, onLeave, sfx }) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'tc-viewer';
+    dlg.setAttribute('aria-labelledby', 'tc-view-title');
+    const control = (key, glyph, label) =>
+      `<button type="button" data-viewer="${key}" aria-label="${label}" title="${label}">${glyph}</button>`;
+    dlg.innerHTML = `<header>
+      <h2 id="tc-view-title"></h2>
+      ${control('close', '×', t('Close', 'Chiudi'))}
+    </header>
+    <div class="tc-view" tabindex="0" role="group" aria-describedby="tc-view-help"
+      aria-label="${t('Detail view', 'Vista dettagliata')}" aria-keyshortcuts="ArrowLeft ArrowRight ArrowDown ArrowUp Home">
+      <div class="tc-scan"></div>
+    </div>
+    <footer>
+      <span id="tc-view-help">${t('Tap to zoom. Drag to move.', 'Tocca per ingrandire. Trascina per spostarti.')}</span>
+      <div class="tc-view-tools">
+        ${control('out', '−', t('Zoom out', 'Riduci'))}
+        <output aria-live="polite"></output>
+        ${control('in', '+', t('Zoom in', 'Ingrandisci'))}
+        ${control('fit', t('Fit', 'Adatta'), t('Fit to screen', 'Adatta allo schermo'))}
+      </div>
+    </footer>`;
+    const view = dlg.querySelector('.tc-view'), image = dlg.querySelector('.tc-scan');
+    const button = k => dlg.querySelector('[data-viewer="' + k + '"]');
+    const pointers = new Map();
+    let trigger, aspect, width, height, scale, area, point, tapping;
+    function draw() {
+      point.x = clamp(point.x, 0, 1);
+      point.y = clamp(point.y, 0, 1);
+      if (scale === 1) point = { x: .5, y: .5 };
+      image.style.transform = `scale(${scale}) translate3d(${-100 * point.x}%,${-100 * point.y}%,0)`;
+      const percent = Math.round(scale * 100) + '%';
+      const output = dlg.querySelector('output');
+      if (output.value !== percent) output.value = percent;
+      button('out').disabled = scale <= 1;
+      button('in').disabled = scale >= 8;
+      view.classList.toggle('tc-enlarged', scale > 1);
+    }
+    function measure() {
+      if (!dlg.open) return;
+      area = view.getBoundingClientRect();
+      width = Math.min(area.width, area.height * aspect);
+      height = width / aspect;
+      image.style.width = width + 'px';
+      image.style.height = height + 'px';
+      draw();
+    }
+    const observer = new ResizeObserver(measure);
+    function close() {
+      observer.disconnect();
+      pointers.clear();
+      if (dlg.open) dlg.close();
+      dlg.remove();
+      trigger?.setAttribute('aria-pressed', 'false');
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    }
+    onLeave(close);
+    dlg.oncancel = (e) => { e.preventDefault(); close(); };
+    button('close').onclick = close;
+    const at = p => ({
+      x: point.x + (p.x - area.left - area.width / 2) / (width * scale),
+      y: point.y + (p.y - area.top - area.height / 2) / (height * scale),
+    });
+    function zoom(value, from, to = from) {
+      const anchor = from && at(from);
+      scale = clamp(value, 1, 8);
+      // A pinch may move and zoom at the same time. Keep the source pixel
+      // between the fingers fixed relative to their moving midpoint.
+      if (anchor) {
+        const after = at(to);
+        point.x += anchor.x - after.x;
+        point.y += anchor.y - after.y;
+      }
+      draw();
+    }
+    button('fit').onclick = () => zoom(1);
+    button('in').onclick = () => zoom(scale * 1.5);
+    button('out').onclick = () => zoom(scale / 1.5);
+    dlg.onkeydown = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'Home' || e.key === '0') zoom(1);
+      else if (e.key === '+' || e.key === '=') zoom(scale * 1.5);
+      else if (e.key === '-') zoom(scale / 1.5);
+      else if (e.key.startsWith('Arrow')) {
+        const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft');
+        const dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp');
+        point.x += dx * 70 / (width * scale);
+        point.y += dy * 70 / (height * scale);
+        draw();
+      } else return;
+      e.stopPropagation();
+      e.preventDefault();
+    };
+    const position = e => ({ x: e.clientX, y: e.clientY });
+    view.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoom(scale * Math.exp(-clamp(e.deltaY, -150, 150) / 400), position(e));
+    }, { passive: false });
+    const midpoint = () => {
+      const [a, b] = pointers.values();
+      if (!b) return a;
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, span: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) };
+    };
+    view.onpointerdown = (e) => {
+      if (e.button !== 0 || pointers.size >= 2) return;
+      view.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, position(e));
+      tapping = pointers.size === 1 ? position(e) : null;
+    };
+    view.onpointermove = (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      const before = midpoint();
+      pointers.set(e.pointerId, position(e));
+      const after = midpoint();
+      if (tapping && Math.hypot(after.x - tapping.x, after.y - tapping.y) < 5) return;
+      tapping = null;
+      zoom(after.span ? scale * after.span / before.span : scale, before, after);
+    };
+    view.onpointerup = view.onpointercancel = view.onlostpointercapture = (e) => {
+      if (!pointers.delete(e.pointerId)) return;
+      if (tapping && e.type === 'pointerup') {
+        point = at(position(e));
+        zoom(scale >= 8 ? 1 : scale * 2);
+      }
+      tapping = null;
+    };
+    return (opener, item, source, event) => {
+      const box = source.getBoundingClientRect();
+      const w = item.crop?.[2] || source.naturalWidth;
+      const h = item.crop?.[3] || source.naturalHeight;
+      if (!w || !h) return;
+      aspect = w / h;
+      const focus = hit(box, aspect, event);
+      point = focus || { x: .5, y: .5 };
+      scale = focus ? 2 : 1;
+      trigger = opener;
+      trigger.setAttribute('aria-pressed', 'true');
+      dlg.querySelector('h2').textContent = item.title;
+      image.innerHTML = facsimile(item);
+      document.body.append(dlg);
+      dlg.showModal();
+      measure();
+      observer.observe(view);
+      sfx('pop');
+      view.focus({ preventScroll: true });
+    };
+  };
+
   function close(ctx) {
     return `<button type="button" class="tc-back secondary" data-collection="back">${ctx.icon('arrow')}${ctx.t('Back', 'Indietro')}</button>`;
   }
@@ -289,6 +454,7 @@
   window.Trail.album = function (ctx) {
     const { root, state, t, text, say, icon, sfx, save, back, onLeave } = ctx;
     const list = records(ctx);
+    const inspect = window.Trail.pictureViewer(ctx);
     const ids = Object.keys(list);
     // Let visitors follow an idea across different kinds of evidence.
     const related = {
@@ -353,6 +519,8 @@
             <p class="tc-quote" data-voice="${item.voice}">${xml(text(item.voice))}</p>
             ${item.detail ? `<p>${xml(item.detail)}</p>` : ''}
             <button type="button" class="primary" data-collection="listen">${icon('ear')}${t('Listen again', 'Riascolta')}</button>
+            ${ids[index] === 'bronte' ? `<button type="button" class="tc-retelling secondary"
+              data-collection="witness" data-voice="witness-bronte">${icon('play')}${t('Hear a modern reading', 'Ascolta una lettura tradotta')}</button>` : ''}
             ${
               reader
                 ? `<details><summary>${t('Portrait credit', 'Fonte del ritratto')}</summary>
@@ -376,17 +544,13 @@
       find('previous').onclick = () => turn(index - 1, 'previous');
       find('next').onclick = () => turn(index + 1, 'next');
       find('listen').onclick = () => say(reading);
+      if (find('witness')) find('witness').onclick = () => say('witness-bronte');
       if (pair) find('related').onclick = () => turn(ids.indexOf(pair[0]), 'related');
       const chooser = root.querySelector('select');
       chooser.onchange = () => turn(ids.indexOf(chooser.value), 'index');
       const zoom = find('zoom');
-      zoom.onclick = () => {
-        const open = zoom.getAttribute('aria-pressed') !== 'true';
-        zoom.setAttribute('aria-pressed', String(open));
-        zoom.setAttribute('aria-label', open ? t('Zoom out', 'Riduci') : t('Enlarge', 'Ingrandisci'));
-        sfx(open ? 'pop' : 'tick');
-        zoom.querySelector('.tc-window').scrollTo(0, 0);
-      };
+      zoom.setAttribute('aria-haspopup', 'dialog');
+      zoom.onclick = (e) => inspect(zoom, item, zoom.querySelector('.tc-mount > *'), e);
       if (focus) (focus === 'index' ? chooser : find(focus) || find('listen')).focus({ preventScroll: true });
       say(first ? [...reading, 'album-turn'] : reading);
     }
@@ -399,19 +563,6 @@
     }
     function pageKeys(e) {
       if (e.target.tagName === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (find('zoom')?.getAttribute('aria-pressed') === 'true') {
-        if (e.key === 'Escape') {
-          e.stopPropagation();
-          find('zoom').click();
-        }
-        if (e.target === find('zoom') && e.key.startsWith('Arrow')) {
-          e.preventDefault();
-          const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft');
-          const dy = Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp');
-          root.querySelector('.tc-window').scrollBy(dx * 70, dy * 70);
-        }
-        return;
-      }
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       if (e.key === 'ArrowLeft') turn(index - 1, 'previous');

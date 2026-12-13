@@ -111,7 +111,7 @@
         voices = [];
       if (!full || (s.slot && !s.pending)) {
         panel = `<div class="tray">${spare.map((k) => clue(k, 'pick')).join('')}</div>`;
-        voices = [phase, ...spare.map((k) => 'card-' + k)];
+        voices = [phase, ...(phase === 'build' ? ['witness-mccormick'] : []), ...spare.map((k) => 'card-' + k)];
       } else if (s.pending) {
         panel = T.editions.choices(ctx, s.angle);
         voices = ['editor-choose', ...T.editions.ids.map((k) => 'angle-' + k)];
@@ -146,9 +146,12 @@
       root.innerHTML = `<section class="wall">
         <h2>${prompt[phase]}${s.slot ? `<button id="cancel" aria-label="${t('Cancel swap', 'Annulla scambio')}">${icon('close')}</button>` : ''}</h2>
         <div class="shelf">${shelf}</div>
-        <div class="wall-caption">${icon('medal')} ${text('card-medal')}</div>
+        <div class="wall-caption">${icon('medal')} ${text('card-medal')}
+        <button id="medal-voice" data-voice="witness-mccormick"><img src="art/mccormick.webp" alt="">
+          ${icon('speak')} ${t('McCormick’s early attempts','I primi tentativi di McCormick')} · p. 231</button></div>
         ${panel}</section>`;
       records();
+      $('#medal-voice').onclick = () => say('witness-mccormick');
       if ($('[data-record="model"]'))
         $('[data-record="model"]').onclick = () => {
           run.rooms.studio = { choice: 'field' };
@@ -270,7 +273,8 @@
       <div class="actions">
         ${action('my-collection', 'editor-record', t('My editions', 'Edizioni') + ' ' + Math.max(1, Object.keys(run.editions || {}).length) + '/4', 'book')}
         ${action('lens', 'photo-game', t('Photo hunt', 'Caccia alla foto'), 'photo')}
-        ${action('replay-film', 'film-replay', t('Replay film', 'Rivedi il film'), 'play')}
+        ${run.finale ? action('replay-film', 'film-replay', t('Replay film', 'Rivedi il film'), 'play') :
+          action('replay-film', 'map', t('Back to map', 'Torna alla mappa'), 'home')}
         ${action('return-wall', 'swap-more', t('Edit', 'Modifica'), 'swap')}
         ${action('bonus', 'bonus', t('School camera', 'Foto a scuola'), 'school')}
         ${action('prints', 'prints', t('Print story', 'Stampa storia'), 'photo', 'primary')}
@@ -294,7 +298,8 @@
       }, 680);
       ctx.onLeave(() => clearTimeout(snap));
     }
-    root.querySelector('#my-ending').onclick = () => go('coda');
+    root.querySelector('#my-ending').onclick = () => go(run.finale ? 'coda' : 'map');
+    if (!run.finale) root.querySelector('#my-ending').title = t('Find the cinema on the map','Trova il cinema sulla mappa');
     root.querySelector('#my-collection').onclick = () => {
       run.rooms.record = { select: T.editions.angleOf(result) };
       go('record');
@@ -304,6 +309,7 @@
       go('lens', 'record');
     };
     root.querySelector('#replay-film').onclick = () => {
+      if (!run.finale) return go('map');
       run.rooms.film = {};
       go('film');
     };
@@ -328,7 +334,7 @@
       'photo-game',
       ...(result.note ? [result.note] : []),
       ...(result.note === 'note-designer' ? ['heritage-bronte'] : []),
-      'film-replay',
+      run.finale ? 'film-replay' : 'map',
       'swap-more',
       'bonus',
       'prints',

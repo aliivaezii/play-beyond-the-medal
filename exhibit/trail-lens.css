@@ -362,3 +362,57 @@
     gap: 8px;
   }
 }
+
+/* The image remains an exact 3:2 crop at every viewport size. A separate
+   control inspects the current frame without stepping the camera. */
+.lens-camera { position: relative; min-width: 0 }
+#lens-view.lens-explore { cursor: zoom-in }
+#lens-zoom {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #153c3a;
+  background: #ffcd5d;
+  border: 2px solid currentColor;
+  box-shadow: 0 3px #183e40;
+  font-size: 19px;
+}
+#lens-zoom:active { transform: translateY(2px); box-shadow: 0 1px #183e40 }
+body[data-view='lens'] #scene.trail-game {
+  width: min(calc(100% - 32px), 1390px);
+}
+@media (min-width: 736px) {
+  .lens-room {
+    width: min(100%, max(725px, calc(150svh - 130px)));
+    grid-template-columns: minmax(0, 1fr) clamp(236px, 26vw, 344px);
+  }
+  .lens-camera { max-width: min(100%, max(390px, calc(150svh - 590px))); justify-self: center }
+}
+@media (max-width: 735px) {
+  .lens-room { max-width: 610px }
+  .lens-room header .secondary { min-width: 44px }
+  #lens-zoom { top: 8px; right: 8px }
+}
+@media (max-width: 500px) and (max-height: 760px) {
+  body[data-view='lens'] #scene.trail-game {
+    width: calc(100% - 18px);
+    padding-block: 7px;
+  }
+  .lens-room { gap: 8px; padding: 8px }
+  .lens-room .lens-tools { column-gap: 8px; row-gap: 7px }
+  .lens-strip { width: min(48%, 183px); padding: 6px; gap: 5px }
+  .lens-strip button { width: 44px; min-width: 0 }
+  #lens-action { width: calc(52% - 8px); font-size: 15px; padding-inline: 5px }
+  #lens-action .ico { width: 17px }
+  .lens-date { font-size: 13px }
+}
+@media (max-width: 345px) {
+  #lens-action .ico { display: none }
+  .lens-strip { width: 154px }
+  #lens-action { width: calc(100% - 162px) }
+}

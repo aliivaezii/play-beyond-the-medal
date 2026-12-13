@@ -169,17 +169,13 @@
 .tc-zoom[aria-pressed='true'] .tc-lens {
   background: #b4e1bc;
 }
-.tc-zoom[aria-pressed='true'] .tc-window {
-  align-items: start;
-  overscroll-behavior: contain;
-}
-.tc-zoom[aria-pressed='true'] .tc-mount {
-  width: max(175%, 680px);
-}
-.tc-zoom[aria-pressed='true'] .tc-mount img,
-.tc-zoom[aria-pressed='true'] .tc-mount svg {
-  max-height: none;
-}
+/* Keep the preview in place while its modal viewer is open. Changing
+   preview geometry here would change the point the player selected. */
+.tc-zoom { cursor: zoom-in }
+.tc-zoom .tc-window { overflow: hidden }
+.tc-zoom img { -webkit-user-drag: none }
+.tc-zoom svg[viewBox] { overflow: hidden }
+.tc-album .tc-retelling { font-size: clamp(14px, 1.65cqw, 16px) }
 
 .tc-reader {
   font-size: 16px;
@@ -453,4 +449,161 @@
   .tc-issued {
     animation: none;
   }
+}
+
+
+/* Large image space in both the album and the separate detail viewer.
+   The studio shares the older book components but keeps its print layout. */
+body[data-view='album'] #scene.trail-game { width: min(calc(100% - 32px), 1390px) }
+.tc-collection.tc-album { width: 100% }
+.tc-album .tc-window { height: clamp(200px, 37svh, 510px) }
+.tc-album .tc-mount > * { max-height: clamp(195px, calc(37svh - 5px), 505px) }
+.tc-album .tc-nav button { min-width: 44px }
+@container (min-width: 885px) {
+  .tc-album .tc-book {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    background: linear-gradient(90deg, #fff1ce 61%, #edcc91 62.3%, #fff8e4 64%);
+  }
+}
+@media (min-width: 920px) {
+  .tc-album {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 24px;
+  }
+  .tc-album header, .tc-album .tc-book { grid-column: 1 / -1 }
+  .tc-album .tc-index { margin-top: 15px; align-self: center; white-space: nowrap }
+  .tc-album .tc-index select { flex: 1 }
+  .tc-album .tc-chronology { margin-top: 23px }
+}
+@container (max-width: 660px) {
+  .tc-album .tc-window { height: clamp(172px, min(29svh, 57cqw), 276px) }
+  .tc-album .tc-mount > * { max-height: clamp(167px, min(calc(29svh - 5px), calc(57cqw - 5px)), 271px) }
+  .tc-album .tc-caption { font-size: 13px }
+  .tc-album .tc-book { grid-template-columns: minmax(0, 1fr) }
+}
+@container (max-width: 440px) {
+  .tc-album .tc-nav { justify-self: end; gap: 5px }
+  .tc-album .tc-back { padding-inline: 8px }
+  .tc-album .tc-index select { font-size: 16px }
+}
+html:has(.tc-viewer[open]) { overflow: hidden }
+dialog.tc-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  color: #fff5dc;
+  background: #112e30;
+  text-align: left;
+}
+.tc-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tc-viewer::backdrop { backdrop-filter: none; background: #102828 }
+.tc-viewer header, .tc-viewer footer, .tc-view-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tc-viewer header, .tc-viewer footer {
+  min-width: 0;
+  padding: 9px clamp(10px, 2.4vw, 36px);
+}
+.tc-viewer header { border-bottom: 1px solid #ffffff30 }
+.tc-viewer footer { border-top: 1px solid #ffffff30 }
+.tc-viewer h2 {
+  font-size: clamp(16px, 2.25vw, 25px);
+  line-height: 1.14;
+  text-wrap: balance;
+  margin: 0;
+}
+.tc-viewer button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: 850;
+  line-height: 1;
+  background: #25504e;
+  color: #fff7db;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #91b5a2;
+}
+.tc-viewer button:disabled { opacity: .46 }
+.tc-viewer button:focus-visible { outline: 3px solid #ffca52; box-shadow: none !important }
+.tc-viewer button[data-viewer='close'] {
+  color: #123737;
+  background: #ffce63;
+  font-size: 30px;
+}
+.tc-viewer button[data-viewer='fit'] {
+  margin-left: 4px;
+  border-radius: 24px;
+  padding-inline: 17px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.tc-viewer output {
+  font-size: 17px;
+  font-weight: 850;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  min-width: 5ch;
+}
+#tc-view-help { font-size: clamp(14px, 1.7vw, 18px); font-weight: 600 }
+.tc-view {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #204643, #081a1b);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: zoom-in;
+}
+.tc-view:focus-visible { outline: 3px solid #ffd870; outline-offset: -3px }
+.tc-view.tc-enlarged { cursor: grab }
+.tc-view.tc-enlarged:active { cursor: grabbing }
+.tc-scan {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.tc-scan img, .tc-scan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+@media (max-width: 570px) {
+  .tc-viewer footer { flex-direction: column-reverse; gap: 7px }
+  .tc-viewer header, .tc-viewer footer { padding-block: 7px }
+  .tc-view-tools { gap: 11px }
+  #tc-view-help { text-align: center; font-size: 13px }
+}
+@media (max-height: 500px) {
+  .tc-viewer header, .tc-viewer footer { padding-block: 3px }
+  .tc-viewer footer { flex-direction: row; justify-content: center }
+  #tc-view-help { display: none }
 }

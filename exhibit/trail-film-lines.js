@@ -1,7 +1,59 @@
-/* Niko and Mira are present-day narrators. The film pairs every excerpt with
-   a source and never gives the machine operators invented testimony. */
+/* Niko and Mira narrate. The historical voices read identified extracts
+   in modern performances. Italian lines are translations. No words have
+   been invented for the people who operated the reapers. */
 (() => {
-  const { line } = window.Trail;
+  const T = window.Trail;
+  const { line } = T;
+  const cast = window.ExpeditionCast ??= {};
+  cast.hussey ??= {
+    name: 'Obed Hussey',
+    portrait: '../hussey-room/assets/source-portrait.webp',
+    statementImage: '../assets/hussey_statement_p48.png',
+    statementUrl: 'https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up',
+    source: { en: 'Account, p. 48', it: 'Racconto, p. 48' },
+    label: { en: 'Inventor · reading of his words', it: 'Inventore · lettura tradotta' },
+  };
+  T.filmReader = (id, lang) => {
+    const speaker = T.lines[id].speaker;
+    if (speaker === 'niko') return 'Niko';
+    if (speaker === 'mira') return 'Mira';
+    return cast[speaker].name + (lang === 'it' ? ' · lettura tradotta' : ' · modern reading');
+  };
+
+  // S5, printed p. 48, opening paragraph. Hussey's explanation, not a finding.
+  line(
+    'witness-hussey',
+    'My machine was very improperly adjusted for the work and wrongly put together…',
+    'La mia macchina era regolata molto male per quel lavoro e montata male…',
+    'hussey',
+  );
+  line(
+    'witness-rain',
+    'The trial was made in unripe wheat on a rainy day.',
+    'La prova si svolse tra il grano ancora verde, in una giornata di pioggia.',
+    'hussey',
+  );
+  // S3, p. 231, quoted statement. McCormick is recalling his early work.
+  line(
+    'witness-mccormick',
+    'Up to this period nothing but loss of time and money resulted from my efforts.',
+    'Fino a quel momento, i miei sforzi mi erano costati soltanto tempo e denaro.',
+    'mccormick',
+  );
+  // S3, p. 232, left column, following Pusey's personal assessment.
+  line(
+    'witness-pusey',
+    'We have, then, two good American reaping-machines.',
+    'Abbiamo dunque due buone mietitrici americane.',
+    'pusey',
+  );
+  // S6, p. 425. Brontë to her father on 7 June 1851, describing the building.
+  line(
+    'witness-bronte',
+    'It is a wonderful place—vast, strange, new, and impossible to describe.',
+    'È un luogo meraviglioso, immenso, strano, nuovo, impossibile da descrivere.',
+    'bronte',
+  );
   line(
     'photo-harvest',
     'Look at the people beside this reaper. This photo shows a different harvest, many years later.',
@@ -10,80 +62,80 @@
   );
   line(
     'film-palace',
-    'London, 1851. This is a real photograph of the Crystal Palace.',
-    'Londra, 1851. Questa è una vera fotografia del Palazzo di Cristallo.',
+    'London, 1851. See that glass palace in the photo? Our mystery starts here!',
+    'Londra, 1851. Vedi il palazzo di vetro? Qui inizia il mistero!',
     'niko',
   );
   line(
     'film-hall',
-    'At the Great Exhibition, people came to see inventions from around the world.',
-    'Alla Grande Esposizione si potevano vedere invenzioni da tutto il mondo.',
-    'mira',
+    'It is a wonderful place—vast, strange, new, and impossible to describe.',
+    'È un luogo meraviglioso, immenso, strano, nuovo, impossibile da descrivere.',
+    'bronte',
   );
   line(
     'film-horses',
-    'Out in the fields, judges tested two American reapers. Horses pulled these machines to cut grain.',
-    'Nei campi, la giuria provò due mietitrici americane. I cavalli trainavano queste macchine per tagliare il grano.',
+    'At the Great Exhibition, judges tested two American reapers. Horses pulled these machines to cut grain.',
+    'Alla Grande Esposizione i giudici provarono due mietitrici americane. Trainate da cavalli, tagliavano il grano.',
     'mira',
   );
   line(
     'film-medal',
-    'McCormick’s reaper earned a medal. Hussey’s sometimes jammed, so it went home without one.',
-    'La mietitrice di McCormick vinse una medaglia. Quella di Hussey a volte si bloccava e rimase senza premio.',
+    'Both reapers could earn a medal. McCormick’s did. Hussey’s sometimes jammed.',
+    'Entrambe potevano vincere una medaglia. Vinse quella di McCormick. Quella di Hussey a volte si bloccava.',
     'mira',
   );
   line(
     'film-view',
-    'Wait! On that very page, Pusey, the jury chairman, thought Hussey deserved one too.',
-    'Aspetta! Su quella stessa pagina Pusey, il presidente della giuria, scrisse che anche Hussey ne meritava una.',
+    'Wait! On this very page, the jury chairman, Pusey, thought Hussey deserved a medal too!',
+    'Aspetta! Qui Pusey, presidente della giuria, scrisse che anche Hussey meritava una medaglia!',
     'niko',
   );
   line(
     'film-defence',
-    'Hussey wrote that he was away. He blamed the way the machine was set up.',
-    'Hussey scrisse che era assente. Secondo lui la macchina era regolata male.',
-    'mira',
+    'My machine was very improperly adjusted for the work…',
+    'La mia macchina era regolata molto male per quel lavoro…',
+    'hussey',
   );
   line(
     'film-repair',
-    'Thompson told Pusey about a later test. Hussey fixed a similar problem there.',
-    'Thompson raccontò a Pusey di una prova successiva. Lì Hussey risolse un problema simile.',
+    'Thompson told Pusey that Hussey fixed a similar fault at a later test.',
+    'Thompson riferì a Pusey che Hussey risolse un problema simile in una prova successiva.',
     'mira',
   );
   line(
     'film-missing',
-    'That could explain the jam. But what did the workers see? Their words are missing from these pages.',
-    'Forse fu quello il motivo del blocco. Ma cosa videro i lavoratori? Qui mancano le loro parole.',
+    'A clue! We still can’t be sure. These pages leave out the workers’ voices.',
+    'Un indizio! Ci resta un dubbio. Qui manca la voce di chi guidava la macchina.',
     'niko',
   );
   line(
     'film-dates',
-    'Hussey’s account is dated 1852. This copy was printed in 1897.',
-    'Il racconto di Hussey è del 1852. Questa copia fu stampata nel 1897.',
+    'Hussey signed his account in 1852. The publishers printed this copy in 1897.',
+    'Hussey firmò nel 1852. Gli editori ristamparono il racconto nel 1897.',
     'mira',
   );
   line(
     'film-archive',
-    'Someone scanned these pages. Now we can read them together, wherever we are.',
-    'Qualcuno ha digitalizzato queste pagine. Ora possiamo leggerle insieme, ovunque siamo.',
+    'A scan makes a digital copy. I can zoom in and check his words!',
+    'La scansione è una copia digitale. Posso ingrandirla e controllare le sue parole!',
     'niko',
   );
   line(
     'film-use',
-    'That’s digital heritage. Keep the picture, its date and a link to the original, so others can check.',
-    'Questo è il patrimonio digitale. Conserva l’immagine, la data e il collegamento alla fonte. Così tutti possono verificare.',
+    'This old photo, saved online, is digital heritage! Keep its date and a link to the museum.',
+    'Questa foto d’epoca online fa parte del patrimonio digitale! Conserva la data e il link al museo.',
     'mira',
   );
   line(
     'film-change',
-    'I nearly called it the best reaper in the world. You changed one clue, and I changed my story!',
-    'Stavo per chiamarla la migliore mietitrice del mondo. Hai cambiato un indizio e io ho cambiato il mio racconto!',
+    'Your swap changed my story! A medal tells me who won. It can’t explain a jam.',
+    'Con il tuo scambio hai cambiato la mia storia! La medaglia dice chi ha vinto. Non spiega il blocco.',
     'niko',
   );
   line(
     'film-close',
-    'One medal, many stories. Whose voice would you look for next?',
-    'Una medaglia, tante storie. Quale voce cercherai adesso?',
+    'You chose the clues. Whose side would you look for next?',
+    'Hai scelto gli indizi. Ora chi vorresti ascoltare?',
     'niko',
   );
   line('film-replay', 'Watch the film again.', 'Riguarda il film.', 'mira');
@@ -113,7 +165,7 @@
 // Each source opens a specific album leaf instead of dropping the reader at the first page.
 window.Trail.reel = [
   [0, 'palace', 'exterior', 'Photo · 1851', 'Foto · 1851'],
-  [6.5, 'hall', 'interior', 'Inside the palace', 'Dentro il palazzo'],
+  [6.5, 'hall', 'bronte', 'Letter · p. 425', 'Lettera · p. 425'],
   [11.5, 'horses', 'fieldPrint', 'Reaper print', 'Stampa'],
   [18.875, 'medal', 'medal', 'Jury · p. 232', 'Giuria · p. 232'],
   [25.75, 'view', 'opinion', 'Pusey · p. 232', 'Pusey · p. 232'],

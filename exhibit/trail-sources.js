@@ -461,14 +461,15 @@
       case 'roles':
         return ['jobs', 'niko', 'medal', 'clog'];
       case 'map':
-        return ['exterior', 'mapArt', 'harvest', 'niko'];
+        return ['exterior', 'mapArt', 'harvest', 'niko', ...(run.reward === 'field' ? ['defence', 'portrait'] :
+          run.reward === 'archive' ? ['signature'] : run.reward === 'jury' ? ['puseyFace'] : []), ...(done.wall ? ['medal'] : [])];
       case 'archive':
         return ['defence', 'clog', 'signature', 'reprint', 'portrait', 'puseyFace', 'desk'];
       case 'field':
         return ['fieldPrint', 'model', 'defence', 'clog'];
       case 'jury':
         return rooms.jury?.printed
-          ? ['defence', 'opinion', 'later', 'portrait', 'medal', 'farmer', 'desk']
+          ? ['defence', 'opinion', 'later', 'portrait', 'medal', 'farmer', 'puseyFace', 'mccormickFace', 'mccormick', 'desk']
           : ['farmer', 'desk', 'opinion', 'later'];
       case 'lens':
         return ['harvest', 'camera'];
@@ -484,12 +485,12 @@
       }
       case 'reward':
         return run.reward === 'archive'
-          ? ['signature', 'reprint', 'defence', 'clog']
+          ? ['signature', 'reprint', 'defence', 'clog', 'portrait']
           : run.reward === 'field'
-            ? ['harvest', 'model', 'defence', 'fieldPrint']
+            ? ['harvest', 'model', 'defence', 'fieldPrint', 'portrait']
             : proof === 'opinion'
               ? ['opinion', 'puseyFace', 'medal', 'defence']
-              : ['later', 'defence', 'farmer'];
+              : ['later', 'defence', 'farmer', 'puseyFace'];
       case 'studio': {
         const card = root.querySelector('[data-print-station][aria-pressed=true]')?.dataset.printStation;
         if (card === 'wall') return edition(wall);
@@ -503,6 +504,7 @@
         const state = rooms.wall || {};
         return [
           state.pending,
+          'mccormick', 'mccormickFace',
           state.added,
           ...(state.cards || []),
           state.removed,
@@ -526,6 +528,7 @@
         const shown =
           {
             medal: ['mccormickFace', 'clog'],
+            hall: ['bronte','bronteFace','interior'],
             view: ['puseyFace'],
             defence: ['portrait'],
             dates: ['reprint'],

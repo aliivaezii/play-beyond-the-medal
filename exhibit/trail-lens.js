@@ -81,6 +81,7 @@
   }
   window.Trail.lens = function (ctx) {
     const { state, root, t, say, icon, go, save, sfx, back, onLeave } = ctx;
+    const inspect = window.Trail.pictureViewer(ctx);
     let index = Math.max(0, ids.indexOf(state.frame));
     const frames = ids.map((id) => lensPhoto(id, t));
     const descriptions = [
@@ -101,6 +102,8 @@
           <span class="lens-guides" aria-hidden="true"></span>
           <span class="lens-faces" aria-hidden="true"></span>
         </button>
+        <button type="button" id="lens-zoom" aria-haspopup="dialog" aria-pressed="false"
+          aria-label="${t('Enlarge this frame', 'Ingrandisci questa inquadratura')}">${icon('search')}</button>
         <div class="lens-credit"><strong>${date}</strong><span>${catalogue}</span></div>
       </div>
       <div class="lens-tools">
@@ -138,7 +141,9 @@
       const count = [0, 1, 3][index];
       const clue = state.found ? frame.voice : index ? 'lens-more' : 'lens-find';
       image.style.transform = framing(frame.crop);
-      view.setAttribute('aria-label', descriptions[index] + ' ' + t('Next frame', 'Foto successiva'));
+      view.setAttribute('aria-label', descriptions[index] + ' ' + (state.found
+        ? t('Look closer', 'Guarda da vicino') : t('Next frame', 'Foto successiva')));
+      view.classList.toggle('lens-explore', !!state.found);
       view.classList.toggle('lens-saved', snapped);
       find('.lens-meter b').textContent = count + ' / 3';
       root.querySelectorAll('.lens-meter .ico').forEach((el, i) => el.classList.toggle('in-shot', i < count));
@@ -168,7 +173,7 @@
         button.querySelector('i').hidden = !saved;
       });
       action.innerHTML = kept
-        ? icon('check') + t('Done', 'Fatto')
+        ? ctx.fromMap ? icon('home') + t('Map', 'Mappa') : icon('check') + t('Done', 'Fatto')
         : state.found
           ? icon('photo') + t('Keep this photo', 'Tieni questa foto')
           : t('Pull back', 'Allarga la vista') + icon('arrow');
@@ -203,6 +208,11 @@
     }
     find('#lens-back').onclick = back;
     find('#lens-source').onclick = () => go('album', 'harvest');
+    function inspectFrame(opener, event) {
+      const { crop, image, size } = frames[index];
+      inspect(opener, { title: date + ' · ' + catalogue, photoAlt: descriptions[index], image, size, crop }, view, event);
+    }
+    find('#lens-zoom').onclick = () => inspectFrame(find('#lens-zoom'));
     strip.forEach((button, i) => {
       button.onclick = () => choose(i);
     });
@@ -222,7 +232,8 @@
     root.addEventListener('keydown', arrows);
     onLeave(() => root.removeEventListener('keydown', arrows));
 
-    // Swipes move through the same detents as the keys. A tap also advances.
+    // Swipes always change frames. Taps uncover people first, then zoom into
+    // the chosen point. The separate magnifier also works before the reveal.
     let drag;
     let swiped = false;
     view.onpointerdown = (e) => {
@@ -254,7 +265,10 @@
       else image.style.transform = framing(crops[index]);
     };
     view.onclick = (e) => {
-      if (!swiped || !e.detail) choose(advance());
+      if (!swiped || !e.detail) {
+        if (state.found) inspectFrame(view, e);
+        else choose(advance());
+      }
       swiped = false;
     };
     render();

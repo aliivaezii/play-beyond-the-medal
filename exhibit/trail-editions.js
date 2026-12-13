@@ -166,8 +166,10 @@
       <div class="ed-stage"><div class="ed-subject"><img alt="" src="${ed.image}"><b>${ed.credit}</b></div>
         <div class="ed-cut">${clipped(source)}</div><div class="ed-seal">${stamp(ed)}</div>
       </div>
-      <div class="ed-result"><strong>${t('Your edition', 'La tua edizione')} · ${ed.label}</strong><h2>${ed.title}</h2>
+      <div class="ed-result"><strong>${t('The end', 'Fine')} · ${ed.label}</strong><h2>${ed.title}</h2>
       <p>${text('final-' + angle)}</p>
+      <section class="heritage-rule"><strong>${t('Digital heritage','Patrimonio digitale')}</strong>
+      <span>${text('sources-rule')}</span></section>
       <div class="actions"><button id="edition-source" class="secondary">${icon('book')} ${t('Source', 'Fonte')}</button>
       <button id="edition-front" data-voice="editor-next" class="primary">${t('My newspaper', 'Il mio giornale')} ${icon('arrow')}</button></div></div></section>`;
     root.querySelector('#edition-front').onclick = () => {
@@ -176,7 +178,7 @@
     };
     root.querySelector('#edition-source').onclick = () => go('album', ed.page);
     sfx(ed.sound);
-    say(['final-' + angle, 'editor-next']);
+    say(['final-' + angle, 'sources-rule', 'editor-next']);
   };
   // Capture a snapshot. Later changes to the field, album or camera cannot change past editions.
   T.snapshot = (run, role, record) => {

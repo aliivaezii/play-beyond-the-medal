@@ -7,7 +7,7 @@
     hud = $('#hud');
   const { say, sfx, text } = T.sound;
   const roles = ['archivist', 'investigator', 'designer'],
-    stations = ['archive', 'field', 'jury', 'wall'];
+    stations = ['archive', 'field', 'lens', 'jury', 'wall', 'film'];
   const prefix = 'btm.trail.v1.';
   const stored = {};
   function read(k) {
@@ -53,8 +53,10 @@
     field: t('Wheat field', 'Campo'),
     jury: t('Jury room', 'Giuria'),
     wall: t('Palace', 'Palazzo'),
+    lens: t('Photo hunt','Caccia alla foto'),
+    film: t('Cinema','Cinema'),
   });
-  const stationArt = { archive: 'search', field: 'wheat', jury: 'quill', wall: 'gallery' };
+  const stationArt = { archive: 'search', field: 'wheat', jury: 'quill', wall: 'gallery', lens: 'photo', film:'play' };
   const newRun = () => ({ version: 1, done: {}, rooms: {}, prints: [], tokens: 0 });
   function getRun(r) {
     const data = read(r);
@@ -63,8 +65,24 @@
   function save() {
     if (run && role) write(role, run);
   }
+  // A visit to the photograph earns a stamp when the player chooses a crop.
+  // Read the original save fields so pre-route cases keep their work.
+  function complete(id, r = run) {
+    if (id === 'lens') return !!r.rooms.lens?.kept;
+    if (id === 'film') return !!r.finale;
+    return !!r.done[id];
+  }
+  const clues = ['archive', 'field', 'lens', 'jury'];
   function unlocked(id) {
-    return id === 'wall' ? !!run.done.jury : id === 'jury' ? !!(run.done.archive || run.done.field) : true;
+    if (id === 'film') return !!run.done.wall && clues.every(k => complete(k));
+    if (id === 'wall') return clues.every(k => complete(k));
+    return id !== 'jury' || !!(run.done.archive || run.done.field);
+  }
+  let arrival, origin;
+  function homecoming(key) {
+    arrival = key;
+    open('map');
+    celebrate();
   }
   const overlays = ['album', 'studio', 'lens', 'record'];
   function back() {
@@ -73,6 +91,7 @@
   }
   function open(id, source) {
     if (!run && !['roles', 'title'].includes(id)) id = 'roles';
+    if (id === 'front' && !run.done.wall) id = 'map';
     if (stations.includes(id) && !unlocked(id)) {
       sfx('jam');
       say('lock-' + id);
@@ -114,7 +133,7 @@
           stations
             .map(
               (k) =>
-                `<i class="${run.done[k] ? 'earned' : ''}" title="${names()[k]}">${icon(stationArt[k])}</i>`,
+                `<i class="${complete(k) ? 'earned' : ''}" title="${names()[k]}">${icon(stationArt[k])}</i>`,
             )
             .join('') +
           '</span>'
@@ -212,6 +231,8 @@
   function load(r, reset = false) {
     role = r;
     run = reset ? newRun() : getRun(r);
+    arrival = undefined;
+    if (run.rooms.lens?.kept) run.photoStamped = true;
     write('last', r);
     save();
     open('map');
@@ -230,10 +251,10 @@
       <h2>${t('Pick your power', 'Scegli il tuo potere')}</h2>
       <div class="roles">${roles
         .map((r, i) => {
-          const count = Object.keys(getRun(r).done).length;
+          const count = stations.filter(k => complete(k, getRun(r))).length;
           return `<button data-role="${r}" data-voice="${r}">
           <img src="art/role-${r}.webp" alt=""><b>${icon(['search', 'wheat', 'lamp'][i])}${roleNames()[r]}</b>
-          <small>${perks[i]}</small>${count ? `<i>★ ${count}/4</i>` : ''}</button>`;
+          <small>${perks[i]}</small>${count ? `<i>✓ ${count}/6</i>` : ''}</button>`;
         })
         .join('')}</div>
     </div>`;
@@ -248,74 +269,106 @@
   }
   function atlas() {
     const d = run.done;
-    const suggested = !d.jury
-      ? !d.archive && !d.field
-        ? ['archive', 'field']
-        : ['jury']
-      : !d.wall
-        ? ['wall']
-        : stations.filter((k) => !d[k]);
-    const goal = !d.jury
-      ? !d.archive && !d.field
-        ? t('Find your first clue', 'Cerca il primo indizio')
-        : t('Deliver the missing news', 'Consegna la notizia')
-      : !d.wall
-        ? t('Fix Niko’s headline', 'Correggi il titolo di Niko')
-        : t('Your front page is ready!', 'La prima pagina è pronta!');
-    root.innerHTML = `<section class="atlas"><div class="map-goal"><strong>${goal}</strong><button id="map-hint" aria-pressed="false" aria-label="${t('Hint', 'Aiuto')}">${t('Hint', 'Aiuto')}</button><button id="restart" title="${t('Restart this case', 'Ricomincia il caso')}" aria-label="${t('Restart this case', 'Ricomincia il caso')}">${icon('replay')}</button></div>
+    const earned = arrival;
+    arrival = undefined;
+    const missing = clues.filter(k => !complete(k));
+    const suggested = missing.length ? missing.filter(unlocked) : [d.wall ? 'film' : 'wall'];
+    const goal = missing.length
+      ? t('Collect the clues', 'Raccogli gli indizi')
+      : !d.wall ? t('Create your paper', 'Crea il giornale')
+      : !run.finale ? t('Visit the cinema', 'Vai al cinema') : t('Case closed!', 'Caso risolto!');
+    const count = 4 - missing.length;
+    const seal = key => complete(key) ? 'complete' : unlocked(key) ? '' : 'locked';
+    const postcard = ['archive','field','jury'].includes(run.reward) && d[run.reward];
+    const namesById = names();
+    function pin(k) {
+      const cls = seal(k);
+      const label = (k === 'film' && run.finale ? t('Replay','Rivedi') : namesById[k]);
+      const info = cls === 'complete' ? t('Visited', 'Visitato') : cls === 'locked' ? t('Locked', 'Chiuso') : t('Open','Aperto');
+      return `<button ${k === 'lens' ? 'id="map-lens"' : ''} class="pin pin-${k} ${cls} ${earned === k ? 'just-earned' : ''}"
+          data-mission="${k}" aria-label="${label} · ${info}" data-voice="map-${k}">
+          <i>${icon(stationArt[k])}${cls === 'locked' ? '<b class="padlock"></b>' : cls === 'complete' ? '<b>'+icon('check')+'</b>' : ''}</i>
+          <span>${label}</span></button>`;
+    }
+    const last = run.reward;
+    const card = d.wall && !['archive','jury','field'].includes(earned)
+      ? ['front', t('My newspaper','Il mio giornale'), 'art/prop-medal.webp']
+      : postcard ? ['reward', namesById[last] + ' · ' + t('Clue', 'Indizio'), {archive:'art/hussey-signature.webp',field:'art/history/field-1900-1912.jpg',jury:'art/pusey.webp'}[last]]
+      : ['album', t('Photo','Foto') + ' · 1851', 'art/history/palace-1851.jpg'];
+    root.innerHTML = `<section class="atlas">
+      <div class="map-goal"><b class="map-total">${count}/4</b><strong>${goal}</strong><button id="map-hint" aria-pressed="false">${t('Hint', 'Aiuto')}</button><button id="restart" title="${t('Restart this case', 'Ricomincia il caso')}" aria-label="${t('Restart this case', 'Ricomincia il caso')}">${icon('replay')}</button></div>
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" class="route" aria-hidden="true">
-        <path d="M470 530Q470 423 236 366Q165 260 400 251T587 171Q695 225 775 183 M470 530Q580 430 738 389Q790 287 600 262Q550 250 587 171"/>
+        <path class="desktop-trail" d="M470 528Q470 423 230 366Q140 261 212 150Q310 118 400 167T560 158Q690 235 840 167 M470 528Q580 430 733 390Q790 287 600 262Q550 250 560 158 M840 167Q953 404 889 501"/>
+        <path class="small-trail" d="M220 153 Q416 154 760 179 Q899 239 753 334 Q460 290 215 302 Q150 435 322 449 Q572 539 750 476"/>
       </svg>
-      ${stations
-        .map(
-          (
-            k,
-          ) => `<button class="pin pin-${k} ${unlocked(k) ? (d[k] ? 'complete' : '') : 'locked'}" data-mission="${k}" data-voice="map-${k}">
-        <i>${icon(stationArt[k])}${unlocked(k) ? (d[k] ? '<b>' + icon('check') + '</b>' : '') : '<b class="padlock"></b>'}</i><span>${names()[k]}</span></button>`,
-        )
-        .join('')}
+      ${stations.map(pin).join('')}
       <img class="map-niko" src="art/trail-pose-1.webp" alt="">
-      <button id="map-lens" data-voice="photo-game">${icon('photo')} ${t('Photo hunt', 'Caccia alla foto')}</button>
-      <button id="real-palace" class="photo-mount" data-voice="film-real" aria-label="${text('film-real')}">
-        <span></span><b>${icon('search')} ${t('Photo', 'Foto')} · 1851</b>
+      <button id="real-palace" class="photo-mount" data-postcard="${card[0]}">
+        <img alt="" src="${card[2]}"><b>${icon('search')} ${card[1]}</b>
       </button>
+      <div id="map-message" role="status" hidden></div>
       <dialog id="reset"><h2>${t('Restart this case?', 'Ricominciare il caso?')}</h2>
        <p>${t('This clears the stamps and prints for this job only.', 'Cancella timbri e stampe solo per questo ruolo.')}</p>
        <form method="dialog"><button class="secondary">${t('Keep playing', 'Continua')}</button><button class="primary" value="restart">${t('Restart', 'Ricomincia')}</button></form></dialog>
     </section>`;
     $('#restart').onclick = () => $('#reset').showModal();
     const hint = $('#map-hint');
+    const message = $('#map-message');
+    let noteTimer;
+    function note(copy, delay = 4200) {
+      clearTimeout(noteTimer);
+      message.hidden = !copy;
+      message.textContent = copy || '';
+      if (copy) noteTimer = setTimeout(() => { message.hidden = true; }, delay);
+    }
+    cleanups.push(() => clearTimeout(noteTimer));
     hint.onclick = () => {
       const on = hint.getAttribute('aria-pressed') !== 'true';
       hint.setAttribute('aria-pressed', String(on));
-      const options = suggested.length ? suggested : ['wall'];
-      for (const id of options) root.querySelector('[data-mission="' + id + '"]').classList.toggle('hinted', on);
-      if (on) say(options.map(id => 'map-' + id));
-      else say('begin');
+      for (const id of suggested) root.querySelector('[data-mission="' + id + '"]').classList.toggle('hinted', on);
+      note(on ? suggested.map(id => namesById[id]).join(' · ') : '');
+      say(on ? suggested.map(id => 'map-' + id) : 'map-choice');
     };
-    $('#real-palace').onclick = () => open('album', 'exterior');
-    $('#map-lens').onclick = () => open('lens');
+    $('#real-palace').onclick = () => open(card[0], card[0] === 'album' ? 'exterior' : undefined);
     $('#reset').onclose = (e) => {
       if (e.target.returnValue === 'restart') load(role, true);
     };
-    root.querySelectorAll('[data-mission]').forEach(
-      (btn) =>
-        (btn.onclick = () => {
-          const k = btn.dataset.mission;
-          if (unlocked(k)) sfx('whoosh');
-          if (k === 'wall' && d.wall && run.rooms.wall?.sealed) open('front');
-          else open(k);
-        }),
-    );
-    say([
-      ...(d.wall ? ['saved'] : d.jury ? ['open-wall'] : d.archive || d.field ? ['open-jury'] : ['begin']),
-      ...(!d.jury ? ['film-real'] : []),
-      'photo-game',
-    ]);
+    root.querySelectorAll('[data-mission]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.mission;
+        if (!unlocked(k)) {
+          note(k === 'jury' ? t('Start in the archive or field.', 'Inizia dall’archivio o dal campo.')
+            : k === 'film' ? t('Save your newspaper at the palace.', 'Salva il giornale al palazzo.')
+            : t('Still to find','Mancano') + ' · ' + missing.map(id => namesById[id]).join(' · '));
+          sfx('jam');
+          say('lock-' + k);
+          return;
+        }
+        const rect = btn.getBoundingClientRect();
+        origin = [rect.left + rect.width / 2, rect.top + rect.height / 2];
+        sfx(k === 'film' ? 'camera' : 'whoosh');
+        if (k === 'film') {
+          if (run.finale || run.rooms.film?.ended) run.rooms.film = {};
+          if (run.rooms.film) run.rooms.film.paused = false;
+        }
+        if (k === 'wall' && d.wall && run.rooms.wall?.sealed) open('front');
+        else open(k);
+      };
+    });
+    let welcome = run.finale ? 'map-end' : unlocked('film') ? 'map-film' :
+      unlocked('wall') ? 'open-wall' : count ? 'map-choice' : 'begin';
+    const leads = {archive:'lead-archive', field:'lead-field', lens:'map-photo-kept', wall:'map-saved', jury:'press-result-'+d.jury?.lead};
+    if (earned) {
+      note('✓ ' + namesById[earned] + ' · ' + (earned === 'wall' ? t('Newspaper saved','Giornale salvato') :
+          t('Stamp earned','Timbro ottenuto')) + (earned !== 'lens' && run.fresh ? ' · +1 ' + t('print','stampa') : ''), 2400);
+    }
+    if (earned === 'wall') say('map-saved');
+    else if (earned) say([...(d[earned]?.sentence ? ['tiles-proof-' + d[earned].sentence] : []),
+      leads[earned], ...(earned === 'field' ? ['witness-rain'] : []), welcome]);
+    else say([welcome, ...(count === 0 ? ['film-real'] : [])]);
   }
   function reward() {
     const key = run.reward,
-      dest = run.done.jury ? 'wall' : 'jury',
       detail = run.done[key];
     const summary = {
       archive: t('Two dates. A missing voice.', 'Due date. Una voce che manca.'),
@@ -364,13 +417,14 @@
       <div class="reward-body">
       <div class="seal">${icon(stationArt[key])}</div>
       <small>${names()[key]} · ${t('Stamp earned', 'Timbro ottenuto')}</small><h2>${summary[key]}</h2>
-      <p>${text(outcome)}</p><div class="payout">${run.fresh ? '+1 ' : ''}${icon('photo')} ${t('Print token', 'Gettone stampa')}${run.fresh ? '' : ' · ' + t('already earned', 'già ottenuto')}</div>
+      ${detail.sentence ? '<p><b>'+text('tiles-proof-'+detail.sentence)+'</b></p>' : ''}<p>${text(outcome)}</p><div class="payout">${run.fresh ? '+1 ' : ''}${icon('photo')} ${t('Print token', 'Gettone stampa')}${run.fresh ? '' : ' · ' + t('already earned', 'già ottenuto')}</div>
       <div class="actions"><button class="secondary" id="to-map" data-voice="map">${icon('home')}${t('Map', 'Mappa')}</button>
-      <button class="primary" data-voice="map-${dest}" id="forward">${names()[dest]}${icon('arrow')}</button></div></div></section>`;
+      <button class="primary" id="receipt-voice">${icon('speak')} ${t('Hear the words','Ascolta le parole')}</button></div></div></section>`;
     $('#proof').onclick = () => (key === 'field' ? open('lens') : open('album', proof[0]));
-    $('#forward').onclick = () => open(dest);
+    const reading = { archive: 'witness-hussey', field: 'witness-rain', jury: 'witness-pusey' }[key];
+    $('#receipt-voice').onclick = () => say(reading);
     $('#to-map').onclick = () => open('map');
-    say([outcome, proof[3], 'map-' + dest, 'map']);
+    say([outcome, proof[3], 'map']);
   }
   function celebrate() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -417,18 +471,22 @@
       run.editions[data.angle] = data;
       run.rooms.wall.sealed = true;
       run.rooms.film = {};
+      run.finale = false;
       save();
-      open('film');
+      sfx('paper');
+      homecoming('wall');
       return;
     }
     if (key === 'jury' && run.rooms.wall?.lead !== data.lead) delete run.rooms.wall;
     save();
     sfx('win');
-    open('reward');
-    celebrate();
+    homecoming(key);
   }
   function render(top = true) {
     const serial = ++rev;
+    const departure = document.body.dataset.view;
+    const focus = origin;
+    origin = undefined;
     root.getAnimations?.().forEach((a) => a.cancel());
     cleanups.forEach((fn) => fn());
     cleanups = [];
@@ -445,7 +503,9 @@
     else {
       run.rooms[view] ??= {};
       const state = run.rooms[view];
-      T[view]({
+      const fromMap = view === 'lens' && history[history.length - 1] === 'map';
+      const ctx = {
+        fromMap,
         root,
         role,
         lang,
@@ -457,28 +517,34 @@
         refreshHUD: header,
         muted,
         celebrate,
-        save,
+        save: () => {
+          if (view === 'lens' && state.kept && !run.photoStamped) {
+            run.photoStamped = true;
+            if (fromMap) arrival = 'lens';
+          }
+          save();
+          if (view === 'lens' && state.kept) header();
+        },
         sfx,
         say,
         go: open,
         back,
         onLeave: (fn) => cleanups.push(fn),
         finish: (data) => {
-          if (rev === serial) finish(data);
+          if (rev !== serial) return;
+          if ((view === 'archive' || view === 'jury') && !state.composing) {
+            state.composing = { data, tiles: [] };
+            save();
+            sfx('paper');
+            render();
+          } else finish(data);
         },
-      });
+      };
+      if (state.composing && (view === 'archive' || view === 'jury')) T.typeset(ctx);
+      else T[view](ctx);
     }
     if (top) {
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && root.animate) {
-        // Avoid per-frame full viewport clipping on iOS. Use a composited
-        // entrance and keep videos and fixed overlays in their own coordinate space.
-        const inset = view === 'film' || view === 'map' ? 0 : 13;
-        if (view !== 'title') root.animate(
-          [{ opacity: 0.14, transform: `translate3d(0,${inset}px,0)` },
-           { opacity: 1, transform: 'translate3d(0,0,0)' }],
-          { duration: view === 'film' ? 410 : 315, easing: 'cubic-bezier(.2,.6,.25,1)' },
-        );
-      }
+      T.transition({root, view, departure, focus, cleanups, icon, composing: !!run?.rooms[view]?.composing});
       root.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }

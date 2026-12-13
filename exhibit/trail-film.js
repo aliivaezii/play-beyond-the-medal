@@ -16,7 +16,7 @@
     'art/trail-pose-0.webp',
     '../hussey-room/assets/crystal-palace.webp',
   ];
-  T.film = ({ root, run, state: s, t, lang, text, icon, go, onLeave, muted, celebrate, say }) => {
+  T.film = ({ root, run, state: s, t, lang, text, icon, go, save, onLeave, muted, celebrate, say }) => {
     const $ = (q) => root.querySelector(q),
       reel = T.reel,
       wall = run.done.wall;
@@ -32,6 +32,9 @@
     const source = () => go('album', reel[frame][1] === 'change' && wall.added ? wall.added : reel[frame][2]);
     function finish() {
       if (!live) return;
+      run.finale = true;
+      s.ended = true;
+      save();
       go('coda');
     }
     const controls = `<div class="film-actions">
@@ -65,22 +68,40 @@
         </article>${controls}</section>`;
       actions();
       $('#film-still').onclick = source;
-      $('#film-listen').onclick = () => say(key(frame));
+      const listen = $('#film-listen');
+      let continuous = false;
+      function readThrough() {
+        continuous = true;
+        listen.innerHTML = icon('pause') + t('Stop', 'Ferma');
+        say(key(frame), () => {
+          if (!live || !continuous) return;
+          if (frame === reel.length - 1) return finish();
+          leaf(frame + 1);
+          readThrough();
+        });
+      }
+      listen.onclick = () => continuous ? leaf(frame) : readThrough();
       $('#film-prev').onclick = () => leaf(frame - 1);
       $('#film-next').onclick = () => (frame === reel.length - 1 ? finish() : leaf(frame + 1));
       function leaf(i) {
+        continuous = false;
+        listen.innerHTML = icon('speak') + t('Listen', 'Ascolta');
         say([]);
         frame = i;
         s.time = reel[frame][0];
         s.paused = false;
         $('#film-still img').src = stills[i];
         $('.film-leaf small').textContent =
-          `${i + 1} / ${reel.length}   ·   ${T.lines[key(i)].speaker === 'niko' ? 'Niko' : 'Mira'}`;
+          `${i + 1} / ${reel.length}   ·   ${T.filmReader(key(i), lang)}`;
         $('.film-leaf p').textContent = text(key(i));
         $('#film-prev').disabled = i === 0;
         $('#film-source span').textContent = label(i);
       }
       leaf(locate(s.time || 0));
+      if (s.listen) {
+        s.listen = false;
+        readThrough();
+      }
       onLeave(() => {
         live = false;
       });
@@ -93,6 +114,7 @@
         <video playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="${t('The story behind the medal', 'La storia della medaglia')}"></video>
         <div class="film-cards" hidden aria-hidden="true">${wall.cards.map((k) => `<img src="art/prop-${k}.webp" alt="">`).join('')}</div>
         <button id="film-play" hidden>${icon('play')} ${t('Tap to play', 'Tocca per avviare')}</button>
+        <button id="film-narrate" hidden>${icon('book')}${t('Listen to the story','Ascolta la storia')}</button>
       </div></div>
       <div class="phone-subtitles"><strong></strong> <span></span></div>
       <div class="film-bar">
@@ -114,10 +136,10 @@
       if (i !== frame) {
         frame = i;
         $('#film-source span').textContent = label(i);
-        $('.phone-subtitles strong').textContent = T.lines[key(i)].speaker === 'niko' ? 'Niko' : 'Mira';
+        $('.phone-subtitles strong').textContent = T.filmReader(key(i), lang);
         $('.phone-subtitles span').textContent = text(key(i));
       }
-      overlay.hidden = time < 75 || time >= 79;
+      overlay.hidden = time < reel[11][0] || time >= reel[12][0];
       range.value = time;
       $('time').textContent = timeLabel(time) + ' / ' + timeLabel(T.reelLength);
     }
@@ -126,6 +148,7 @@
       $('#film-toggle').setAttribute('aria-label', video.paused ? play : paused);
       $('#film-toggle').innerHTML = icon(video.paused ? 'play' : 'pause');
       $('#film-play').hidden = !video.paused;
+      $('#film-narrate').hidden = !video.paused || video.ended || video.muted;
     };
     // Keep an explicit playback action above the poster if activation is
     // denied or the connection stalls. Never autoplay muted to evade a denial.
@@ -154,6 +177,10 @@
       sync(n);
     };
     $('#film-play').onclick = start;
+    $('#film-narrate').onclick = () => {
+      s.listen = true;
+      changeMode();
+    };
     $('#film-toggle').onclick = toggle;
     $('#film-restart').onclick = () => {
       jump(0);
@@ -166,6 +193,7 @@
     };
     video.onvolumechange = () => {
       if (!live) return;
+      status();
       $('#film-sound').innerHTML = icon(video.muted ? 'ear' : 'speak');
       $('#film-sound').setAttribute('aria-pressed', String(!video.muted));
     };
@@ -234,7 +262,9 @@
       document.removeEventListener('visibilitychange', visibility);
       document.removeEventListener('fullscreenchange', fullscreen);
       if (video.readyState) s.time = video.currentTime;
+      if (video.readyState === 0 && !s.time) s.time = 0;
       s.paused = video.paused;
+      save();
       video.onpause = video.onplay = video.ontimeupdate = video.onerror = video.onended = null;
       video.onloadedmetadata = video.onvolumechange = video.onplaying = video.onwaiting = null;
       video.pause();
