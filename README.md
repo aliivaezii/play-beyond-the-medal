@@ -10,9 +10,9 @@ Tap the information icon for the sources behind a scene. In the archive, drag th
 
 Tocca l’icona delle informazioni per scoprire le fonti della scena. In archivio trascina il manico di legno sotto la lente. Usa Aiuto per avere un indizio. Se il browser interrompe la voce, tocca il pulsante di ascolto.
 
-On iPhone, open the game in Safari while online. If an earlier edition still appears, close all game tabs and reopen the link. Look for six stops on the map. If the film pauses, choose Listen to the story for a narrated picture book.
+On iPhone, use Safari while online. If you see an older edition, [check for updates](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=en) in the same browser. Finish any game open in another tab, close that tab and choose Try again. On the title screen, choose Play music or Meet Niko. Look for six stops on the map. If the film pauses, choose Listen to the story for a narrated picture book.
 
-Su iPhone, apri il gioco in Safari con una connessione attiva. Se vedi ancora la versione precedente, chiudi tutte le schede del gioco e riapri il link. Cerca le sei tappe sulla mappa. Se il film si ferma, scegli Ascolta la storia per il racconto illustrato.
+Su iPhone, usa Safari con una connessione attiva. Se vedi una vecchia edizione, [cerca gli aggiornamenti](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=it) nello stesso browser. Se stai giocando in un’altra scheda, termina la partita, chiudi la scheda e scegli Riprova. Nella schermata iniziale scegli Avvia musica o Ascolta Niko. Cerca le sei tappe sulla mappa. Se il film si ferma, scegli Ascolta la storia per il racconto illustrato.
 
 Your progress and notes stay in this browser. Omit personal details from notes. The game has no account system. The first visit downloads both language editions for offline use in supported browsers.
 

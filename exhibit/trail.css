@@ -334,7 +334,7 @@ body[data-view='title'] #hud button,
 body[data-view='title'] #hud .langs {
   pointer-events: auto;
 }
-body[data-view='title'] [data-nav='audio'] {
+body[data-view='title'] #hud :is([data-nav='audio'],[data-nav='sources']) {
   background: #102e2edd;
   box-shadow: inset 0 0 0 1px #fff6;
 }
@@ -1264,4 +1264,89 @@ body[data-view='field'] #dock {
 }
 @media (hover: none) {
   button:hover:not(:disabled), a:hover { filter: none; }
+}
+
+/* The cover is also the sound check. Keep these taps within the title,
+   where they remain visible when browser autoplay is unavailable. */
+.cover-audio {
+  display: flex;
+  justify-content: center;
+  gap: clamp(7px, 1vw, 14px);
+  margin: clamp(21px, 3.8svh, 34px) auto 0;
+}
+.cover-audio button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 44px;
+  min-width: 9.2em;
+  padding: 6px .85em;
+  font-size: clamp(14px, 1.22vw, 18px);
+  font-weight: 750;
+  border-radius: 32px;
+  background: #092f30f5;
+  color: #fff6d8;
+  box-shadow: inset 0 0 0 1.5px #f4d18999, 0 3px 6px #041e1e44;
+}
+.cover-audio .ico { color: #ffda7d; }
+.cover-audio button[aria-pressed='true'], .cover-audio .voicing {
+  background: #fff2c9;
+  color: #123635;
+}
+.cover-audio button[aria-pressed='true'] .ico, .cover-audio .voicing .ico { color: #98601d; }
+.cover-audio button:active { transform: translateY(2px); }
+.cover .job-switch { margin-top: 9px; min-height: 44px; }
+body[data-view='title'] #dock {
+  position: fixed;
+  inset: auto max(2vw, env(safe-area-inset-right)) max(4vh, env(safe-area-inset-bottom)) auto;
+  width: min(44vw, 480px);
+  min-height: 0;
+  display: block;
+  background: #fff7dc;
+  border: 2px solid #d59837;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #673b19, 0 8px 18px #041e1e66;
+  padding: 14px 20px;
+  color: #123635;
+}
+body[data-view='title'] #dock .speech { display: block; text-align: center; }
+body[data-view='title'] #dock:has(#words[hidden]) { display: none; }
+body[data-view='title'] #dock #name { color: #79430e; }
+body[data-view='title'] #dock :is(#face,#sound-controls) { display:none; }
+@media (max-aspect-ratio: 1/1) {
+  body[data-view='title'] #dock {
+    width: min(92vw,480px);
+    inset-inline: 0;
+    margin-inline: auto;
+    bottom: max(14px,env(safe-area-inset-bottom));
+  }
+  .cover-art { width: min(89vw, 48svh); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 710px) {
+  .cover-title { padding-top: 66px; }
+  .cover h1, html[lang='it'] .cover h1 { font-size: min(13.5vw,7.8svh); }
+  .cover-title p { margin: 10px 0 14px; font-size: 15px; }
+  #start { min-height: 50px; }
+  .cover-art { width: 43svh; }
+  .cover:has(#choose) .cover-art { width: 36svh; }
+  .cover .job-switch { font-size: 14px; margin-top: 3px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 580px) {
+  body[data-view='title'] #hud { padding-block: 8px; }
+  .cover-title { margin-block: 56px 10px; }
+  .cover h1, html[lang='it'] .cover h1 { font-size: min(9vw,11svh); margin-top: 6px; }
+  .cover-title p { margin: 6px 0 10px; font-size: 14px; }
+  #start { min-height: 46px; }
+  .cover-audio { margin-top: 17px; }
+  .cover .job-switch { margin-top: 2px; font-size: 13px; }
+}
+@media (max-width: 660px) {
+  .cover-audio button { min-width: 0; padding-inline: .75em; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 360px) {
+  .cover-title { margin-block: 51px 4px; width: 49%; }
+  .cover-title:has(#choose) p { display: none; }
+  .cover-title:has(#choose) #start { margin-top: 9px; }
+  .cover-audio button { font-size: 13px; padding-inline: .65em; }
 }

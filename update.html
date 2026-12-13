@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103d3b">
+  <meta name="referrer" content="no-referrer">
+  <title>Beyond the Medal</title>
+  <style>
+    @font-face { font-family: DM; src: url(exhibit/art/dm-sans.woff2); font-display: swap }
+    @font-face { font-family: Gloock; src: url(exhibit/art/gloock.woff2); font-display: swap }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; padding: 28px 16px;
+      display: grid; place-items: center; font: 500 17px/1.45 DM, system-ui, sans-serif;
+      color: #183e40; text-align: center;
+      background: linear-gradient(#0c37388c,#072d30d9), #164841 url(exhibit/art/cover.webp) center/cover;
+    }
+    main {
+      width: min(100%, 30rem); padding: 26px clamp(16px,5vw,36px) 32px;
+      border: 3px solid #183e40; border-radius: 30px; background: #fff6db;
+      box-shadow: inset 0 0 0 6px #fff6db, inset 0 0 0 8px #dbbd79, 0 10px 0 #092d30, 0 14px 40px #06282ac9;
+    }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; font-weight: 850 }
+    header span { letter-spacing: .08em; text-transform: uppercase; color: #854322 }
+    button, a {
+      display: inline-flex; justify-content: center; align-items: center; border-radius: 26px;
+      color: inherit; background: #fffdf5; border: 2px solid #183e40; text-decoration: none;
+      min-height: 48px; padding: 10px 18px; font: inherit; font-weight: 850; cursor: pointer;
+      box-shadow: 0 4px #183e40; touch-action: manipulation;
+    }
+    button:focus-visible, a:focus-visible { outline: 4px solid #0075a1; outline-offset: 5px }
+    button:active, a:active { transform: translateY(3px); box-shadow: 0 1px #183e40 }
+    header button { min-width: 46px; min-height: 44px; padding: 6px 12px; box-shadow: 0 2px #183e40 }
+    h1 { margin: 22px 0 10px; font: 400 clamp(31px,7vw,46px)/1.07 Gloock,Georgia,serif; letter-spacing: -.025em }
+    h2 { font-size: clamp(20px,4vw,25px); line-height: 1.17; margin: 12px 0 8px }
+    p { margin: 0; text-wrap: pretty }
+    .seal { display: block; width: 76px; margin: 18px auto 16px; border-radius: 24%; transform: rotate(-7deg); box-shadow: 0 4px #0e393b }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px }
+    .primary { background: linear-gradient(#ffdc6b,#ffbc39) }
+    [hidden] { display: none }
+    @media (prefers-reduced-motion:no-preference) {
+      main[aria-busy=true] .seal { animation: turn 1.7s ease-in-out infinite alternate }
+      @keyframes turn { to { transform: rotate(7deg) } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span id="place">London ✦ 1851</span><button id="switch" lang="it">Italiano</button></header>
+    <h1>Beyond the Medal</h1>
+    <img class="seal" alt="" width="76" height="76" src="exhibit/art/expedition-icon-192.png">
+    <div role="status" aria-atomic="true"><h2>Checking the game…</h2><p></p></div>
+    <div class="actions">
+      <button id="retry" class="primary" hidden>Try again</button>
+      <a id="open" href="exhibit/index.html?lang=en">Open game</a>
+    </div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const $ = selector => document.querySelector(selector);
+      const entry = new URL('exhibit/index.html', location.href);
+      entry.search = location.search;
+      entry.hash = location.hash;
+      let italian = entry.searchParams.get('lang') === 'it';
+      const t = (en, it) => italian ? it : en;
+      const messages = {
+        checking: ['Checking the game…', 'Controllo del gioco…',
+          'Your clues and notes stay in this browser.', 'Gli indizi e gli appunti restano in questo browser.'],
+        loading: ['Preparing the new edition…', 'Prepariamo la nuova edizione…',
+          'This may take a minute. You can play the saved game while you wait.',
+          'Potrebbe volerci un minuto. Nel frattempo puoi giocare alla versione salvata.'],
+        busy: ['Another game is open', 'Il gioco è già aperto',
+          'Finish playing in the other tab or app. Close it, then try again here.',
+          'Finisci la partita nell’altra scheda o app. Chiudila e riprova qui.'],
+        offline: ['You’re offline', 'Sei offline',
+          'Play the saved game or try again when you’re connected.',
+          'Gioca alla versione salvata o riprova quando torni online.'],
+        unavailable: ['Update paused', 'Aggiornamento in pausa',
+          'We couldn’t verify the new edition. Open the saved game or try again.',
+          'Non siamo riusciti a verificare la nuova edizione. Apri la versione salvata o riprova.'],
+      };
+      let state = 'checking';
+      function show(next) {
+        state = next;
+        const [title, titolo, detail, testo] = messages[state];
+        const checking = state === 'checking' || state === 'loading';
+        document.documentElement.lang = italian ? 'it' : 'en';
+        document.title = $('h1').textContent = t('Beyond the Medal', 'Oltre la medaglia');
+        $('#place').textContent = t('London ✦ 1851', 'Londra ✦ 1851');
+        $('#switch').textContent = t('Italiano', 'English');
+        $('#switch').lang = t('it', 'en');
+        $('h2').textContent = t(title, titolo);
+        $('p').textContent = t(detail, testo);
+        $('#retry').textContent = t('Try again', 'Riprova');
+        $('#retry').hidden = checking;
+        $('main').setAttribute('aria-busy', String(checking));
+        $('#open').classList.toggle('primary', checking);
+        $('#open').textContent = t('Open game', 'Apri il gioco');
+        entry.searchParams.set('lang', document.documentElement.lang);
+        $('#open').href = entry.href;
+      }
+      $('#switch').onclick = () => { italian = !italian; show(state); };
+      $('#retry').onclick = () => location.replace(location.pathname + entry.search + entry.hash);
+
+      // A waiting worker may have a complete cache even though the old worker
+      // still serves the page. Confirm the active controller as well as the cache.
+      function ask(worker, version, activate = false) {
+        return new Promise(resolve => {
+          const {port1, port2} = new MessageChannel();
+          const timer = setTimeout(() => done('timeout'), 5000);
+          function done(value) {
+            clearTimeout(timer);
+            port1.close();
+            resolve(value);
+          }
+          port1.onmessage = event => done(event.data);
+          worker.postMessage({type: 'btm-edition', version, activate}, [port2]);
+        });
+      }
+      let stopped = false;
+      const deadline = setTimeout(() => finish('unavailable'), 90000);
+      function finish(result) {
+        if (stopped) return;
+        stopped = true;
+        clearTimeout(deadline);
+        if (result === 'open') location.replace(entry.href);
+        else show(navigator.onLine ? result : 'offline');
+      }
+      $('#open').onclick = () => { stopped = true; clearTimeout(deadline); };
+      async function launch() {
+        show('checking');
+        const sw = navigator.serviceWorker;
+        if (!sw) return finish('open');
+        const scope = new URL('./', location.href);
+        const registration = await sw.getRegistration(scope.href);
+        // First visits can play immediately. The game installs itself in the background.
+        if (!registration?.active || registration.scope !== scope.href) return finish('open');
+        if (!navigator.onLine) return finish('offline');
+        const response = await fetch('exhibit/expedition-pack.js', {cache: 'no-store'});
+        const version = response.ok && (await response.text()).match(/\bversion\s*:\s*"([0-9a-f]{20})"/)?.[1];
+        if (!version || stopped) return finish('unavailable');
+        const cache = 'btm-expedition:' + scope.pathname + 'exhibit/:' + version;
+        const current = async () => registration.active?.state === 'activated' &&
+          registration.active === sw.controller && await caches.has(cache) &&
+          await ask(registration.active, version) === 'current';
+        if (await current()) return finish('open');
+        if (stopped) return;
+        show('loading');
+        await registration.update();
+        let requested;
+        while (!stopped) {
+          const waiting = registration.waiting;
+          if (!registration.installing && waiting && waiting !== requested) {
+            requested = waiting;
+            const result = await ask(waiting, version, true);
+            if (result === 'busy') return finish('busy');
+            if (result !== 'activating') return finish('unavailable');
+          } else if (!registration.installing && !waiting && registration.active?.state === 'activated' &&
+                     registration.active === sw.controller) {
+            return finish(await current() ? 'open' : 'unavailable');
+          }
+          await new Promise(resolve => setTimeout(resolve, 250));
+        }
+      }
+      launch().catch(() => finish('unavailable'));
+    })();
+  </script>
+</body>
+</html>

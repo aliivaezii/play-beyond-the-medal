@@ -44,31 +44,45 @@
     musicGain,
     ramp,
     requested = false,
+    opening = false,
+    playing = false,
     held = false;
+  function musicState() {
+    playing = !!score && !score.paused && !score.error && score.readyState >= 2;
+    config?.onMusic?.(playing);
+  }
   function prepareScore() {
     score = new Audio('audio/score/exploration.mp3');
     score.id = 'trail-score';
     score.loop = score.hidden = true;
     score.playsInline = true;
     document.body.append(score);
+    for (const type of ['playing', 'pause', 'waiting', 'error']) score.addEventListener(type, musicState);
+    score.volume = 0.12;
+    routeScore();
+  }
+  function routeScore() {
     // Web Audio can adjust the music even on devices with hardware-only
-    // element volume. Local file URLs can become silent if routed through it.
-    if (ac && location.protocol !== 'file:') {
+    // element volume. On the cover the element may predate the first gesture.
+    // Local file URLs can become silent if routed through Web Audio.
+    if (ac && score && !musicGain && location.protocol !== 'file:') {
       try {
         const gain = ac.createGain();
-        gain.gain.value = 0;
+        gain.gain.value = score.paused ? 0 : score.volume;
         ac.createMediaElementSource(score).connect(gain).connect(ac.destination);
+        cancelAnimationFrame(ramp);
+        score.volume = 1;
         musicGain = gain.gain;
       } catch {
         /* Use the element's own volume when media routing is unsupported. */
       }
     }
-    if (!musicGain) score.volume = 0;
   }
   function silenceScore() {
     cancelAnimationFrame(ramp);
     if (!score) return;
     score.pause();
+    musicState();
     if (musicGain) {
       musicGain.cancelScheduledValues(ac.currentTime);
       musicGain.value = 0;
@@ -77,7 +91,7 @@
   function mixScore() {
     if (!requested || muted || held || document.hidden) return silenceScore();
     if (!score) prepareScore();
-    const level = current && !current.error ? 0.23 : 0.42;
+    const level = current && !current.error ? 0.23 : opening ? 0.7 : 0.42;
     const seconds = level < 0.3 ? 0.1 : 0.48;
     if (musicGain) {
       const now = ac.currentTime;
@@ -85,7 +99,7 @@
       musicGain.setTargetAtTime(level, now, seconds / 3);
     } else {
       // If the device ignores volume, never let a full-volume bed cover the words.
-      if (score.volume > 0.5) return;
+      if (score.volume === 1 && current) return silenceScore();
       cancelAnimationFrame(ramp);
       const start = performance.now(),
         old = score.volume;
@@ -98,23 +112,28 @@
     }
     // A denied music request must never prevent narration. A later real
     // gesture retries the same score element without losing the loop position.
-    if (score.paused) score.play().catch(() => {});
+    if (score.paused) score.play().catch(musicState);
   }
-  function music(enabled) {
+  function music(enabled, onCover = false) {
     requested = Boolean(enabled);
+    opening = onCover;
     mixScore();
   }
   function resumeContext() {
     if (!ac || document.hidden || muted) return;
     if (ac.state === 'suspended' || ac.state === 'interrupted') ac.resume().catch(() => {});
   }
-  function unlock() {
+  function unlock(event) {
+    const activatingMusic = event?.target?.closest?.('#title-music');
+    let created = false;
     try {
       if (!ac) {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         effects = ac.createGain();
         effects.connect(ac.destination);
         effects.gain.value = muted ? 0 : 1;
+        routeScore();
+        created = true;
         ac.onstatechange = () => {
           if (ac.state === 'interrupted' && !document.hidden) resumeContext();
         };
@@ -123,7 +142,7 @@
     } catch {
       /* Media elements and captions work independently of Web Audio. */
     }
-    if (requested && score?.paused) mixScore();
+    if (!activatingMusic && requested && (created || score?.paused)) mixScore();
   }
   // An iPhone tap activates media on release. The click handler still invokes
   // play synchronously, including on the very first Play and on unmute.
@@ -335,14 +354,14 @@
     $('words').textContent = text(key);
     buttons();
     document.querySelectorAll('[data-voice="' + key + '"]').forEach((el) => el.classList.add('voicing'));
-    const src = T.lines[key] ? window.TrailVoice?.[lang]?.[key] : window.AdventureClips?.[lang]?.[key]?.[0];
+    const recording = window.TrailVoice?.[lang]?.[key];
+    const src = recording ? 'audio/trail/' + recording : window.AdventureClips?.[lang]?.[key]?.[0];
     if (muted || !src) {
       readCaptions();
       return;
     }
     current = voice;
-    const url = T.lines[key] ? 'audio/trail/' + src : src;
-    if (voice.getAttribute('src') !== url || voice.error) voice.src = url;
+    if (voice.getAttribute('src') !== src || voice.error) voice.src = src;
     else voice.currentTime = 0;
     voice.onplaying = () => {
       if (id !== ticket || paused || voice.paused) return;
@@ -383,6 +402,7 @@
     text,
     sfx,
     music,
+    isMusicPlaying: () => playing,
     mute(value) {
       muted = value;
       if (effects) effects.gain.value = muted ? 0 : 1;

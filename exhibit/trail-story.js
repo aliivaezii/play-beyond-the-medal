@@ -8,8 +8,14 @@
   }
   window.Trail = { line, lines };
   line(
+    'hello-niko',
+    'Oh, hello! I’m Niko. Welcome to London! I’ve got a rather curious case for you.',
+    'Oh, ciao! Sono Niko. Benvenuti a Londra! Ho un caso davvero curioso per voi.',
+    'niko',
+  );
+  line(
     'scoop',
-    'Best reaper in the world! That’s my headline. What do you think?',
+    'Best reaper in the world! That’s my headline. What do you reckon?',
     'La mietitrice migliore del mondo! È il mio titolo. Che ne dici?',
     'niko',
   );

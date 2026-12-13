@@ -107,13 +107,35 @@
     view = id;
     render();
   }
+  const musicNote = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5L21 2V16a4 3.5 0 1 1-2-3V7L9 9.2V18a4 3.5 0 1 1-2-3Z"/></svg>';
+  function setMute(value) {
+    muted = value;
+    write('mute', muted);
+    header();
+    T.sound.mute(muted);
+    if (root.querySelector('video')) root.querySelector('video').muted = muted;
+  }
+  function setMusic(value) {
+    music = value;
+    write('music', music);
+    T.sound.music(music, view === 'title');
+    if (music && muted) setMute(false);
+    else if (view !== 'title') header();
+  }
+  function showTitleMusic(playing) {
+    const control = $('#title-music');
+    if (!control) return;
+    control.setAttribute('aria-pressed', String(playing));
+    control.querySelector('span').textContent = playing
+      ? t('Music on', 'Musica attiva') : t('Play music', 'Avvia musica');
+  }
   function header() {
     const nav = (id, name, label, caption = '') =>
       `<button data-nav="${id}" aria-label="${label}" title="${label}">${name ? icon(name) : ''}${caption}</button>`;
     const playing = !['title', 'roles'].includes(view);
     const showMusic = view !== 'title' && view !== 'film';
     const score = showMusic
-      ? `<button data-nav="music" aria-label="${t('Game music', 'Musica di gioco')}" title="${t('Game music', 'Musica di gioco')}" aria-pressed="${music}"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5L21 2V16a4 3.5 0 1 1-2-3V7L9 9.2V18a4 3.5 0 1 1-2-3Z"/></svg></button>`
+      ? `<button data-nav="music" aria-label="${t('Game music', 'Musica di gioco')}" title="${t('Game music', 'Musica di gioco')}" aria-pressed="${music}">${musicNote}</button>`
       : '';
     const mute = nav(
       'audio',
@@ -172,18 +194,11 @@
         return;
       }
       if (action === 'music') {
-        music = !music;
-        write('music', music);
-        T.sound.music(music);
-        header();
+        setMusic(!music);
         return;
       }
       if (action === 'audio') {
-        muted = !muted;
-        write('mute', muted);
-        header();
-        T.sound.mute(muted);
-        if (root.querySelector('video')) root.querySelector('video').muted = muted;
+        setMute(!muted);
         return;
       }
       if (['it', 'en'].includes(action)) {
@@ -218,9 +233,21 @@
         <h1>${t('Beyond <em><small>the</small> Medal</em>', 'Oltre <em><small>la</small> medaglia</em>')}</h1>
         <p>${t('A museum mystery with Niko', 'Un mistero al museo con Niko')}</p>
         <button id="start" class="primary">${icon('play')} ${resume ? t('Continue', 'Continua') : t('Play', 'Gioca')}</button>
+        <div class="cover-audio">
+          <button id="title-music">${musicNote}<span></span></button>
+          <button id="meet-niko" data-voice="hello-niko">${icon('speak')}${t('Meet Niko', 'Ascolta Niko')}</button>
+        </div>
         ${resume ? `<button id="choose" class="job-switch">${icon('person')} ${t('Choose a detective', 'Scegli un detective')}</button>` : ''}
       </section>
     </div>`;
+    showTitleMusic(T.sound.isMusicPlaying());
+    // A blocked autoplay request is still a preference for music. The first
+    // explicit tap must start the waltz, not toggle that preference off.
+    $('#title-music').onclick = () => setMusic(!T.sound.isMusicPlaying());
+    $('#meet-niko').onclick = () => {
+      if (muted) setMute(false);
+      say('hello-niko', () => say([]));
+    };
     $('#start').onclick = () => {
       sfx('spark');
       if (resume) load(last);
@@ -491,8 +518,8 @@
     cleanups.forEach((fn) => fn());
     cleanups = [];
     say([]);
-    T.sound.init({ lang, t, icon, muted });
-    T.sound.music(music && view !== 'title' && view !== 'film');
+    T.sound.init({ lang, t, icon, muted, onMusic: showTitleMusic });
+    T.sound.music(music && view !== 'film', view === 'title');
     document.documentElement.lang = lang;
     document.body.dataset.view = view;
     root.className = ['title', 'map'].includes(view) ? 'wide' : 'trail-game';

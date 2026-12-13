@@ -7,6 +7,26 @@ const root = new URL('exhibit/', game);
 const prefix = 'btm-expedition:' + root.pathname + ':';
 const cacheName = prefix + self.ExpeditionPack.version;
 const files = new Map(self.ExpeditionPack.assets.map(([path, hash]) => [new URL(path, root).href, hash]));
+const launcher = new URL('update.html', game);
+
+// Only the public update page can ask a verified, waiting worker to take over.
+// In particular, never interrupt a game in a different tab or app window.
+self.addEventListener('message', (event) => {
+  const { data, source, ports } = event;
+  const port = ports[0];
+  if (data?.type !== 'btm-edition' || !port || !source?.url) return;
+  const sender = new URL(source.url);
+  if (sender.origin !== launcher.origin || sender.pathname !== launcher.pathname) return;
+  if (data.version !== self.ExpeditionPack.version) return port.postMessage('different');
+  if (!data.activate) return port.postMessage('current');
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const inScope = windows.filter(client => client.url.startsWith(game.href));
+    if (inScope.length !== 1 || inScope[0].id !== source.id) return port.postMessage('busy');
+    await self.skipWaiting();
+    port.postMessage('activating');
+  })());
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -89,6 +109,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== root.origin) return;
   const entry = new URL('index.html', root);
+  // Keep the launcher fresh. A phone with this worker can also follow the
+  // update link offline and play the installed game at its normal base URL.
+  if (request.mode === 'navigate' && url.pathname === launcher.pathname) {
+    event.respondWith((async () => {
+      const requestTimeout = new AbortController();
+      const timer = setTimeout(() => requestTimeout.abort(), 10000);
+      try {
+        const page = await fetch(request, { cache: 'no-store', signal: requestTimeout.signal });
+        if (page.ok) return page;
+      } catch { /* Slow or unavailable network. */ }
+      finally { clearTimeout(timer); }
+      entry.search = url.search;
+      return Response.redirect(entry.href);
+    })());
+    return;
+  }
   const workshop = new URL('workshop.html', root);
   const isEntry =
     request.mode === 'navigate' && (url.pathname === root.pathname || url.pathname === entry.pathname);
