@@ -1,6 +1,10 @@
 # Beyond the Medal
 
-[Play in English](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=en) · [Gioca in italiano](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=it)
+[Play Beyond the Medal · Gioca a Oltre la medaglia](https://aliivaezii.github.io/play-beyond-the-medal/)
+
+Choose **EN** or **IT** on the title screen. Your browser remembers the language.
+
+Scegli **EN** o **IT** nella schermata iniziale. Il browser ricorda la lingua.
 
 Select **Created by** on the title screen or **Meet the team** after the film to see the four creators and their university affiliations.
 

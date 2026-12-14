@@ -2,12 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Beyond the Medal · Niko’s museum mystery</title>
-    <script>
-      location.replace('exhibit/index.html' + location.search + location.hash);
-    </script>
-    <noscript><meta http-equiv="refresh" content="0;url=exhibit/index.html" /></noscript>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#103d3b" />
+    <base href="./exhibit/" />
+    <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/" />
     <meta name="description" content="Help Niko solve an 1851 museum mystery. Read the clues and print your own front page. Play in English or Italian." />
     <meta property="og:title" content="Beyond the Medal · Niko’s museum mystery" />
     <meta property="og:description" content="One medal, four stories. Which one would you print? Play in English or Italian." />
@@ -15,8 +13,68 @@
     <meta property="og:url" content="https://aliivaezii.github.io/play-beyond-the-medal/" />
     <meta property="og:image" content="https://aliivaezii.github.io/play-beyond-the-medal/exhibit/art/expedition-icon-512.png" />
     <meta name="referrer" content="no-referrer" />
+    <title>Beyond the Medal · Niko’s museum mystery</title>
+    <link rel="manifest" href="expedition.webmanifest" />
+    <link rel="icon" href="art/expedition-icon-192.png" />
+    <link rel="apple-touch-icon" href="art/expedition-icon-180.png" />
+    <link rel="preload" href="art/cover.webp" as="image" />
+    <link rel="preload" href="art/trail-niko.webp" as="image" />
+    <link rel="stylesheet" href="trail.css" />
+    <link rel="stylesheet" href="trail-archive.css" />
+    <link rel="stylesheet" href="trail-field.css" />
+    <link rel="stylesheet" href="trail-press.css" />
+    <link rel="stylesheet" href="trail-wall.css" />
+    <link rel="stylesheet" href="trail-collection.css" />
+    <link rel="stylesheet" href="trail-cinema.css" />
+    <link rel="stylesheet" href="trail-lens.css" />
+    <link rel="stylesheet" href="trail-editions.css" />
+    <link rel="stylesheet" href="trail-creators.css" />
+    <link rel="stylesheet" href="trail-sources.css" />
+    <link rel="stylesheet" href="trail-route.css" />
   </head>
-  <body>
-    <a href="exhibit/index.html">Play Beyond the Medal · Gioca a Oltre la medaglia</a>
+  <body data-view="title">
+    <header id="hud"></header>
+    <main id="scene" tabindex="-1"></main>
+    <aside id="dock" hidden>
+      <div id="face"><img alt="" id="actor" /></div>
+      <div class="speech"><b id="name"></b><span id="words" aria-live="polite"></span></div>
+      <div id="sound-controls"></div>
+    </aside>
+    <div id="notice" role="status" hidden></div>
+    <noscript>Enable JavaScript to play. Attiva JavaScript per giocare.</noscript>
+    <script src="vendor/scene-icons.js"></script>
+    <script src="source-album.js"></script>
+    <script src="expedition-dialogue.js"></script>
+    <script src="expedition-lines.js"></script>
+    <script src="audio/manifest.js"></script>
+    <script src="audio/trail/manifest.js"></script>
+    <script src="trail-story.js"></script>
+    <script src="trail-creators.js"></script>
+    <script src="trail-film-lines.js"></script>
+    <script src="trail-sound.js"></script>
+    <script src="trail-archive.js"></script>
+    <script src="trail-field.js"></script>
+    <script src="trail-press.js"></script>
+    <script src="trail-lens.js"></script>
+    <script src="trail-editions.js"></script>
+    <script src="trail-wall.js"></script>
+    <script src="trail-film.js"></script>
+    <script src="trail-collection.js"></script>
+    <script src="trail-sources.js"></script>
+    <script src="trail-route.js"></script>
+    <script src="trail.js"></script>
+    <script src="expedition-offline.js"></script>
+    <script>
+      (() => {
+        if (location.protocol === 'file:') return;
+        const language = new URLSearchParams(location.search).get('lang');
+        if (language === 'en' || language === 'it') {
+          try { localStorage.setItem('btm.trail.v1.lang', JSON.stringify(language)); }
+          catch { /* The game also supports in-memory play. */ }
+        }
+        const home = new URL('./', location.href);
+        if (location.href !== home.href) history.replaceState(history.state, '', home.href);
+      })();
+    </script>
   </body>
 </html>

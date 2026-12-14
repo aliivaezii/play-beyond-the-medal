@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#103d3b">
   <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="./">
+  <link rel="icon" href="exhibit/art/expedition-icon-192.png">
   <title>Beyond the Medal</title>
   <style>
     @font-face { font-family: DM; src: url(exhibit/art/dm-sans.woff2); font-display: swap }
@@ -53,17 +56,20 @@
     <div role="status" aria-atomic="true"><h2>Checking the game…</h2><p></p></div>
     <div class="actions">
       <button id="retry" class="primary" hidden>Try again</button>
-      <a id="open" href="exhibit/index.html?lang=en">Open game</a>
+      <a id="open" href="./">Open game</a>
     </div>
   </main>
   <script>
     (() => {
       'use strict';
       const $ = selector => document.querySelector(selector);
-      const entry = new URL('exhibit/index.html', location.href);
-      entry.search = location.search;
-      entry.hash = location.hash;
-      let italian = entry.searchParams.get('lang') === 'it';
+      const entry = new URL('./', location.href);
+      let language = new URLSearchParams(location.search).get('lang');
+      if (language !== 'en' && language !== 'it') {
+        try { language = JSON.parse(localStorage.getItem('btm.trail.v1.lang')); }
+        catch { /* The title screen can still switch languages. */ }
+      }
+      let italian = language === 'it';
       const t = (en, it) => italian ? it : en;
       const messages = {
         checking: ['Checking the game…', 'Controllo del gioco…',
