@@ -17,7 +17,7 @@
     const speaker = T.lines[id].speaker;
     if (speaker === 'niko') return 'Niko';
     if (speaker === 'mira') return 'Mira';
-    return cast[speaker].name + (lang === 'it' ? ' · lettura tradotta' : ' · modern reading');
+    return cast[speaker].name + ' · ' + T.language.translate(lang, 'modern reading', 'lettura tradotta');
   };
 
   // S5, printed p. 48, opening paragraph. Hussey's explanation, not a finding.

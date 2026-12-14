@@ -228,7 +228,10 @@
     document.querySelectorAll('.voicing').forEach((el) => el.classList.remove('voicing'));
     $('face').classList.remove('speaking');
   }
-  const text = (key) => (T.lines[key] || clips[key])?.[config.lang] || '';
+  const text = (key) => {
+    const entry = T.lines[key] || clips[key];
+    return entry ? config.t(entry.en, entry.it) : '';
+  };
   function buttons() {
     const { icon, t } = config;
     const control = (id, symbol, label, attr = '') =>
@@ -354,8 +357,9 @@
     $('words').textContent = text(key);
     buttons();
     document.querySelectorAll('[data-voice="' + key + '"]').forEach((el) => el.classList.add('voicing'));
-    const recording = window.TrailVoice?.[lang]?.[key];
-    const src = recording ? 'audio/trail/' + recording : window.AdventureClips?.[lang]?.[key]?.[0];
+    const audio = T.language.audio(lang);
+    const recording = window.TrailVoice?.[audio]?.[key];
+    const src = recording ? 'audio/trail/' + recording : window.AdventureClips?.[audio]?.[key]?.[0];
     if (muted || !src) {
       readCaptions();
       return;
@@ -395,6 +399,7 @@
   }
   T.sound = {
     init(options) {
+      if (config?.lang !== options.lang) captions = true;
       config = options;
       muted = options.muted;
     },

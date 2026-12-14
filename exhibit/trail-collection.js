@@ -85,10 +85,10 @@
     function desk(id, ref) {
       const item = evidence[id];
       return {
-        title: item.title[lang],
+        title: t(item.title.en, item.title.it),
         image: item.image,
         url: item.url,
-        citation: item.credit[lang],
+        citation: t(item.credit.en, item.credit.it),
         ref,
         voice: item.voice,
       };
@@ -698,6 +698,8 @@
     const { title, subject, notes, swap, links, bytes, photo, record } = data;
     const description = [...notes, ...swap, ...links.map((r) => r.citation)].join(' ');
     const width = 1000;
+    const rtl = lang === 'fa';
+    const start = rtl ? 'x="940" direction="rtl"' : 'x="58"';
     const measure = document.createElement('canvas').getContext('2d');
     let y = 470;
     function paragraph(value, size, max, weight) {
@@ -717,7 +719,7 @@
       }
       const markup = lines
         .map((str) => {
-          const line = `<text x="58" y="${y}" font-size="${size}" font-weight="${weight}">${xml(str)}</text>`;
+          const line = `<text ${start} y="${y}" font-size="${size}" font-weight="${weight}">${xml(str)}</text>`;
           y += size + 8;
           return line;
         })
@@ -741,12 +743,14 @@
     const credit = paragraph(subject.citation, 20, 77, 400);
     const sourceLinks = links
       .map((item) => {
-        const label = `<a href="${xml(item.url)}" target="_blank"><text x="58" y="${y}" fill="#12635e" font-size="18" text-decoration="underline">${xml(item.ref)} ↗</text></a>`;
+        const label = `<a href="${xml(item.url)}" target="_blank"><text ${start} y="${y}" fill="#12635e" font-size="18" text-decoration="underline">${xml(item.ref)} ↗</text></a>`;
         y += 28;
         return label;
       })
       .join('');
     const height = y + 34;
+    measure.font = 'bold 43px Georgia, serif';
+    const titleSize = Math.min(43, 43 * 770 / Math.max(1, measure.measureText(title).width));
     // Size the nested viewport to the exact crop. Extra space in a generic
     // letterboxed viewport would expose neighbouring words from the full scan.
     const scale = subject.crop && Math.min(886 / subject.crop[2], 254 / subject.crop[3]);
@@ -768,8 +772,8 @@
       <rect width="1000" height="${height}" rx="30" fill="#163e40"/>
       <rect x="14" y="14" width="972" height="${height - 28}" rx="20" fill="#fff6db"/>
       <g fill="#183e40" font-family="Arial, Helvetica, sans-serif">
-        <text x="56" y="59" font-size="18" font-weight="700" letter-spacing="2">BEYOND THE MEDAL · ${t('MY COLLECTION', 'LA MIA COLLEZIONE')}</text>
-        <text x="54" y="112" font-family="Georgia, serif" font-size="43" font-weight="700">${xml(title)}</text>
+        <text x="56" y="59" font-size="18" font-weight="700" letter-spacing="${rtl ? 0 : 2}">BEYOND THE MEDAL · ${t('MY COLLECTION', 'LA MIA COLLEZIONE')}</text>
+        <text ${rtl ? 'x="836" direction="rtl"' : 'x="54"'} y="112" font-family="Georgia, serif" font-size="${titleSize}" font-weight="700">${xml(title)}</text>
         <circle cx="900" cy="79" r="44" fill="#ffca52" stroke="#183e40" stroke-width="3"/>
         <text x="900" y="90" text-anchor="middle" font-weight="700" font-size="30">0${stamps.indexOf(id) + 1}</text>
         <rect x="46" y="135" width="908" height="276" rx="8" fill="#ead49c"/>

@@ -25,6 +25,7 @@
       box-shadow: inset 0 0 0 6px #fff6db, inset 0 0 0 8px #dbbd79, 0 10px 0 #092d30, 0 14px 40px #06282ac9;
     }
     header { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; font-weight: 850 }
+    html[lang=fa] header span { letter-spacing: normal }
     header span { letter-spacing: .08em; text-transform: uppercase; color: #854322 }
     button, a {
       display: inline-flex; justify-content: center; align-items: center; border-radius: 26px;
@@ -32,9 +33,11 @@
       min-height: 48px; padding: 10px 18px; font: inherit; font-weight: 850; cursor: pointer;
       box-shadow: 0 4px #183e40; touch-action: manipulation;
     }
-    button:focus-visible, a:focus-visible { outline: 4px solid #0075a1; outline-offset: 5px }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 4px solid #0075a1; outline-offset: 5px }
     button:active, a:active { transform: translateY(3px); box-shadow: 0 1px #183e40 }
-    header button { min-width: 46px; min-height: 44px; padding: 6px 12px; box-shadow: 0 2px #183e40 }
+    @font-face {font-family:Vazirmatn;src:url(exhibit/art/vazirmatn.woff2);font-display:swap}
+    html[lang=fa] body,html[lang=fa] h1 {font-family:Vazirmatn,sans-serif;line-height:1.55;letter-spacing:normal}
+    header select {background:#fffaf0;color:inherit;font:inherit;font-family:DM,Vazirmatn,sans-serif;border:2px solid #183e40;border-radius:20px; min-width: 46px; min-height: 44px; padding: 6px 12px; box-shadow: 0 2px #183e40 }
     h1 { margin: 22px 0 10px; font: 400 clamp(31px,7vw,46px)/1.07 Gloock,Georgia,serif; letter-spacing: -.025em }
     h2 { font-size: clamp(20px,4vw,25px); line-height: 1.17; margin: 12px 0 8px }
     p { margin: 0; text-wrap: pretty }
@@ -50,7 +53,7 @@
 </head>
 <body>
   <main>
-    <header><span id="place">London ✦ 1851</span><button id="switch" lang="it">Italiano</button></header>
+    <header><span id="place">London ✦ 1851</span><select id="switch" lang="en" dir="ltr" aria-label="Choose your language"></select></header>
     <h1>Beyond the Medal</h1>
     <img class="seal" alt="" width="76" height="76" src="exhibit/art/expedition-icon-192.png">
     <div role="status" aria-atomic="true"><h2>Checking the game…</h2><p></p></div>
@@ -65,49 +68,108 @@
       const $ = selector => document.querySelector(selector);
       const entry = new URL('./', location.href);
       let language = new URLSearchParams(location.search).get('lang');
-      if (language !== 'en' && language !== 'it') {
+      const supported = ['en','it','fa','fr','de','es','nl','zh','tr'];
+      if (!supported.includes(language)) {
         try { language = JSON.parse(localStorage.getItem('btm.trail.v1.lang')); }
         catch { /* The title screen can still switch languages. */ }
       }
-      let italian = language === 'it';
-      const t = (en, it) => italian ? it : en;
+      // Remain independent of game assets while an older offline copy updates.
+      if (!supported.includes(language)) language = 'en';
+      const options = {
+        en:['English','Beyond the Medal','London','Try again','Open game'],
+        it:['Italian','Oltre la medaglia','Londra','Riprova','Apri il gioco'],
+        fa:['Persian','فراتر از مدال','لندن','تلاش دوباره','ورود به بازی'],
+        fr:['French','Au-delà de la médaille','Londres','Réessayer','Ouvrir le jeu'],
+        de:['German','Mehr als eine Medaille','London','Erneut versuchen','Spiel öffnen'],
+        es:['Spanish','Más allá de la medalla','Londres','Reintentar','Abrir el juego'],
+        nl:['Dutch','Meer dan een medaille','Londen','Opnieuw proberen','Spel openen'],
+        zh:['Chinese','奖牌背后的故事','伦敦','重试','打开游戏'],
+        tr:['Turkish','Madalyanın ardındaki hikâye','Londra','Tekrar dene','Oyunu aç'],
+      };
+      for (const [id,[name]] of Object.entries(options)) {
+        const option = new Option(name, id);
+        option.lang = 'en';
+        $('#switch').add(option);
+      }
       const messages = {
-        checking: ['Checking the game…', 'Controllo del gioco…',
-          'Your clues and notes stay in this browser.', 'Gli indizi e gli appunti restano in questo browser.'],
-        loading: ['Preparing the new edition…', 'Prepariamo la nuova edizione…',
-          'This may take a minute. You can play the saved game while you wait.',
-          'Potrebbe volerci un minuto. Nel frattempo puoi giocare alla versione salvata.'],
-        busy: ['Another game is open', 'Il gioco è già aperto',
-          'Finish playing in the other tab or app. Close it, then try again here.',
-          'Finisci la partita nell’altra scheda o app. Chiudila e riprova qui.'],
-        offline: ['You’re offline', 'Sei offline',
-          'Play the saved game or try again when you’re connected.',
-          'Gioca alla versione salvata o riprova quando torni online.'],
-        unavailable: ['Update paused', 'Aggiornamento in pausa',
-          'We couldn’t verify the new edition. Open the saved game or try again.',
-          'Non siamo riusciti a verificare la nuova edizione. Apri la versione salvata o riprova.'],
+        checking: [
+          ['Checking the game…','Your clues and notes stay in this browser.'],
+          ['Controllo del gioco…','Gli indizi e gli appunti restano in questo browser.'],
+          ['در حال بررسی بازی…','سرنخ‌ها و یادداشت‌هایت در همین مرورگر می‌مانند.'],
+          ['Vérification du jeu…','Tes indices et tes notes restent dans ce navigateur.'],
+          ['Spiel wird geprüft…','Deine Hinweise und Notizen bleiben in diesem Browser.'],
+          ['Comprobando el juego…','Tus pistas y notas se guardan en este navegador.'],
+          ['Spel controleren…','Je aanwijzingen en notities blijven in deze browser.'],
+          ['正在检查游戏…', '你的线索和笔记会保存在这个浏览器中。'],
+          ['Oyun kontrol ediliyor…', 'İpuçların ve notların bu tarayıcıda kalır.'],
+        ],
+        loading: [
+          ['Preparing the new edition…','This may take a minute. You can play the saved game while you wait.'],
+          ['Prepariamo la nuova edizione…','Potrebbe volerci un minuto. Nel frattempo puoi giocare alla versione salvata.'],
+          ['در حال آماده‌سازی نسخهٔ جدید…','ممکن است یک دقیقه طول بکشد. در این فاصله می‌توانی نسخهٔ ذخیره‌شده را بازی کنی.'],
+          ['Préparation de la mise à jour…','Tu peux jouer à la version enregistrée en attendant.'],
+          ['Das Spiel wird aktualisiert…','In der Zwischenzeit kannst du die gespeicherte Version spielen.'],
+          ['Preparando la actualización…','Mientras esperas, puedes jugar a la versión guardada.'],
+          ['De nieuwe versie wordt geladen…','Je kunt ondertussen de opgeslagen versie spelen.'],
+          ['正在准备新版本…', '可能需要一分钟。你可以先玩已保存的版本。'],
+          ['Yeni sürüm hazırlanıyor…', 'Bu işlem bir dakika sürebilir. Beklerken kayıtlı sürümü oynayabilirsin.'],
+        ],
+        busy: [
+          ['Another game is open','Finish playing in the other tab or app. Close it, then try again here.'],
+          ['Il gioco è già aperto','Finisci la partita nell’altra scheda o app. Chiudila e riprova qui.'],
+          ['بازی جای دیگری باز است','بازی را در برگه یا برنامهٔ دیگر تمام کن. آن را ببند و اینجا دوباره امتحان کن.'],
+          ['Le jeu est déjà ouvert','Termine ta partie, ferme l’autre onglet ou l’application et réessaie ici.'],
+          ['Das Spiel ist schon offen','Beende dein Spiel im anderen Tab oder in der App. Schließe ihn oder sie und versuche es hier erneut.'],
+          ['El juego ya está abierto','Termina la partida, cierra la otra pestaña o aplicación y vuelve a intentarlo aquí.'],
+          ['Het spel staat al open','Speel eerst verder in het andere tabblad of de app. Sluit die en probeer het hier opnieuw.'],
+          ['游戏已在别处打开', '请先在另一个标签页或应用中结束游戏。关闭它后，再回到这里重试。'],
+          ['Oyun başka bir yerde açık', 'Diğer sekmede veya uygulamada oyununu bitir. O sekmeyi veya uygulamayı kapatıp burada tekrar dene.'],
+        ],
+        offline: [
+          ['You’re offline','Play the saved game or try again when you’re connected.'],
+          ['Sei offline','Gioca alla versione salvata o riprova quando torni online.'],
+          ['اینترنت قطع است','نسخهٔ ذخیره‌شده را بازی کن یا پس از اتصال دوباره تلاش کن.'],
+          ['Tu es hors ligne','Joue à la version enregistrée ou réessaie quand tu seras en ligne.'],
+          ['Du bist offline','Spiele die gespeicherte Version oder versuche es wieder, sobald du online bist.'],
+          ['Sin conexión','Juega a la versión guardada o inténtalo cuando tengas conexión.'],
+          ['Je bent offline','Speel de opgeslagen versie of probeer het opnieuw zodra je online bent.'],
+          ['网络已断开', '你可以玩已保存的版本，也可以联网后重试。'],
+          ['İnternet bağlantın yok', 'Kayıtlı sürümü oyna ya da internete bağlanınca tekrar dene.'],
+        ],
+        unavailable: [
+          ['Update paused','We couldn’t verify the new edition. Open the saved game or try again.'],
+          ['Aggiornamento in pausa','Non siamo riusciti a verificare la nuova edizione. Apri la versione salvata o riprova.'],
+          ['به‌روزرسانی متوقف شد','نتوانستیم نسخهٔ جدید را تأیید کنیم. نسخهٔ ذخیره‌شده را باز کن یا دوباره تلاش کن.'],
+          ['Mise à jour en pause','Impossible de vérifier la mise à jour. Ouvre la version enregistrée ou réessaie.'],
+          ['Aktualisierung pausiert','Wir konnten die neue Version nicht prüfen. Öffne das gespeicherte Spiel oder versuche es erneut.'],
+          ['Actualización en pausa','No pudimos verificar la nueva versión. Abre el juego guardado o vuelve a intentarlo.'],
+          ['Update onderbroken','De nieuwe versie kon niet worden gecontroleerd. Open het opgeslagen spel of probeer het opnieuw.'],
+          ['更新已暂停', '无法验证新版本。请打开已保存的游戏或重试。'],
+          ['Güncelleme duraklatıldı', 'Yeni sürümü doğrulayamadık. Kayıtlı oyunu aç ya da tekrar dene.'],
+        ],
       };
       let state = 'checking';
       function show(next) {
         state = next;
-        const [title, titolo, detail, testo] = messages[state];
+        const [title, detail] = messages[state][supported.indexOf(language)];
+        const [, game, place, retry, open] = options[language];
         const checking = state === 'checking' || state === 'loading';
-        document.documentElement.lang = italian ? 'it' : 'en';
-        document.title = $('h1').textContent = t('Beyond the Medal', 'Oltre la medaglia');
-        $('#place').textContent = t('London ✦ 1851', 'Londra ✦ 1851');
-        $('#switch').textContent = t('Italiano', 'English');
-        $('#switch').lang = t('it', 'en');
-        $('h2').textContent = t(title, titolo);
-        $('p').textContent = t(detail, testo);
-        $('#retry').textContent = t('Try again', 'Riprova');
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
+        document.title = $('h1').textContent = game;
+        $('#place').textContent = place + ' ✦ 1851';
+        $('#switch').value = language;
+        $('h2').textContent = title;
+        $('p').textContent = detail;
+        $('#retry').textContent = retry;
         $('#retry').hidden = checking;
         $('main').setAttribute('aria-busy', String(checking));
         $('#open').classList.toggle('primary', checking);
-        $('#open').textContent = t('Open game', 'Apri il gioco');
-        entry.searchParams.set('lang', document.documentElement.lang);
+        $('#open').textContent = open;
+        entry.searchParams.set('lang', language);
         $('#open').href = entry.href;
       }
-      $('#switch').onclick = () => { italian = !italian; show(state); };
+      $('#switch').onchange = e => { language = e.target.value; show(state); };
       $('#retry').onclick = () => location.replace(location.pathname + entry.search + entry.hash);
 
       // A waiting worker may have a complete cache even though the old worker

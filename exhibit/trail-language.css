@@ -1,0 +1,168 @@
+/* A compact trigger stays in reach throughout the investigation. */
+@font-face {
+  font-family: Vazirmatn;
+  src: url(art/vazirmatn.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+#hud button[data-nav="languages"] {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  padding-inline:12px;
+  font:700 15px DM,Vazirmatn,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  box-shadow:inset 0 0 0 2px #ffe2a0,0 2px 3px #041e1e4a;
+}
+#hud button[data-nav="languages"] i {
+  width:7px; height:7px;
+  transform:translateY(-2px) rotate(45deg);
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+}
+#hud [data-nav="languages"] .ico { width:21px; height:21px; }
+#hud [data-nav="languages"] abbr { display:none; }
+#language-picker {
+  color:var(--ink);
+  background:var(--cream);
+  border:2px solid #dfb05a;
+  box-shadow:0 16px 54px #001c23aa;
+  border-radius:22px;
+  padding:0;
+  width:min(390px,94vw);
+  max-width:94vw;
+  max-height:92dvh;
+  overscroll-behavior:contain;
+}
+#language-picker::backdrop { background:#06272db3; }
+#language-picker header {
+  display:flex;
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--ink);
+  color:var(--cream);
+  align-items:center;
+  gap:10px;
+  padding:8px 12px 8px 21px;
+}
+#language-picker header .ico { color:var(--gold); width:27px; height:27px; }
+#language-picker h2 { font-size:clamp(17px,5vw,22px); margin:0; line-height:1.4; }
+#close-languages {
+  margin-inline-start:auto;
+  font:400 30px/1 DM,sans-serif;
+  height:44px;
+  min-width:44px;
+  border-radius:50%;
+}
+#close-languages:hover { background:#ffffff22; }
+.language-options { padding:9px; }
+.language-options button {
+  position:relative;
+  text-align:start;
+  display:block;
+  line-height:1.32;
+  width:100%;
+  padding:10px 15px;
+  min-height:44px;
+  padding-inline-end:39px;
+  font-family:DM,Vazirmatn,sans-serif;
+  border-radius:12px;
+}
+.language-options button + button { margin-top:1px; }
+.language-options button:hover { background:#f7e5b7; }
+.language-options button[aria-pressed=true] {
+  background:#d4ede0;
+  color:#0a5147;
+  box-shadow:inset 0 0 0 1.5px #24786a;
+}
+.language-options b { font-size:18px; font-weight:850; }
+.language-options small { display:block; font-size:14px; }
+html[data-media-status] .language-options [aria-pressed=true]::after {
+  display:block;
+  color:#22584e;
+  font:500 13px/1.4 DM,sans-serif;
+}
+html[data-media-status=preparing] .language-options [aria-pressed=true]::after { content:"Saving audio and film…"; }
+html[data-media-status=ready] .language-options [aria-pressed=true]::after { content:"Audio and film saved offline"; }
+html[data-media-status=partial] .language-options [aria-pressed=true]::after { content:"Connect to finish saving audio and film"; }
+.language-options .ico { position:absolute; inset-inline-end:14px; top:calc(50% - 11px); }
+.language-options [lang=fa] { font-family:Vazirmatn,DM,sans-serif; line-height:1.6; }
+@media (max-width:980px) {
+  #hud button[data-nav="languages"] { padding-inline:9px; gap:5px; font-size:14px; }
+  #hud [data-nav="languages"] b { display:none; }
+  #hud [data-nav="languages"] abbr { display:block; }
+  #hud [data-nav="languages"] i { display:none; }
+}
+@media (max-width:570px) {
+  #language-picker header { padding-block:4px; }
+  .language-options button { padding-block:7px; }
+}
+@media (max-width:360px) {
+  #hud button[data-nav="languages"] { padding-inline:6px; gap:3px; }
+  #hud [data-nav="languages"] .ico { width:18px; height:18px; }
+  body[data-view=title] #hud [data-nav=sources] span { display:none; }
+}
+@media (max-height:500px) and (min-width:520px) {
+  #language-picker { width:min(720px,94vw); }
+  .language-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; }
+  .language-options button { padding:5px 10px; padding-inline-end:30px; }
+  .language-options small { font-size:13px; }
+  .language-options b { font-size:16px; }
+  #language-picker header { padding-block:1px; }
+}
+/* Longer titles, museum labels and press tiles must fit narrow phones. */
+html.subtitled .cover h1 { font-size:min(7vw,12svh,113px); }
+@media (max-width:760px) and (orientation:portrait) {
+  html.subtitled .cover h1 { font-size:min(12vw,7.8svh); }
+}
+@media (max-width:760px) {
+  .subtitled .atlas .pin span { max-width:40vw; white-space:normal; line-height:1.12; padding:5px 8px; }
+  .subtitled .type-case [data-type] { font-size:clamp(14px,4.2vw,17px); }
+  .subtitled .film-actions button { padding-inline:6px; overflow-wrap:anywhere; }
+  .subtitled .film-actions { gap:4px; }
+  .subtitled .film-actions .ico { display:none; }
+}
+/* Show live subtitles beneath the film instead of shrinking the type on phones. */
+.subtitled .screen-crop { aspect-ratio:1280/574; flex:none; }
+.subtitled .phone-subtitles { display:block; color:var(--cream); background:#082c2c; border-top:2px solid var(--gold); text-align:center; text-wrap:balance; }
+.subtitled .phone-subtitles strong { color:var(--gold); margin-inline-end:6px; }
+@media (min-width:761px) and (min-height:581px) {
+  .subtitled .phone-subtitles { font-weight:600; padding:12px 20px; font-size:clamp(17px,min(2vw,3vh),29px); line-height:1.32; min-height:3.85em; }
+  .subtitled .cinema { --chrome:calc(var(--hud) + 171px); }
+  .subtitled .cinema:is(:fullscreen,.projector) { --chrome:144px; }
+}
+/* Keep the physical stage, historical pages, pan controls and the news tracks
+   in source coordinates. Reading order follows Persian elsewhere. */
+html[lang=fa] { font-family:Vazirmatn,DM,sans-serif; }
+html[lang=fa] :is(button,input,textarea,select,h1,h2,h3,h4,small,b,em,p,strong,span,#type-line) {
+  font-family:Vazirmatn,DM,sans-serif;
+  letter-spacing:normal;
+}
+html[lang=fa] :is(#hud,.cover,.atlas,.ar-desk,.tf-field,.jp-desk,.film-bar,.film-screen,#lens-view,.jp-print,.jp-case .jp-pan,.creator-credits,.creator-affiliations,input[type=range]) { direction:ltr; }
+html[lang=fa] :is(.cover-title,.map-goal,.atlas button,.ar-desk button,.ar-desk h2,.ar-desk p,.ar-desk header,.tf-field button,.tf-field header,.film-screen button) { direction:rtl; }
+html[lang=fa] :is(.rumour,.speech,.type-voices button,.film-leaf,.credit-story,.tc-detail,.tc-index) { text-align:start; }
+html[lang=fa] :is(.creator-credits figcaption,.dateline,.film-bar time,.ar-scan,.jp-track,.jp-route,.map-total) { direction:ltr; }
+html[lang=fa] .cover h1 { line-height:1.12; font-weight:900; }
+html[lang=fa] .cover h1 small { font-style:normal; }
+html[lang=fa] :is(.rumour h2,.phone-subtitles,.film-leaf p,.roles small,#words,.pin span,.primary,.secondary) { line-height:1.5; }
+html[lang=fa] :is(#film-next,#film-prev) .ico { scale:-1 1; }
+html[lang=fa] :is(.lens-strip,.tc-nav,.sd-nav,.tc-book,.tc-proof) { direction:ltr; }
+html[lang=fa] :is(.tc-left,.tc-right,#sd-index) { direction:rtl; text-align:start; }
+html[lang=fa] .ar-count { direction:ltr; }
+html[lang=fa] .roles small { text-align:start; }
+@media(max-width:760px) {
+  html[lang=fa] .roles i { right:auto; left:6px; }
+}
+@media(min-width:375px) and (max-width:980px) {
+  body[data-view=title] #hud [data-nav=languages] b { display:block; }
+  body[data-view=title] #hud [data-nav=languages] abbr { display:none; }
+}
+html[lang=zh] .cover h1 { font-family: system-ui, sans-serif; font-weight:900; line-height:1.16; }
+html[lang=zh] .cover h1 small { font-style:normal; }
+html[lang=tr] .cover h1 { font-size:min(6vw,11svh,97px); }
+@media (max-width:760px) and (orientation:portrait) {
+  html[lang=tr] .cover h1 { font-size:min(10.3vw,7.5svh); }
+}

@@ -26,9 +26,13 @@
   };
   T.filmCaption = (i, time, lang) => {
     const name = T.reel[i][1];
-    const words = T.lines['film-' + name][lang].split(' ');
+    const line = T.lines['film-' + name];
+    const words = T.language.translate(lang, line.en, line.it).split(' ');
     let from = 0;
-    for (const [at, next] of breaks[name][lang === 'it' ? 1 : 0]) {
+    const cues = breaks[name][lang === 'it' ? 1 : 0];
+    const translated = T.subtitleCuts[lang]?.[i];
+    for (const [j, [at, original]] of cues.entries()) {
+      const next = translated?.[j] ?? original;
       if (time < at) return words.slice(from, next).join(' ');
       from = next;
     }
@@ -63,7 +67,7 @@
     const key = (i) => 'film-' + reel[i][1];
     const still = (i) => reel[i][2] === 'harvest'
       ? 'art/history/field-1900-1912.jpg' : illustrations[reel[i][1]];
-    const label = (i) => reel[i][lang === 'en' ? 3 : 4];
+    const label = (i) => t(reel[i][3], reel[i][4]);
     const source = () => go('album', reel[frame][1] === 'change' && wall.added ? wall.added : reel[frame][2]);
     function finish() {
       if (!live) return;
@@ -307,7 +311,7 @@
     video.playsInline = true;
     video.muted = muted;
     video.poster = still(locate(s.time || 0));
-    video.src = 'film/history-' + lang + '.mp4';
+    video.src = 'film/history-' + T.language.audio(lang) + '.mp4';
     sync(s.time || 0);
     if (!s.paused) start();
     else status();

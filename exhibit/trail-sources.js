@@ -6,7 +6,8 @@
   const xml = (s) =>
     String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   function catalogue(ctx) {
-    const { t, lang } = ctx;
+    const { t } = ctx;
+    const lang = T.language.audio(ctx.lang);
     const items = T.records(ctx);
     const pd = t('Public domain', 'Pubblico dominio');
     const us = t('Public domain in the US', 'Pubblico dominio negli Stati Uniti');
@@ -414,9 +415,10 @@
       null,
       'Yorkshire Museum · YORYM S79',
     );
+    const piper = lang !== 'en' && lang !== 'it';
     made(
       'voices',
-      'V1-' + lang + ' · V2-' + lang,
+      piper ? 'V1-' + lang : 'V1-' + lang + ' · V2-' + lang,
       t('Voices and readings', 'Voci e letture'),
       t('Who is speaking?', 'Chi parla?'),
       t(
@@ -424,9 +426,11 @@
         'I brani storici sono letture moderne. Apri l’album per confrontare le parole con la pagina stampata. La traduzione italiana è nostra.',
       ),
       null,
-      'https://huggingface.co/hexgrad/Kokoro-82M',
-      'Beyond the Medal · Kokoro v1.0',
+      piper ? 'https://huggingface.co/rhasspy/piper-voices/tree/main/' + lang : 'https://huggingface.co/hexgrad/Kokoro-82M',
+      piper ? 'Beyond the Medal · Piper 1.9.1' : 'Beyond the Medal · Kokoro v1.0',
     );
+    items.voices.sourceLabel = piper ? 'Piper' : 'Kokoro';
+    if (piper) items.voices.credits = 'audio/trail/DUBS.md';
     made(
       'music',
       'M1 · M2',
@@ -446,12 +450,12 @@
       design,
       t('Letters and icons', 'Caratteri e icone'),
       t(
-        'The game uses DM Sans and Gloock fonts and Lucide icons. These help you read the story and find your way.',
-        'Il gioco usa i caratteri DM Sans e Gloock e le icone Lucide per leggere la storia e orientarti.',
+        'The game uses DM Sans, Gloock and Vazirmatn fonts and Lucide icons. These help you read the story and find your way.',
+        'Il gioco usa i caratteri DM Sans, Gloock e Vazirmatn e le icone Lucide per leggere la storia e orientarti.',
       ),
       null,
       null,
-      'DM Sans · Gloock · OFL 1.1 · Lucide / Feather · ISC / MIT',
+      'DM Sans · Gloock · Vazirmatn · OFL 1.1 · Lucide / Feather · ISC / MIT',
     );
     const workshop = Object.keys(items).filter((id) => items[id].created);
     return { items, archive, workshop };
@@ -669,8 +673,9 @@
           : icon(stamp(key));
       const official = t('Open original', 'Apri la fonte');
       const action = url
-        ? site(url, created ? (key === 'music' ? 'VSCO 2 CE' : 'Kokoro') : official, 'sd-origin')
+        ? site(url, entry.sourceLabel || (key === 'music' ? 'VSCO 2 CE' : official), 'sd-origin')
         : '';
+      const credits = entry.credits ? site(entry.credits, t('Sources', 'Fonti'), 'sd-local') : '';
       const alt = image ? site(image, t('Local image', 'Immagine locale'), 'sd-local') : '';
       const extra =
         key === 'exterior'
@@ -705,7 +710,7 @@
           <p class="sd-credit">${xml(citation)}</p>
           ${collection ? `<span class="sd-rights">${xml(collection)} · ${xml(rights)}</span>` : ''}
           ${crop ? `<span class="sd-rights">${t('Crop', 'Ritaglio')} · x, y, ${t('width, height', 'larghezza, altezza')} · ${crop.join(', ')} px</span>` : ''}
-          <div class="sd-links">${action}${alt}${extra}${notices}</div>
+          <div class="sd-links">${action}${credits}${alt}${extra}${notices}</div>
         </div>`;
       card.scrollTop = 0;
     }

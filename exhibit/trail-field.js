@@ -321,7 +321,7 @@
             <div class="tf-flag" hidden></div>
             <div class="tf-meter" aria-hidden="true"><div><i></i></div></div>
             <div class="tf-bonus" hidden>
-              <span role="status">Bonus <b>0 / 3</b></span>
+              <span role="status">${window.Trail.language.bonus[document.documentElement.lang] || 'Bonus'} <b>0 / 3</b></span>
               ${row(3, (i) => `<button type="button" data-sheaf="${i}" aria-label="${t('Collect wheat', 'Raccogli il grano')} ${i + 1}">${art('wheat')}</button>`)}
             </div>
           </div>

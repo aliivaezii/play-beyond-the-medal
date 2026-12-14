@@ -181,7 +181,7 @@
         </div>
       </div>
       <label class="ar-tools">
-        <span>${icon('search')}Zoom</span>
+        <span>${icon('search')}${t('Zoom', 'Zoom')}</span>
         <input type="range" min="1.5" max="4" step="0.1" value="${innerWidth < 720 ? 2.5 : 2}" aria-label="${t('Lens zoom', 'Ingrandimento della lente')}">
         <output></output>
       </label>

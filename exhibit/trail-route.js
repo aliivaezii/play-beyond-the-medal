@@ -13,7 +13,46 @@
     if (order.every((v,i) => v === values[i])) order.push(order.shift());
     return order;
   };
-  T.typeset = ({root, state, t, text, say, sfx, finish, icon, go, save}) => {
+  // The slot IDs stay in the same order, even when the language is changed
+  // mid-puzzle. The fixed text around them is authored for each language.
+  const sentences = {
+    zh: {
+      dates: ['哈西在自述上','，那是','年。这本书再次','时，已是','年。'],
+      opinion: ['评委会把奖牌颁给了','。','认为','也该获奖。'],
+      later: ['','告诉','，','在后来的试验中修好了机器。'],
+    },
+    tr: {
+      dates: ['Hussey’nin metnini ', ' yıl ', '. Bu nüshanın ', ' yıl ', '.'],
+      opinion: ['Jüri ', '’e madalya verdi. ', ', ', '’nin de madalyayı hak ettiğini düşündü.'],
+      later: ['', ', ', '’ye ', '’nin sonraki denemede makineyi onardığını söyledi.'],
+    },
+    fa: {
+      dates: ['تاریخ ', ' بیانیهٔ هاسی ', ' است. تاریخ ', ' این نسخه ', ' است.'],
+      opinion: ['داوران به ', ' مدال دادند. ', ' فکر می‌کرد ', ' هم شایستهٔ مدال بود.'],
+      later: ['', ' به ', ' گفت که ', ' در آزمایش بعدی دستگاه را تعمیر کرد.'],
+    },
+    fr: {
+      dates: ['Hussey ', ' son récit en ', '. Cet exemplaire a été ', ' en ', '.'],
+      opinion: ['Le jury a décerné une médaille à ', '. ', ' pensait que ', ' en méritait une aussi.'],
+      later: ['', ' a dit à ', ' que ', ' avait réparé la machine lors d’un autre essai.'],
+    },
+    de: {
+      dates: ['Hussey ', ' seinen Bericht im Jahr ', '. Man ', ' dieses Exemplar im Jahr ', '.'],
+      opinion: ['Die Jury verlieh ', ' eine Medaille. ', ' fand, auch ', ' hätte eine verdient.'],
+      later: ['', ' berichtete ', ', dass ', ' die Maschine bei einem späteren Test reparierte.'],
+    },
+    es: {
+      dates: ['Hussey ', ' su relato en ', '. Este ejemplar se ', ' en ', '.'],
+      opinion: ['El jurado dio una medalla a ', '. ', ' pensaba que ', ' también merecía una.'],
+      later: ['', ' le contó a ', ' que ', ' arregló la máquina en otra prueba.'],
+    },
+    nl: {
+      dates: ['Hussey ', ' zijn verslag in ', '. Men ', ' dit exemplaar in ', '.'],
+      opinion: ['De jury gaf ', ' een medaille. ', ' vond dat ', ' er ook een verdiende.'],
+      later: ['', ' vertelde ', ' dat ', ' de machine bij een latere proef repareerde.'],
+    },
+  };
+  T.typeset = ({root, state, lang, t, text, say, sfx, finish, icon, go, save}) => {
     const task = state.composing, kind = task.data.lead || 'dates';
     const layouts = {
       dates: {
@@ -42,6 +81,11 @@
       },
     };
     const puzzle = layouts[kind], values = puzzle.words.map(([id]) => id), words = Object.fromEntries(puzzle.words);
+    if (sentences[lang]) puzzle.parts = sentences[lang][kind];
+    if (lang === 'zh') Object.assign(words, {mccormick:'麦考密克', pusey:'皮尤西', hussey:'哈西', thompson:'汤普森'});
+    if (lang === 'fa') Object.assign(words, {
+      1852:'۱۸۵۲', 1897:'۱۸۹۷', mccormick:'مک‌کورمیک', pusey:'پیوزی', hussey:'هاسی', thompson:'تامپسون',
+    });
     const $ = sel => root.querySelector(sel);
     if (!task.order) {
       task.order = shuffle(values);
@@ -78,7 +122,7 @@
       $('#type-line').innerHTML = puzzle.parts.map((phrase,i) => {
         if (i === values.length) return phrase;
         const placed = task.tiles[i], focus = i === task.slot;
-        if (kind === 'dates' && i === 2) phrase = phrase.replace('. ', '.<br class="type-break">');
+        if (kind === 'dates' && i === 2) phrase = phrase.replace('. ', '. <br class="type-break">');
         return phrase + `<button data-gap="${i}" aria-label="${t('Space', 'Spazio')} ${i+1} · ${words[placed] || t('Empty','Vuoto')}"
           aria-pressed="${focus}" ${task.locked[i]?'disabled':''} class="${placed ? 'placed' : ''} ${highlight===i?'landed':''}">
           ${task.locked[i] ? icon('check') : ''}${words[placed] || i+1}</button>`;

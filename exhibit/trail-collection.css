@@ -205,8 +205,14 @@
   margin-top: 21px;
   font-size: 15px;
   font-weight: 750;
+  min-width: 0;
+  /* iOS may include the full selected title in the page's scroll width. */
+  overflow: clip;
+  overflow-clip-margin: 5px;
 }
 .tc-index select {
+  max-width: 100%;
+  text-overflow: ellipsis;
   border-radius: 11px;
   border: 2px solid var(--tc-ink);
   min-height: 42px;

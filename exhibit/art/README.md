@@ -17,7 +17,7 @@ The closing films combine camera moves, highlighting and an illustrated scan
 with archival images, readings and original music.
 
 [Photographs and download records](history/README.md) · [Readings](../audio/README.md)
-[DM Sans licence](LICENSE-dm-sans.txt) · [Gloock licence](LICENSE-gloock.txt) · [Icon licences](../vendor/LICENSE-lucide.txt)
+[DM Sans licence](LICENSE-dm-sans.txt) · [Gloock licence](LICENSE-gloock.txt) · [Vazirmatn licence](LICENSE-vazirmatn.txt) · [Icon licences](../vendor/LICENSE-lucide.txt)
 
 
 ## S2 · Illustrated catalogue: Clayton machinery

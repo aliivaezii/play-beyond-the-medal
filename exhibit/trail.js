@@ -30,9 +30,33 @@
       $('#notice').hidden = false;
     }
   }
-  let lang = new URLSearchParams(location.search).get('lang') || read('lang') || 'en';
-  if (lang !== 'it') lang = 'en';
-  const t = (en, it) => (lang === 'en' ? en : it);
+  const L = T.language;
+  const invitation = new URLSearchParams(location.search).get('lang');
+  const previous = read('lang');
+  let lang = L.supported(invitation) ? invitation : L.supported(previous) ? previous : 'en';
+  const t = (en, it) => L.translate(lang, en, it);
+  if (L.supported(invitation)) write('lang', lang);
+  let downloadTimer;
+  const worker = location.protocol.startsWith('http') && navigator.serviceWorker;
+  function prepareLanguage() {
+    if (!worker) return;
+    clearTimeout(downloadTimer);
+    delete document.documentElement.dataset.mediaStatus;
+    if (!worker.controller) return;
+    document.documentElement.dataset.mediaStatus = 'preparing';
+    downloadTimer = setTimeout(() => {
+      worker.controller?.postMessage({type: 'btm-media', lang});
+    }, 750);
+  }
+  if (worker) {
+    worker.addEventListener('message', ({data}) => {
+      if (data?.type === 'btm-media' && data.lang === lang)
+        document.documentElement.dataset.mediaStatus = data.status;
+    });
+    worker.addEventListener('controllerchange', prepareLanguage);
+    window.addEventListener('online', prepareLanguage);
+    prepareLanguage();
+  }
   let muted = !!read('mute'),
     music = read('music') !== false,
     role,
@@ -177,14 +201,15 @@
       muted ? 'ear' : 'speak',
       muted ? t('Turn sound on', 'Attiva audio') : t('Mute', 'Disattiva audio'),
     );
-    const languages = `<div class="langs"><button data-nav="en" aria-label="English" aria-pressed="${lang === 'en'}">EN</button><button data-nav="it" aria-label="Italiano" aria-pressed="${lang === 'it'}">IT</button></div>`;
+    const languages = L.trigger(lang);
+    hud.dir = 'ltr';
     hud.innerHTML = `<div class="nav-left">${
       playing
         ? nav(
             view === 'map' ? 'roles' : 'map',
             view === 'map' ? 'person' : 'home',
             view === 'map' ? t('Change job', 'Cambia ruolo') : t('Map', 'Mappa'),
-            '<span>' + (view === 'map' ? roleNames()[role] : t('Map', 'Mappa')) + '</span>',
+            '<span>' + (view === 'map' ? role[0].toUpperCase()+role.slice(1) : 'Map') + '</span>',
           ) +
           '<span class="stamps">' +
           stations
@@ -200,21 +225,21 @@
               'credits',
               T.creators ? 'person' : 'book',
               creditsLabel(),
-              '<span>' + creditsLabel() + '</span>',
+              '<span>Created by</span>',
             )
     }</div>
       <div class="nav-right">${
         playing && view !== 'film'
-          ? nav('album', 'book', t('Source album', 'Album delle fonti'), '<span>Album</span>') +
+          ? nav('album', 'book', t('Source album', 'Album delle fonti'), '<span>' + 'Album' + '</span>') +
             nav(
               'studio',
               'photo',
               t('Print studio', 'Stampe'),
-              '<span>' + t('Prints', 'Stampe') + '</span><b class="token">' + run.tokens + '</b>',
+              '<span>Prints</span><b class="token">' + run.tokens + '</b>',
             )
           : ''
       }
-      <button data-nav="sources" aria-label="${t('Sources on this screen', 'Fonti di questa schermata')}" title="${t('Sources on this screen', 'Fonti di questa schermata')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5M11 16h2M12 7v.25"/></svg><span>${t('Sources','Fonti')}</span></button>
+      <button data-nav="sources" aria-label="${t('Sources on this screen', 'Fonti di questa schermata')}" title="${t('Sources on this screen', 'Fonti di questa schermata')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5M11 16h2M12 7v.25"/></svg><span>Sources</span></button>
       ${score}${mute}${languages}</div>`;
     hud.querySelector('[data-nav=credits]')?.setAttribute('aria-haspopup', 'dialog');
     hud.classList.toggle('muted', muted);
@@ -237,12 +262,13 @@
         setMute(!muted);
         return;
       }
-      if (['it', 'en'].includes(action)) {
-        if (lang !== action) {
-          lang = action;
+      if (action === 'languages') {
+        L.choose(lang, e.target.closest('button'), next => {
+          lang = next;
           write('lang', lang);
+          prepareLanguage();
           render(false);
-        }
+        }, {t, icon});
         return;
       }
       if (action === view && ['album', 'studio'].includes(view)) {
@@ -554,6 +580,9 @@
     T.sound.init({ lang, t, icon, muted, onMusic: showTitleMusic });
     T.sound.music(music && view !== 'film', view === 'title');
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.documentElement.classList.toggle('subtitled', !['en','it'].includes(lang));
+    document.title = t('Beyond <em><small>the</small> Medal</em>', 'Oltre <em><small>la</small> medaglia</em>').replace(/<[^>]+>/g, '') + ' · ' + t('A museum mystery with Niko', 'Un mistero al museo con Niko');
     document.body.dataset.view = view;
     root.className = ['title', 'map'].includes(view) ? 'wide' : 'trail-game';
     root.replaceChildren();

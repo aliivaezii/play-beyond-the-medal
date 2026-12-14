@@ -9,7 +9,7 @@
     <script>
       const target = new URL('../', location.href);
       const language = new URLSearchParams(location.search).get('lang');
-      if (language === 'en' || language === 'it') target.searchParams.set('lang', language);
+      if (['en', 'it', 'fa', 'fr', 'de', 'es', 'nl', 'zh', 'tr'].includes(language)) target.searchParams.set('lang', language);
       location.replace(target.href);
     </script>
     <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>

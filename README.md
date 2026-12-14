@@ -2,13 +2,13 @@
 
 [Play Beyond the Medal · Gioca a Oltre la medaglia](https://aliivaezii.github.io/play-beyond-the-medal/)
 
-Choose **EN** or **IT** on the title screen. Your browser remembers the language.
+Open the globe menu and choose **English, Italian, Persian, French, German, Spanish, Dutch, Chinese** or **Turkish**. The menu uses English names. Your browser remembers your choice. The game labels, dialogue, historical readings and final film use your language. The Chinese text uses simplified characters.
 
-Scegli **EN** o **IT** nella schermata iniziale. Il browser ricorda la lingua.
+Apri il menu con il mappamondo. I nomi delle nove lingue sono in inglese. Il browser ricorda la tua scelta. I testi di gioco, i dialoghi, le letture storiche e il film finale seguono la lingua selezionata.
 
 Select **Created by** on the title screen or **Meet the team** after the film to see the four creators and their university affiliations.
 
-Seleziona **Un gioco di** nella schermata iniziale oppure **Il team** dopo il film per conoscere i quattro autori e le loro affiliazioni universitarie.
+Seleziona **Created by** nella schermata iniziale oppure **Il team** dopo il film per conoscere i quattro autori e le loro affiliazioni universitarie.
 
 What can a medal tell us about the Great Exhibition of 1851? Help Niko check the jury report, investigate a jammed reaper and choose the evidence for a newspaper. Return to the map after each visit, collect four clues and save your front page. Choose Cinema for the final film.
 
@@ -18,13 +18,13 @@ Tap the information icon for the sources behind a scene. In the archive, drag th
 
 Tocca l’icona delle informazioni per scoprire le fonti della scena. In archivio trascina il manico di legno sotto la lente. Usa Aiuto per avere un indizio. Se il browser interrompe la voce, tocca il pulsante di ascolto.
 
-On iPhone, use Safari while online. If you see an older edition, [check for updates](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=en) in the same browser. Finish any game open in another tab, close that tab and choose Try again. On the title screen, choose Play music or Meet Niko. Look for six stops on the map. If the film pauses, choose Listen to the story for a narrated picture book.
+On iPhone, use Safari while online. If you see an older edition, [check for updates](https://aliivaezii.github.io/play-beyond-the-medal/update.html) in the same browser. Finish any game open in another tab, close that tab and choose Try again. On the title screen, choose Play music or Meet Niko. Look for six stops on the map. If the film pauses, choose Listen to the story for a narrated picture book.
 
-Su iPhone, usa Safari con una connessione attiva. Se vedi una vecchia edizione, [cerca gli aggiornamenti](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=it) nello stesso browser. Se stai giocando in un’altra scheda, termina la partita, chiudi la scheda e scegli Riprova. Nella schermata iniziale scegli Avvia musica o Ascolta Niko. Cerca le sei tappe sulla mappa. Se il film si ferma, scegli Ascolta la storia per il racconto illustrato.
+Su iPhone, usa Safari con una connessione attiva. Se vedi una vecchia edizione, [cerca gli aggiornamenti](https://aliivaezii.github.io/play-beyond-the-medal/update.html) nello stesso browser. Se stai giocando in un’altra scheda, termina la partita, chiudi la scheda e scegli Riprova. Nella schermata iniziale scegli Avvia musica o Ascolta Niko. Cerca le sei tappe sulla mappa. Se il film si ferma, scegli Ascolta la storia per il racconto illustrato.
 
-Your progress and notes stay in this browser. Omit personal details from notes. The game has no account system. The first visit downloads both language editions for offline use in supported browsers.
+Your progress and notes stay in this browser. Omit personal details from notes. The game has no account system. For offline play in a supported browser, open the game online first. Select your language and stay connected until its audio and film finish downloading. Do this for each language you plan to use offline.
 
-I progressi e gli appunti restano in questo browser. Evita dati personali negli appunti. Puoi giocare senza un account. Nei browser compatibili la prima visita scarica entrambe le versioni per giocare anche senza connessione.
+I progressi e gli appunti restano in questo browser. Evita dati personali negli appunti. Puoi giocare senza un account. Per giocare offline in un browser compatibile, apri prima il gioco online. Scegli la lingua e mantieni la connessione fino al termine del download dell’audio e del film. Ripeti per ogni lingua che vuoi usare offline.
 
 [Sources and images](exhibit/art/README.md) · [Photographs](exhibit/art/history/README.md) · [Narration](exhibit/audio/README.md) · [Music](exhibit/audio/score/README.md)
 

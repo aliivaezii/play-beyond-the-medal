@@ -1,5 +1,7 @@
 # Beyond the Medal · Trail voices
 
+See [translated voices and licences](DUBS.md) for Persian, French, German, Spanish, Dutch, Mandarin Chinese and Turkish. The notes below cover English and Italian.
+
 Mira and Niko are fictional museum characters. The game plays locally generated synthetic speech from MP3 files. Each historical reading uses a present-day voice. The Italian readings translate the printed words.
 
 | Speaker | English presets | Italian presets | Speed EN / IT |

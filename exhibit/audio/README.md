@@ -1,8 +1,9 @@
 # Voices in the album
 
 These are modern readings of historical passages. The
-historical speakers’ real voices are unknown. The project translated the Italian
-extracts. Mira also explains the print dates and the chain of reporting.
+historical speakers’ real voices are unknown. The translations give visitors a modern reading in the language
+they select. The original pages remain available in the album.
+See the [seven additional voice casts and licences](trail/DUBS.md). Mira also explains the print dates and the chain of reporting.
 
 | Speaker | Source | English | Italian |
 |---|---|---|---|

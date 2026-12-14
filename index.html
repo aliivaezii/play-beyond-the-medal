@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#103d3b" />
     <base href="./exhibit/" />
     <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/" />
-    <meta name="description" content="Help Niko solve an 1851 museum mystery. Read the clues and print your own front page. Play in English or Italian." />
+    <meta name="description" content="Help Niko solve an 1851 museum mystery. Read the clues and print your own front page. Play in English, Italian, Persian, French, German, Spanish, Dutch, Chinese or Turkish." />
     <meta property="og:title" content="Beyond the Medal · Niko’s museum mystery" />
-    <meta property="og:description" content="One medal, four stories. Which one would you print? Play in English or Italian." />
+    <meta property="og:description" content="One medal, four stories. Which one would you print? Play in English, Italian, Persian, French, German, Spanish, Dutch, Chinese or Turkish." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aliivaezii.github.io/play-beyond-the-medal/" />
     <meta property="og:image" content="https://aliivaezii.github.io/play-beyond-the-medal/exhibit/art/expedition-icon-512.png" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="trail-creators.css" />
     <link rel="stylesheet" href="trail-sources.css" />
     <link rel="stylesheet" href="trail-route.css" />
+    <link rel="stylesheet" href="trail-language.css" />
   </head>
   <body data-view="title">
     <header id="hud"></header>
@@ -48,7 +49,10 @@
     <script src="expedition-lines.js"></script>
     <script src="audio/manifest.js"></script>
     <script src="audio/trail/manifest.js"></script>
+    <script src="audio/trail/dubs.js"></script>
     <script src="trail-story.js"></script>
+    <script src="trail-translations.js"></script>
+    <script src="trail-language.js"></script>
     <script src="trail-creators.js"></script>
     <script src="trail-film-lines.js"></script>
     <script src="trail-sound.js"></script>
@@ -68,7 +72,7 @@
       (() => {
         if (location.protocol === 'file:') return;
         const language = new URLSearchParams(location.search).get('lang');
-        if (language === 'en' || language === 'it') {
+        if (['en', 'it', 'fa', 'fr', 'de', 'es', 'nl', 'zh', 'tr'].includes(language)) {
           try { localStorage.setItem('btm.trail.v1.lang', JSON.stringify(language)); }
           catch { /* The game also supports in-memory play. */ }
         }

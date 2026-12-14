@@ -8,6 +8,44 @@ const prefix = 'btm-expedition:' + root.pathname + ':';
 const cacheName = prefix + self.ExpeditionPack.version;
 const files = new Map(self.ExpeditionPack.assets.map(([path, hash]) => [new URL(path, root).href, hash]));
 const launcher = new URL('update.html', game);
+// The published game needs only the selected language. Older classroom
+// activities share the English and Italian media and must work offline too.
+const legacy = files.has(new URL('workshop.html', root).href);
+const languageFiles = new Map();
+const shared = [];
+for (const pair of files) {
+  const path = new URL(pair[0]).pathname;
+  const language = path.match(/\/(?:audio\/trail\/|film\/history-)([a-z]{2})(?:\/|\.mp4$)/)?.[1];
+  if (!language || (legacy && ['en', 'it'].includes(language))) shared.push(pair);
+  else {
+    if (!languageFiles.has(language)) languageFiles.set(language, []);
+    languageFiles.get(language).push(pair);
+  }
+}
+const downloads = new Map();
+async function saveLanguage(lang) {
+  const cache = await caches.open(cacheName);
+  const saved = new Set((await cache.keys()).map(key => key.url));
+  const queue = (languageFiles.get(lang) || []).filter(([url]) => !saved.has(url)).values();
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    for (const [url, integrity] of queue) {
+      const response = await fetch(new Request(url, { integrity, priority: 'low' }));
+      if (!response.ok) throw new Error('Language unavailable offline');
+      await cache.put(url, response);
+    }
+  }));
+}
+self.addEventListener('message', event => {
+  const { data, source } = event;
+  if (data?.type !== 'btm-media' || !source?.url.startsWith(game.href)) return;
+  const { lang } = data;
+  if (!languageFiles.has(lang) && !(legacy && ['en', 'it'].includes(lang))) return;
+  if (!downloads.has(lang)) {
+    downloads.set(lang, saveLanguage(lang).then(() => 'ready', () => 'partial')
+      .finally(() => downloads.delete(lang)));
+  }
+  event.waitUntil(downloads.get(lang).then(status => source.postMessage({type: 'btm-media', lang, status})));
+});
 
 // Only the public update page can ask a verified, waiting worker to take over.
 // In particular, never interrupt a game in a different tab or app window.
@@ -33,11 +71,12 @@ self.addEventListener('install', (event) => {
     (async () => {
       const existed = await caches.has(cacheName);
       const cache = await caches.open(cacheName);
-      const remaining = files.entries();
-      // Prioritise play over offline preparation on the first visit. A
-      // returning device already has most recordings and both large films.
+      // Recheck downloaded media on upgrade without fetching unused languages.
       const previousName = (await caches.keys()).find(n => n.startsWith(prefix) && n !== cacheName);
       const previous = previousName && await caches.open(previousName);
+      const saved = new Set(previous ? (await previous.keys()).map(key => key.url) : []);
+      const retained = [...languageFiles.values()].flat().filter(([url]) => saved.has(url));
+      const remaining = [...shared, ...retained].values();
       const workers = Array.from({ length: 3 }, async () => {
         for (const [url, hash] of remaining) {
           if (previous) {
