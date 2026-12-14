@@ -827,8 +827,11 @@
   .ar-lift .ar-rail { opacity: 0 }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .ar-desk:has(.ar-field) { height: 276px }
+  .ar-desk:has(.ar-field) { height: clamp(228px, 100svh - 92px, 276px) }
   .ar-tools { margin-top: 4px }
+}
+@media (orientation: landscape) and (max-height: 367px) {
+  .ar-field .ar-pages .ar-scan { bottom: 2px }
 }
 @keyframes ar-in {
   from {
