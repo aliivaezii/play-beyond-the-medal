@@ -1,6 +1,10 @@
 # Beyond the Medal
 
-[Play in English](https://aliivaezii.github.io/play-beyond-the-medal/?lang=en) · [Gioca in italiano](https://aliivaezii.github.io/play-beyond-the-medal/?lang=it)
+[Play in English](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=en) · [Gioca in italiano](https://aliivaezii.github.io/play-beyond-the-medal/update.html?lang=it)
+
+Select **Created by** on the title screen or **Meet the team** after the film to see the four creators and their university affiliations.
+
+Seleziona **Un gioco di** nella schermata iniziale oppure **Il team** dopo il film per conoscere i quattro autori e le loro affiliazioni universitarie.
 
 What can a medal tell us about the Great Exhibition of 1851? Help Niko check the jury report, investigate a jammed reaper and choose the evidence for a newspaper. Return to the map after each visit, collect four clues and save your front page. Choose Cinema for the final film.
 

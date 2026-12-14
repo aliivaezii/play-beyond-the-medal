@@ -2,6 +2,9 @@
 
 Beyond the Medal · Digital Heritage
 
+The creators supplied the four portraits from their midterm presentation.
+The university logos identify their affiliations. Open Created by to meet the team.
+
 The project uses the scanned pages, prints and photographs below. A jury decision,
 a personal opinion and an inventor’s explanation support different claims.
 The later test suggests a possible reason for the jam. These pages leave the

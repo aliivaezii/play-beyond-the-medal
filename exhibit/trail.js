@@ -133,7 +133,7 @@
   const creditsLabel = () => T.creators ? t('Created by', 'Un gioco di') : behind();
 
   // Keep the title and ending in place, including the current narration cue.
-  // The classroom portraits only enter the document when the player opens it.
+  // Portraits only enter the document when the player opens the credits.
   T.openCredits = (trigger) => {
     if ($('#credits')) return;
     const dialog = document.createElement('dialog');

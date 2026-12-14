@@ -1,0 +1,48 @@
+/* The two marks retain the proportions and colours of the midterm originals. */
+.creator-credits small span { white-space: nowrap; }
+@media (min-width: 840px) {
+  .creator-credits figcaption { font-size: 16px; }
+}
+.creator-affiliations {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 30px);
+  margin: 20px auto 0;
+}
+.creator-affiliations::before {
+  content: '';
+  height: clamp(28px, 5vw, 40px);
+  width: 1px;
+  background: #d7b87d;
+}
+.creator-affiliations img {
+  display: block;
+  width: clamp(126px, 41vw, 196px);
+  height: auto;
+}
+.creator-affiliations img:first-child {
+  order: -1;
+  width: clamp(80px, 26vw, 126px);
+}
+@media (max-width: 640px), (max-height: 540px) {
+  .creator-affiliations { margin-top: 12px; }
+  .creator-credits { margin-bottom: 0; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .creator-affiliations { margin-top: 8px; }
+  .creator-affiliations img { width: 140px; }
+  .creator-affiliations img:first-child { width: 90px; }
+}
+@media (max-height: 365px) and (orientation: landscape) {
+  #credits header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    padding-block: 6px;
+  }
+  #credits h2 { font-size: 22px; margin: 0; }
+  .creator-credits img { width: 56px; margin-bottom: 8px; }
+}
