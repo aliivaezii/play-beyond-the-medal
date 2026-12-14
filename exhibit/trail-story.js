@@ -10,7 +10,7 @@
   line(
     'hello-niko',
     'Oh, hello! I’m Niko. Welcome to London! I’ve got a rather curious case for you.',
-    'Oh, ciao! Sono Niko. Benvenuti a Londra! Ho un caso davvero curioso per voi.',
+    'Oh, ciao! Sono Niko. Ti do il benvenuto a Londra! Ho un caso davvero curioso per te.',
     'niko',
   );
   line(
@@ -249,7 +249,7 @@
   line(
     'read-clt',
     'Hussey’s reaper jammed. Later he fixed a similar problem. The other prize went to a tile machine!',
-    'La mietitrice di Hussey si bloccò. Poi risolse un problema simile. L’altro premio andò a una macchina per tegole!',
+    'La mietitrice di Hussey si bloccò. Poi Hussey risolse un problema simile. L’altro premio andò a una macchina per tegole!',
     'niko',
   );
   line(

@@ -31,9 +31,10 @@
     let from = 0;
     const cues = breaks[name][lang === 'it' ? 1 : 0];
     const translated = T.subtitleCuts[lang]?.[i];
+    const times = T.subtitleTimes?.[lang]?.[i];
     for (const [j, [at, original]] of cues.entries()) {
       const next = translated?.[j] ?? original;
-      if (time < at) return words.slice(from, next).join(' ');
+      if (time < (times?.[j] ?? at)) return words.slice(from, next).join(' ');
       from = next;
     }
     return words.slice(from).join(' ');

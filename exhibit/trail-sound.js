@@ -91,7 +91,7 @@
   function mixScore() {
     if (!requested || muted || held || document.hidden) return silenceScore();
     if (!score) prepareScore();
-    const level = current && !current.error ? 0.23 : opening ? 0.7 : 0.42;
+    const level = current && !current.error ? 0.15 : opening ? 0.7 : 0.42;
     const seconds = level < 0.3 ? 0.1 : 0.48;
     if (musicGain) {
       const now = ac.currentTime;

@@ -1,1 +1,1 @@
-window.AdventureClips = {"en":{"quest-pusey":["audio/en/fac3b0ce2681c80c.mp3"],"heritage-two-reapers":["audio/en/a98e79079a700979.mp3"],"quest-mccormick":["audio/en/dc1f54a95fb785fe.mp3"],"heritage-bronte":["audio/en/1207a26dce427b8a.mp3"]},"it":{"quest-pusey":["audio/it/979d9d95ba69468f.mp3"],"heritage-two-reapers":["audio/it/e240ef576681b155.mp3"],"quest-mccormick":["audio/it/94de9506047a5c64.mp3"],"heritage-bronte":["audio/it/53bb6ebc23831927.mp3"]}};
+window.AdventureClips = {"en":{},"it":{}};

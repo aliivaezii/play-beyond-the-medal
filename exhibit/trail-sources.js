@@ -415,10 +415,11 @@
       null,
       'Yorkshire Museum · YORYM S79',
     );
-    const piper = lang !== 'en' && lang !== 'it';
+    const persian = lang === 'fa';
+    const piper = !['en', 'it', 'fa'].includes(lang);
     made(
       'voices',
-      piper ? 'V1-' + lang : 'V1-' + lang + ' · V2-' + lang,
+      'V1-' + lang,
       t('Voices and readings', 'Voci e letture'),
       t('Who is speaking?', 'Chi parla?'),
       t(
@@ -426,11 +427,11 @@
         'I brani storici sono letture moderne. Apri l’album per confrontare le parole con la pagina stampata. La traduzione italiana è nostra.',
       ),
       null,
-      piper ? 'https://huggingface.co/rhasspy/piper-voices/tree/main/' + lang : 'https://huggingface.co/hexgrad/Kokoro-82M',
-      piper ? 'Beyond the Medal · Piper 1.9.1' : 'Beyond the Medal · Kokoro v1.0',
+      persian ? 'https://huggingface.co/mehdi-hf/tiny-ava' : piper ? 'https://huggingface.co/rhasspy/piper-voices/tree/main/' + lang : 'https://huggingface.co/hexgrad/Kokoro-82M',
+      persian ? 'Powered by tiny-ava (Mehdi Allahyari / OncillaAI)' : piper ? 'Beyond the Medal · Piper 1.9.1' : 'Beyond the Medal · Kokoro v1.0',
     );
-    items.voices.sourceLabel = piper ? 'Piper' : 'Kokoro';
-    if (piper) items.voices.credits = 'audio/trail/DUBS.md';
+    items.voices.sourceLabel = persian ? 'tiny-ava' : piper ? 'Piper' : 'Kokoro';
+    if (piper || persian) items.voices.credits = 'audio/trail/DUBS.md';
     made(
       'music',
       'M1 · M2',

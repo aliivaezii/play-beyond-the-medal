@@ -8,12 +8,12 @@ Mira and Niko are fictional museum characters. The game plays locally generated 
 | --- | --- | --- | --- |
 | Niko | `bm_fable` | 45% `im_nicola` and 55% `if_sara` | 1.025 / 1.025 |
 | Mira | `bf_emma` | `if_sara` | 0.97 / 0.96 |
-| Charlotte Brontë | `bf_alice` | 79% `if_sara` and 21% `bf_alice` | 1.04 / 1.00 |
-| Philip Pusey | `bm_george` | 65% `im_nicola`, 15% `if_sara` and 20% `bm_george` | 0.95 / 0.93 |
-| Cyrus McCormick | `am_echo` | 82% `im_nicola` and 18% `am_echo` | 0.95 / 0.96 |
-| Obed Hussey | `am_michael` | 77% `im_nicola` and 23% `am_michael` | 0.98 / 0.99 |
+| Charlotte Brontë | `bf_alice` | 84% `if_sara` and 16% `im_nicola` | 1.04 / 1.00 |
+| Philip Pusey | `bm_george` | 80% `im_nicola` and 20% `if_sara` | 0.95 / 0.93 |
+| Cyrus McCormick | `bm_daniel` | `im_nicola` | 0.95 / 0.96 |
+| Obed Hussey | `bm_lewis` | 90% `im_nicola` and 10% `if_sara` | 0.98 / 0.99 |
 
-Niko and Mira each use one British voice. The English guide recordings use eSpeak NG’s Received Pronunciation setting (`en-gb-x-rp`). Brontë and Pusey use `en-gb`. McCormick and Hussey use American English (`en-us`). The Italian edition uses Italian pronunciation throughout. See the [earlier cast notes](../README.md) for additional recordings in the album.
+The English edition uses British English throughout. Niko and Mira use eSpeak NG’s Received Pronunciation setting (`en-gb-x-rp`). The four historical readers use `en-gb`. These accents are a production choice for the London setting. The Italian edition uses only Italian presets and Italian pronunciation, with individual pronunciation guides for historical names.
 
 ## Readings in the game and film
 
