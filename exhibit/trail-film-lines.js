@@ -13,7 +13,14 @@
     source: { en: 'Account, p. 48', it: 'Racconto, p. 48' },
     label: { en: 'Inventor · reading of his words', it: 'Inventore · lettura tradotta' },
   };
-  T.filmReader = (id, lang) => {
+  T.filmReader = (id, lang, time) => {
+    if (lang === 'fa') {
+      if (id === 'film-harvest') return 'Mira';
+      if (id === 'film-palace') {
+        if (time == null) return 'Mira & Niko';
+        return time < T.subtitleTimes.fa[0][0] ? 'Mira' : 'Niko';
+      }
+    }
     const speaker = T.lines[id].speaker;
     if (speaker === 'niko') return 'Niko';
     if (speaker === 'mira') return 'Mira';
