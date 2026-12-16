@@ -23,17 +23,35 @@ for (const pair of files) {
   }
 }
 const downloads = new Map();
+// A playing clip may have put a 206 response into the HTTP cache. Cache.put
+// requires a complete response. Keep integrity checks on both attempts.
+async function completeAsset(url, integrity, cacheMode) {
+  const load = cache => fetch(new Request(url, { integrity, priority: 'low', cache }));
+  try {
+    const response = await load(cacheMode);
+    if (response.status === 200) return response;
+  } catch { /* Retry a transient network or validation error once. */ }
+  const fresh = await load('reload');
+  if (fresh.status !== 200) throw new Error('Incomplete offline asset');
+  return fresh;
+}
+
 async function saveLanguage(lang) {
   const cache = await caches.open(cacheName);
   const saved = new Set((await cache.keys()).map(key => key.url));
   const queue = (languageFiles.get(lang) || []).filter(([url]) => !saved.has(url)).values();
+  let partial = false;
   await Promise.all(Array.from({ length: 3 }, async () => {
     for (const [url, integrity] of queue) {
-      const response = await fetch(new Request(url, { integrity, priority: 'low' }));
-      if (!response.ok) throw new Error('Language unavailable offline');
-      await cache.put(url, response);
+      try {
+        await cache.put(url, await completeAsset(url, integrity, 'default'));
+      } catch (error) {
+        if (error.name === 'QuotaExceededError' || !self.navigator.onLine) throw error;
+        partial = true;
+      }
     }
   }));
+  if (partial) throw new Error('Language unavailable offline');
 }
 self.addEventListener('message', event => {
   const { data, source } = event;
@@ -89,11 +107,7 @@ self.addEventListener('install', (event) => {
               }
             }
           }
-          const response = await fetch(
-            new Request(url, { cache: 'reload', integrity: hash, priority: 'low' }),
-          );
-          if (!response.ok) throw new Error('Cannot prepare the expedition for offline play');
-          await cache.put(url, response);
+          await cache.put(url, await completeAsset(url, hash, 'reload'));
         }
       });
       const results = await Promise.allSettled(workers);

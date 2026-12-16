@@ -37,7 +37,12 @@
   const t = (en, it) => L.translate(lang, en, it);
   if (L.supported(invitation)) write('lang', lang);
   let downloadTimer;
-  const worker = location.protocol.startsWith('http') && navigator.serviceWorker;
+  // Embedded QR readers can throw just from reading the serviceWorker property.
+  // Offline installation is optional. Play and save in memory in that case.
+  let worker = null;
+  try {
+    if (/^https?:$/.test(location.protocol)) worker = navigator.serviceWorker;
+  } catch { /* Storage is restricted in this view. */ }
   function prepareLanguage() {
     if (!worker) return;
     clearTimeout(downloadTimer);
@@ -327,7 +332,7 @@
         const draft=room.wall;
         draft.cards=(draft.cards||[]).filter(k=>k!=='clayton');
         if(draft.cards.length<2) delete room.wall;
-        else {draft.slot=null;draft.angle=null;draft.want=null;draft.added=draft.cards.at(-1)}
+        else {draft.slot=null;draft.angle=null;draft.want=null;draft.added=draft.cards[draft.cards.length-1]}
       }
       if(run.done.wall && room.wall)room.wall.sealed=true;
       run.storyRevision=1;

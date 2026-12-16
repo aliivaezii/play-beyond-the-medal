@@ -617,7 +617,7 @@
     const groups = {
       scene: [
         ...new Set(
-          [...here(ctx, view), 'niko', 'voices', 'music'].filter((id) => Object.hasOwn(items, id)),
+          [...here(ctx, view), 'niko', 'voices', 'music'].filter((id) => Object.prototype.hasOwnProperty.call(items, id)),
         ),
       ],
       archive,

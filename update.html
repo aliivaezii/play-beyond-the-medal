@@ -188,21 +188,27 @@
         });
       }
       let stopped = false;
-      const deadline = setTimeout(() => finish('unavailable'), 90000);
+      // The class QR is a play invitation. Do not strand it on an update
+      // screen if an older game is open or installing over a slow connection.
+      const invitation = supported.includes(new URLSearchParams(location.search).get('lang'));
+      const deadline = setTimeout(() => finish('unavailable'), invitation ? 5000 : 90000);
       function finish(result) {
         if (stopped) return;
         stopped = true;
         clearTimeout(deadline);
-        if (result === 'open') location.replace(entry.href);
+        if (result === 'open' || invitation) location.replace(entry.href);
         else show(navigator.onLine ? result : 'offline');
       }
       $('#open').onclick = () => { stopped = true; clearTimeout(deadline); };
       async function launch() {
         show('checking');
-        const sw = navigator.serviceWorker;
-        if (!sw) return finish('open');
         const scope = new URL('./', location.href);
-        const registration = await sw.getRegistration(scope.href);
+        let sw, registration;
+        try {
+          sw = navigator.serviceWorker;
+          if (!sw) return finish('open');
+          registration = await sw.getRegistration(scope.href);
+        } catch { return finish('open'); }
         // First visits can play immediately. The game installs itself in the background.
         if (!registration?.active || registration.scope !== scope.href) return finish('open');
         if (!navigator.onLine) return finish('offline');

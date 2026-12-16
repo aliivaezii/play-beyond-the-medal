@@ -9,7 +9,7 @@
     es: 'Spanish', nl: 'Dutch', zh: 'Chinese', tr: 'Turkish',
   };
   const bonus = {fa:'جایزه', es:'Extra', zh:'奖励'};
-  const supported = code => typeof code === 'string' && Object.hasOwn(choices, code);
+  const supported = code => typeof code === 'string' && Object.prototype.hasOwnProperty.call(choices, code);
   const audio = code => code;
   const translate = (code, en, it) => {
     if (code === 'it') return T.storyIt?.[en] ?? it ?? en;
