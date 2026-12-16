@@ -276,7 +276,7 @@
         say('archive-' + id);
       } else {
         help.disabled = true;
-        say(['archive-' + id, 'archive-gap', 'archive-keep']);
+        say(['archive-' + id, 'archive-gap']);
         if (!drag) revealAfterReading();
       }
     }
@@ -307,7 +307,7 @@
       const focused = desk.contains(document.activeElement) || document.activeElement === help;
       help.hidden = true;
       review.hidden = false;
-      const heading = t('Mark the empty frame', 'Segna la cornice vuota');
+      const heading = window.Trail.ui("What did the workers say?");
       const replay = t('Replay clue', 'Riascolta l’indizio');
       const result = document.createElement('div');
       result.className = 'ar-desk ar-result';
@@ -320,7 +320,7 @@
         <div class="ar-portraits">
           <button type="button" data-voice="archive-defence" title="${replay}">
             <span class="ar-frame"><img alt="" src="${hussey}"></span>
-            <b>${speaker}Hussey</b><span>${notes.defence.stamp}</span></button>
+            <b>${speaker}${window.Trail.ui("Hussey")}</b><span>${notes.defence.stamp}</span></button>
           <button type="button" data-archive-keep data-voice="archive-keep">
             <span class="ar-frame"><span>?</span>${hand}</span>
             <b>${t('Workers', 'Operai')}</b><span>${t('No account here', 'Nessun racconto qui')}</span>
@@ -375,9 +375,26 @@
       });
       q('.ar-mark').addEventListener('click', () => keep.click());
       if (focused) keep.focus({ preventScroll: true });
+      function writeStory(){
+        root.innerHTML=`<section class="ar-write paper">
+         <div class="ar-question"><img src="art/trail-pose-0.webp" alt="${window.Trail.ui("Niko")}"><div><small>${window.Trail.ui("Niko’s new draft")}</small><h2>${window.Trail.ui("“The workers caused the jam!”")}</h2></div></div>
+         <p id="ar-why" role="status">${window.Trail.ui("Which line can we print?")}</p>
+         <div class="ar-options"><button data-write="blame"><img src="art/prop-clog.webp" alt="">${window.Trail.ui("Blame the crew")}</button><button data-write="defence"><img src="${hussey}" alt="">${window.Trail.ui("Hussey blamed the setup")}</button><button data-write="gap"><b>?</b>${window.Trail.ui("What did the crew see?")}</button></div>
+         <div class="actions"><button class="secondary" data-archive-source="defence">${icon('book')} ${window.Trail.ui("Hussey’s words")}</button></div></section>`;
+        q('[data-archive-source]').onclick=()=>go('album','defence');
+        root.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>{
+          const byline=b.dataset.write;
+          if(byline==='blame'){
+            sfx('jam');say('case-archive-retry');q('#ar-why').textContent=window.Trail.ui("Hussey was away. We only have his side.");b.classList.add('reconsider');return
+          }
+          finish({byline,first:found.find(id=>id==='clog'||id==='defence')})
+        });
+        say('archive-ask')
+      }
+      if(state.writing){writeStory();return}
       keep.addEventListener('click', () => {
         sfx('paper');
-        finish({ first: found.find((id) => id === 'clog' || id === 'defence') });
+        state.writing=true;save();writeStory();
       });
     }
 
@@ -473,7 +490,7 @@
     }));
     if (!need().length) {
       showWitnesses();
-      say(state.reviewing ? 'archive-' + found[found.length - 1] : ['archive-gap', 'archive-keep']);
+      if(!state.writing)say(state.reviewing ? 'archive-' + found[found.length - 1] : 'archive-gap');
     } else say(magnet ? ['archive-start', 'archive-power'] : 'archive-start');
   };
 })();

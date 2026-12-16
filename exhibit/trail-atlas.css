@@ -1,0 +1,195 @@
+/* The same illustrated panel positions the landmarks, route and stops.
+   Reserve the display cutout on either side when a phone is rotated. */
+body[data-view=map] .atlas[data-layout] {
+  --edge: max(8px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --badge: clamp(52px, min(6vw, 9.4dvh), 84px);
+  --paper: url(art/expedition-map.webp);
+  background: #335335 var(--paper) center/cover no-repeat;
+  min-height: 404px;
+}
+.atlas .atlas-view {
+  position:absolute;
+  inset:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background:var(--paper) center/100% 113% no-repeat;
+  isolation:isolate;
+}
+.atlas-view .route {display:block}
+.atlas-view .route path {stroke-width:4px;stroke-dasharray:3 10}
+.atlas[data-layout] .pin {
+  translate:-50% calc(-.5 * var(--badge));
+  width:max-content;
+  max-width:21%;
+  min-width:44px;
+  min-height:44px;
+  border-radius:20px;
+  z-index:1;
+}
+.atlas[data-layout] .pin i {
+  width:var(--badge); height:var(--badge);
+}
+.atlas[data-layout] .pin span {
+  white-space:normal;
+  padding:6px 12px;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  max-width:100%;
+}
+.atlas[data-layout] .map-goal {
+  left:max(2%,var(--edge)); translate:none; top:2%;
+  gap:5px; padding:3px 4px; max-width:46%;
+  font-size:clamp(15px,1.35vw,22px); white-space:normal;
+}
+.atlas[data-layout] #map-lead {
+  min-width:0; min-height:44px; flex:1 1 auto;
+  padding-inline:4px; text-align:center;
+}
+.atlas[data-layout] #map-lead strong {
+  text-align:center; text-wrap:balance; overflow-wrap:anywhere; min-width:0;
+}
+.atlas[data-layout] #restart,.atlas[data-layout] #map-hint {
+  min-height:44px; min-width:44px; flex-shrink:0;
+}
+.atlas[data-layout] #real-palace {
+  left:max(3%,var(--edge)); bottom:3%;
+  min-height:44px; overflow-wrap:anywhere; z-index:1;
+}
+.atlas[data-layout] #real-palace .ico {flex-shrink:0}
+.atlas[data-layout] .map-niko {left:42%; width:min(16vw,26dvh)}
+body[data-view=map] #scene {position:relative}
+.atlas + #map-message {
+  top:44%; max-width:min(36%,620px); z-index:2;
+  direction:inherit;
+}
+#scene > #map-message.inline-notice {
+  position:static; translate:none; width:100%; max-width:none;
+  padding:6px 12px; border:none; border-radius:0; border-top:2px solid #e3b959;
+  animation:none; box-shadow:none;
+}
+
+/* The original panorama loses the archive and Crystal Palace under a
+   centred portrait crop. Bring four views of that same painting together:
+   rotunda and palace above, archive and grain below, pond at the foot. */
+.atlas[data-layout=tall] .atlas-view {
+  --badge:clamp(42px,min(13vw,7.3dvh),76px);
+  background:var(--paper) center bottom/153% 139% no-repeat;
+}
+.atlas[data-layout=tall] .atlas-view::before,
+.atlas[data-layout=tall] .atlas-land,
+.atlas[data-layout=tall] .atlas-land::before,
+.atlas[data-layout=tall] .atlas-land::after {
+  content:""; position:absolute; inset:0;
+  background:var(--paper) no-repeat;
+}
+.atlas[data-layout=tall] .atlas-view::before {
+  background-size:183% 96%; background-position:96% 0;
+  mask-image:linear-gradient(black 40%,transparent 57%);
+}
+.atlas[data-layout=tall] .atlas-land {
+  background:none;
+  mask-image:linear-gradient(transparent 32%,black 40% 64%,transparent 73%);
+}
+.atlas[data-layout=tall] .atlas-land::before {
+  background-size:156% 94%; background-position:19% 0;
+  mask-image:linear-gradient(to right,black 45%,transparent 55%);
+}
+.atlas[data-layout=tall] .atlas-land::after {
+  background-size:147% 84%; background-position:66% 0;
+  mask-image:linear-gradient(to left,black 46%,transparent 56%);
+}
+.atlas[data-layout=tall] .pin {max-width:45%}
+.atlas[data-layout=tall] .pin span {
+  border-width:2px; padding:5px 8px; font-size:clamp(14px,3.8vw,19px);
+}
+.atlas[data-layout=tall] .map-goal {
+  top:6px; left:50%; translate:-50% 0;
+  max-width:calc(100% - var(--edge) * 2);
+  width:max-content;
+}
+.atlas[data-layout=tall] .map-niko {left:46%; width:min(24vw,18dvh); bottom:-2%}
+.atlas[data-layout=tall] #real-palace {
+  width:min(42vw,195px); padding:4px;
+  left:max(3%,var(--edge)); bottom:max(5px,1.7%); transform:rotate(-2deg);
+}
+.atlas[data-layout=tall] #real-palace img {display:none}
+.atlas[data-layout=tall] #real-palace b {
+  margin:0; min-height:36px; gap:4px; font-size:clamp(13px,3.5vw,16px);
+}
+.atlas[data-layout=tall] + #map-message {
+  top:39%; max-width:93%; font-size:clamp(14px,3vw,18px);
+}
+
+/* Low landscape phones keep all six stops in two rows below the
+   controls. The postcard moves beside the hint instead of over a pin. */
+@media(min-width:540px) and (orientation:landscape) {
+  body[data-view=map] .atlas[data-layout] {min-height:218px}
+}
+body[data-view=map] .atlas[data-layout=short] {
+  background:linear-gradient(180deg,#0f3838,#18514a 61px,#be862f 61px);
+}
+.atlas[data-layout=short] .atlas-view {
+  --badge:clamp(37px,10dvh,52px);
+  top:62px; background-size:100% 121%;
+  box-shadow:0 -3px #be862f;
+}
+.atlas[data-layout=short] .pin i {border-width:2px}
+.atlas[data-layout=short] .pin span {
+  font-size:clamp(14px,1.95vw,16px); border-width:2px;
+  padding:4px 7px;
+}
+.atlas[data-layout=short] .pin:not(.pin-film,.pin-field) {max-width:28%}
+.atlas[data-layout=short] .pin-field {max-width:25%}
+.atlas[data-layout=short] .pin-film {max-width:22%}
+.atlas[data-layout=short] .pin-film span {padding-inline:5px}
+.atlas[data-layout=short] .map-goal {
+  top:4px; left:var(--edge); max-width:calc(65% - var(--edge));
+  font-size:14px;
+}
+.atlas[data-layout=short] #real-palace {
+  top:8px; bottom:auto; left:auto; right:var(--edge); padding:4px;
+  width:calc(32% - var(--edge)); max-width:216px; transform:rotate(-1deg);
+}
+.atlas[data-layout=short] #real-palace img,.atlas[data-layout=short] .map-niko {
+  display:none;
+}
+.atlas[data-layout=short] #real-palace b {font-size:14px; margin:0; min-height:36px}
+.atlas[data-layout=short] + #map-message {
+  top:calc(45% + 34px); max-width:90%; padding:6px 12px; font-size:14px;
+}
+@media (max-width:760px),(max-height:610px) {
+  .atlas[data-layout] .pin b {width:25px;height:25px;right:-10px;top:-4px}
+  .atlas[data-layout] .pin .padlock::before {top:9px}
+  .atlas[data-layout] .pin .padlock::after {top:3px}
+  .atlas[data-layout] .route path {stroke-width:3px;stroke-dasharray:3 7}
+  .atlas[data-layout] #map-lead .ico {display:none}
+  .atlas[data-layout] #map-hint {font-size:14px;padding-inline:9px}
+  .atlas[data-layout] .map-total {padding:8px 9px; font-size:14px}
+  .atlas[data-layout] #real-palace::before {height:13px; top:-7px}
+}
+/* Give captions the rest of the line on very small screens. In portrait,
+   group the portrait and speech controls into one compact square. */
+@media(max-width:420px) and (max-height:675px) {
+  body[data-view=map] .atlas[data-layout] {min-height:394px}
+  body[data-view=map] #dock {
+    display:grid; grid-template-columns:40px 40px minmax(0,1fr);
+    gap:2px; padding:6px 7px max(6px,env(safe-area-inset-bottom));
+    align-content:center;
+  }
+  body[data-view=map] #name {display:inline; margin-inline-end:.4em}
+  body[data-view=map] #face {grid-area:1/1; width:39px; height:39px}
+  body[data-view=map] #sound-controls {display:contents}
+  body[data-view=map] #cc {grid-area:1/2}
+  body[data-view=map] #repeat {grid-area:2/1}
+  body[data-view=map] #pause {grid-area:2/2}
+  body[data-view=map] .speech {
+    grid-area:1/3/3/4; margin-inline-start:6px;
+    font-size:15px; line-height:1.2;
+  }
+}
+@media(min-width:540px) and (max-height:380px) {
+  body[data-view=map] {--hud:46px; --dock:64px}
+  body[data-view=map] #hud {padding-block:0}
+  body[data-view=map] .atlas[data-layout] {min-height:210px}
+  body[data-view=map] #dock {padding-block:3px max(3px,env(safe-area-inset-bottom)); gap:6px}
+  body[data-view=map] .speech {font-size:14px; line-height:1.2}
+  body[data-view=map] #name {display:inline; margin-inline-end:.5em; font-size:1em}
+}

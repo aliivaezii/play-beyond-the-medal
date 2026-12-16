@@ -22,6 +22,7 @@
       Object.assign(items[key], { id, kind, collection, rights, detail: detail || items[key].detail });
     };
     const jury = (key, detail) => add(key, 'S3-p232', report, official, pd, detail);
+    jury('farm');jury('rule');add('tilt','S5-p48',scan,book,pd);
     jury(
       'medal',
       t(
@@ -352,12 +353,20 @@
       'prop-medal.webp',
     );
     made(
+      'farmLetters',
+      'G1 · S3-p232',
+      design,
+      window.Trail.ui("The two farm letters"),
+      window.Trail.ui("We invented Mill Farm, Hill Farm and their letters. Their harvests come from two examples Philip Pusey compared on page 232 of the jury report."),
+      'mill-letter.svg',
+    );
+    made(
       'model',
       'G1',
       t('Simulation', 'Simulazione'),
-      t('The toy reaper', 'La mietitrice in miniatura'),
+      t('The reaper model', 'La mietitrice in miniatura'),
       t(
-        'We drew and programmed this model. Changing one setting helps you test an idea. We invented the stop counts.',
+        'The cart illustrates Hussey’s explanation. Its movement is invented. Pusey’s two recommendations come from the end of the left column on page 232.',
         'Abbiamo disegnato e programmato il modello. Cambiare una sola impostazione aiuta a verificare un’idea. I conteggi dei blocchi sono inventati.',
       ),
     );
@@ -416,20 +425,21 @@
       'Yorkshire Museum · YORYM S79',
     );
     const piper = !['en', 'it'].includes(lang);
+    const persian = lang === 'fa';
     made(
       'voices',
       'V1-' + lang,
       t('Voices and readings', 'Voci e letture'),
       t('Who is speaking?', 'Chi parla?'),
       t(
-        'The historical passages are modern readings. Open the album to compare the words with the printed page. The Italian text is our translation.',
+        'Niko, Mira and the modern readings use synthetic voices. Open the album to compare a reading with the printed page.',
         'I brani storici sono letture moderne. Apri l’album per confrontare le parole con la pagina stampata. La traduzione italiana è nostra.',
       ),
       null,
-      piper ? 'https://huggingface.co/rhasspy/piper-voices/tree/main/' + lang : 'https://huggingface.co/hexgrad/Kokoro-82M',
-      piper ? 'Beyond the Medal · Piper 1.9.1' : 'Beyond the Medal · Kokoro v1.0',
+      persian ? 'https://huggingface.co/mehdi-hf/tiny-ava' : piper ? 'https://huggingface.co/rhasspy/piper-voices/tree/main/' + lang : 'https://huggingface.co/hexgrad/Kokoro-82M',
+      persian ? 'Beyond the Medal · tiny-ava v2 + Piper' : piper ? 'Beyond the Medal · Piper 1.9.1' : 'Beyond the Medal · Kokoro v1.0',
     );
-    items.voices.sourceLabel = piper ? 'Piper' : 'Kokoro';
+    items.voices.sourceLabel = persian ? 'tiny-ava' : piper ? 'Piper' : 'Kokoro';
     if (piper) items.voices.credits = 'audio/trail/DUBS.md';
     made(
       'music',
@@ -475,6 +485,7 @@
     switch (view) {
       case 'title':
         return ['cover', 'niko', 'exterior', 'medal'];
+      case 'letters':return ['farmLetters','farm','medal','model'];
       case 'roles':
         return ['jobs', 'niko', 'medal', 'clog'];
       case 'map':
@@ -483,11 +494,11 @@
       case 'archive':
         return ['defence', 'clog', 'signature', 'reprint', 'portrait', 'puseyFace', 'desk'];
       case 'field':
-        return ['fieldPrint', 'model', 'defence', 'clog'];
+        return ['tilt','farm','farmLetters','model','defence','clog','fieldPrint'];
       case 'jury':
         return rooms.jury?.printed
-          ? ['defence', 'opinion', 'later', 'portrait', 'medal', 'farmer', 'puseyFace', 'mccormickFace', 'mccormick', 'desk']
-          : ['farmer', 'desk', 'opinion', 'later'];
+          ? ['rule','medal','clog','opinion','later','defence','portrait','farmer', 'puseyFace', 'mccormickFace', 'mccormick', 'desk']
+          : ['rule','medal','clog','opinion','later'];
       case 'lens':
         return ['harvest', 'camera'];
       case 'album': {
@@ -504,7 +515,7 @@
         return run.reward === 'archive'
           ? ['signature', 'reprint', 'defence', 'clog', 'portrait']
           : run.reward === 'field'
-            ? ['harvest', 'model', 'defence', 'fieldPrint', 'portrait']
+            ? ['farm','tilt','model','defence','fieldPrint']
             : proof === 'opinion'
               ? ['opinion', 'puseyFace', 'medal', 'defence']
               : ['later', 'defence', 'farmer', 'puseyFace'];
@@ -513,7 +524,7 @@
         if (card === 'wall') return edition(wall);
         if (card === 'archive') return ['signature', 'reprint', done.archive?.first, 'edition'];
         if (card === 'field')
-          return ['mccormick', 'defence', rooms.lens?.kept && 'harvest', 'model', 'edition'];
+          return ['farm', 'tilt', rooms.lens?.kept && 'harvest', 'model', 'edition'];
         if (card === 'jury') return [proof, 'later', 'opinion', 'edition'];
         return ['edition', 'cards'];
       }
@@ -530,8 +541,7 @@
           'clog',
           'later',
           'opinion',
-          'clayton',
-          'tiles',
+          'farm','harvest','tilt',
           'cards',
           state.power &&
             { archivist: 'signature', designer: 'bronte', investigator: done.field ? 'model' : 'farmer' }[

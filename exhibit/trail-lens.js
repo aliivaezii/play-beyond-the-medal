@@ -139,7 +139,7 @@
       const frame = frames[index];
       const kept = currentKept();
       const count = [0, 1, 3][index];
-      const clue = state.found ? frame.voice : index ? 'lens-more' : 'lens-find';
+      const clue = state.found ? frame.voice : index ? 'lens-more' : 'case-lens-intro';
       image.style.transform = framing(frame.crop);
       view.setAttribute('aria-label', descriptions[index] + ' ' + (state.found
         ? t('Look closer', 'Guarda da vicino') : t('Next frame', 'Foto successiva')));
@@ -194,7 +194,7 @@
         }
       }
       if (snapped) say(['lens-kept', frame.voice]);
-      else say(reveal && index === 2 ? 'lens-found' : clue);
+      else say(reveal && index === 2 ? 'case-lens-group' : clue);
     }
 
     function choose(next) {
@@ -219,10 +219,24 @@
     action.onclick = () => {
       if (!state.found) return choose(advance());
       if (currentKept()) return back();
-      state.kept = ids[index];
-      save();
-      sfx('camera');
-      render(false, true);
+      const snap=ids[index];
+      function keep(){
+        state.kept=snap;state.dated=true;save();sfx('camera');render(false,true);
+      }
+      if(state.dated)return keep();
+      const dlg=document.createElement('dialog');
+      dlg.className='case-date';
+      dlg.innerHTML=`<div class="stamp-top"><h2>${window.Trail.ui("Which caption fits?")}</h2><button id="leave-caption" aria-label="${window.Trail.ui("Close")}">×</button></div>
+        <div class="stamp-image"><img src="${photo}" alt="${descriptions[index]}" style="transform:${framing(frames[index].crop)}"><span>${date}</span></div>
+        <div class="actions"><button class="secondary" data-year="trial">${window.Trail.ui("1851 trial")}</button><button class="secondary" data-year="later">${window.Trail.ui("Later harvest")}</button></div>
+        <p role="status" id="date-check">${catalogue}</p>`;
+      root.append(dlg);dlg.showModal();sfx('camera');say('case-lens-trial');
+      dlg.onclose=()=>dlg.remove();
+      dlg.querySelector('#leave-caption').onclick=()=>dlg.close();
+      dlg.querySelector('[data-year=trial]').onclick=()=>{
+        sfx('jam');say('case-date-check');dlg.querySelector('#date-check').textContent=window.Trail.ui("1851 came before this photograph.");dlg.querySelector('.stamp-image span').classList.add('highlight-year')
+      };
+      dlg.querySelector('[data-year=later]').onclick=()=>{dlg.close();keep();say('case-date-right')};
     };
     function arrows(e) {
       if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;

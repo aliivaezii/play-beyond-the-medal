@@ -10,9 +10,9 @@ Select **Created by** on the title screen or **Meet the team** after the film to
 
 Seleziona **Created by** nella schermata iniziale oppure **Il team** dopo il film per conoscere i quattro autori e le loro affiliazioni universitarie.
 
-What can a medal tell us about the Great Exhibition of 1851? Help Niko check the jury report, investigate a jammed reaper and choose the evidence for a newspaper. Return to the map after each visit, collect four clues and save your front page. Choose Cinema for the final film.
+What can a medal tell us about the Great Exhibition of 1851? Choose a farm for the medal winner. Help Niko check the jury report, test how wet wheat can jam on a slope and choose the evidence for a newspaper. The globe menu also lets you adjust the pace of narration and the film. Return to the map after each visit, collect four clues and save your front page. Choose Cinema for the final film.
 
-Che cosa racconta una medaglia della Grande Esposizione del 1851? Aiuta Niko a leggere il rapporto della giuria, indaga sul blocco di una mietitrice e scegli gli indizi per il giornale. Torna alla mappa dopo ogni visita, raccogli quattro indizi e salva la prima pagina. Scegli Cinema per il film finale.
+Che cosa racconta una medaglia della Grande Esposizione del 1851? Aiuta Niko a leggere il rapporto della giuria, scopri come il grano bagnato può bloccarsi in salita e scegli gli indizi per il giornale. Torna alla mappa dopo ogni visita, raccogli quattro indizi e salva la prima pagina. Scegli Cinema per il film finale.
 
 Tap the information icon for the sources behind a scene. In the archive, drag the wooden handle below the glass. Use Hint for a clue. If a browser pauses the narrator, use Tap to listen.
 

@@ -137,7 +137,7 @@
     write('mute', muted);
     header();
     T.sound.mute(muted);
-    if (root.querySelector('video')) root.querySelector('video').muted = muted;
+    if (view==='film' && root.querySelector('video')) root.querySelector('video').muted = muted;
   }
   function setMusic(value) {
     music = value;
@@ -202,14 +202,14 @@
       muted ? t('Turn sound on', 'Attiva audio') : t('Mute', 'Disattiva audio'),
     );
     const languages = L.trigger(lang);
-    hud.dir = 'ltr';
+    hud.dir = lang==='fa'?'rtl':'ltr';
     hud.innerHTML = `<div class="nav-left">${
       playing
         ? nav(
             view === 'map' ? 'roles' : 'map',
             view === 'map' ? 'person' : 'home',
             view === 'map' ? t('Change job', 'Cambia ruolo') : t('Map', 'Mappa'),
-            '<span>' + (view === 'map' ? role[0].toUpperCase()+role.slice(1) : 'Map') + '</span>',
+            '<span>' + (view === 'map' ? roleNames()[role] : t('Map','Mappa')) + '</span>',
           ) +
           '<span class="stamps">' +
           stations
@@ -225,21 +225,21 @@
               'credits',
               T.creators ? 'person' : 'book',
               creditsLabel(),
-              '<span>Created by</span>',
+              '<span>'+creditsLabel()+'</span>',
             )
     }</div>
       <div class="nav-right">${
         playing && view !== 'film'
-          ? nav('album', 'book', t('Source album', 'Album delle fonti'), '<span>' + 'Album' + '</span>') +
+          ? nav('album', 'book', t('Source album', 'Album delle fonti'), '<span>' + T.ui('Album') + '</span>') +
             nav(
               'studio',
               'photo',
               t('Print studio', 'Stampe'),
-              '<span>Prints</span><b class="token">' + run.tokens + '</b>',
+              '<span>'+t('Prints','Stampe')+'</span><b class="token">' + run.tokens + '</b>',
             )
           : ''
       }
-      <button data-nav="sources" aria-label="${t('Sources on this screen', 'Fonti di questa schermata')}" title="${t('Sources on this screen', 'Fonti di questa schermata')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5M11 16h2M12 7v.25"/></svg><span>Sources</span></button>
+      <button data-nav="sources" aria-label="${t('Sources on this screen', 'Fonti di questa schermata')}" title="${t('Sources on this screen', 'Fonti di questa schermata')}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5M11 16h2M12 7v.25"/></svg><span>${window.Trail.ui("Sources")}</span></button>
       ${score}${mute}${languages}</div>`;
     hud.querySelector('[data-nav=credits]')?.setAttribute('aria-haspopup', 'dialog');
     hud.classList.toggle('muted', muted);
@@ -317,24 +317,40 @@
   function load(r, reset = false) {
     role = r;
     run = reset ? newRun() : getRun(r);
+    // Retain original editions, prints, stamps, and notes. In-progress activities
+    // have different controls in this release, so resume them at a safe step.
+    if (!run.storyRevision) {
+      const room=run.rooms;
+      if(room.film?.time>=72)room.film.time=Math.max(72,room.film.time-7);
+      if(room.field && !room.field.ramp) room.field={};
+      if(room.jury && !room.jury.scene) room.jury={};
+      if(room.wall && !room.wall.sealed && !run.done.wall) {
+        const draft=room.wall;
+        draft.cards=(draft.cards||[]).filter(k=>k!=='clayton');
+        if(draft.cards.length<2) delete room.wall;
+        else {draft.slot=null;draft.angle=null;draft.want=null;draft.added=draft.cards.at(-1)}
+      }
+      if(run.done.wall && room.wall)room.wall.sealed=true;
+      run.storyRevision=1;
+    }
     arrival = undefined;
     if (run.rooms.lens?.kept) run.photoStamped = true;
     write('last', r);
     save();
-    open('map');
+    open(!run.prediction && !clues.some(k=>complete(k)) ? 'letters' : 'map');
   }
   function jobs() {
     const perks = [
       t('Magnet lens', 'Lente magnetica'),
       t('Scout flags', 'Bandierine'),
-      t('Secret path', 'Percorso segreto'),
+      window.Trail.ui("Clue spotlight"),
     ];
     root.innerHTML = `<div class="choose">
-      <div class="rumour"><img src="art/trail-pose-0.webp" alt="Niko">
+      <div class="rumour"><img src="art/trail-pose-0.webp" alt="${window.Trail.ui("Niko")}">
       <div><small>${t('Niko’s first draft', 'La bozza di Niko')}</small>
       <h2>“${t('Best reaper in the world!', 'La mietitrice migliore del mondo!')}”</h2>
-      <p>${t('Reapers cut grain. McCormick’s won a medal. Why did Hussey’s get stuck?', 'Le mietitrici tagliano il grano. Quella di McCormick vinse una medaglia. Perché quella di Hussey si bloccò?')}</p></div></div>
-      <h2>${t('Pick your power', 'Scegli il tuo potere')}</h2>
+      <p>${window.Trail.ui("McCormick’s reaper won a medal for cutting grain. Hussey’s sometimes jammed. Is my headline fair?")}</p></div></div>
+      <h2>${window.Trail.ui("Choose your detective")}</h2>
       <div class="roles">${roles
         .map((r, i) => {
           const count = stations.filter(k => complete(k, getRun(r))).length;
@@ -351,7 +367,7 @@
           load(btn.dataset.role);
         }),
     );
-    say(['scoop', 'story', 'choose', ...roles]);
+    say(['scoop','story','choose']);
   }
   function atlas() {
     const d = run.done;
@@ -359,8 +375,10 @@
     arrival = undefined;
     const missing = clues.filter(k => !complete(k));
     const suggested = missing.length ? missing.filter(unlocked) : [d.wall ? 'film' : 'wall'];
+    const lead=['archive','field','jury','lens'].find(k=>missing.includes(k)&&unlocked(k)) || (d.wall?'film':'wall');
+    const question={archive:window.Trail.ui("Why did it jam?"),field:window.Trail.ui("One reaper for both?"),jury:window.Trail.ui("Was it fair?"),lens:window.Trail.ui("Who did the work?")};
     const goal = missing.length
-      ? t('Collect the clues', 'Raccogli gli indizi')
+      ? question[lead]
       : !d.wall ? t('Create your paper', 'Crea il giornale')
       : !run.finale ? t('Visit the cinema', 'Vai al cinema') : t('Case closed!', 'Caso risolto!');
     const count = 4 - missing.length;
@@ -371,7 +389,7 @@
       const cls = seal(k);
       const label = (k === 'film' && run.finale ? t('Replay','Rivedi') : namesById[k]);
       const info = cls === 'complete' ? t('Visited', 'Visitato') : cls === 'locked' ? t('Locked', 'Chiuso') : t('Open','Aperto');
-      return `<button ${k === 'lens' ? 'id="map-lens"' : ''} class="pin pin-${k} ${cls} ${earned === k ? 'just-earned' : ''}"
+      return `<button ${k === 'lens' ? 'id="map-lens"' : ''} class="pin pin-${k} ${k===lead&&!run.finale?"next-lead":""} ${cls} ${earned === k ? 'just-earned' : ''}"
           data-mission="${k}" aria-label="${label} · ${info}" data-voice="map-${k}">
           <i>${icon(stationArt[k])}${cls === 'locked' ? '<b class="padlock"></b>' : cls === 'complete' ? '<b>'+icon('check')+'</b>' : ''}</i>
           <span>${label}</span></button>`;
@@ -379,10 +397,10 @@
     const last = run.reward;
     const card = d.wall && !['archive','jury','field'].includes(earned)
       ? ['front', t('My newspaper','Il mio giornale'), 'art/prop-medal.webp']
-      : postcard ? ['reward', namesById[last] + ' · ' + t('Clue', 'Indizio'), {archive:'art/hussey-signature.webp',field:'art/history/field-1900-1912.jpg',jury:'art/pusey.webp'}[last]]
+      : postcard ? ['reward', namesById[last] + ' · ' + t('Clue', 'Indizio'), {archive:'art/hussey-signature.webp',field:'art/mill-letter.svg',jury:'art/pusey.webp'}[last]]
       : ['album', t('Photo','Foto') + ' · 1851', 'art/history/palace-1851.jpg'];
     root.innerHTML = `<section class="atlas">
-      <div class="map-goal"><b class="map-total">${count}/4</b><strong>${goal}</strong><button id="map-hint" aria-pressed="false">${t('Hint', 'Aiuto')}</button><button id="restart" title="${t('Restart this case', 'Ricomincia il caso')}" aria-label="${t('Restart this case', 'Ricomincia il caso')}">${icon('replay')}</button></div>
+      <div class="map-goal"><b class="map-total">${count}/4</b><button id="map-lead" aria-label="${window.Trail.ui("Next stop ·")} ${namesById[lead]}"><strong>${goal}</strong> ${icon("arrow")}</button><button id="map-hint" aria-pressed="false">${t('Hint', 'Aiuto')}</button><button id="restart" title="${t('Restart this case', 'Ricomincia il caso')}" aria-label="${t('Restart this case', 'Ricomincia il caso')}">${icon('replay')}</button></div>
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" class="route" aria-hidden="true">
         <path class="desktop-trail" d="M470 528Q470 423 230 366Q140 261 212 150Q310 118 400 167T560 158Q690 235 840 167 M470 528Q580 430 733 390Q790 287 600 262Q550 250 560 158 M840 167Q953 404 889 501"/>
         <path class="small-trail" d="M220 153 Q416 154 760 179 Q899 239 753 334 Q460 290 215 302 Q150 435 322 449 Q572 539 750 476"/>
@@ -397,6 +415,8 @@
        <p>${t('This clears the stamps and prints for this job only.', 'Cancella timbri e stampe solo per questo ruolo.')}</p>
        <form method="dialog"><button class="secondary">${t('Keep playing', 'Continua')}</button><button class="primary" value="restart">${t('Restart', 'Ricomincia')}</button></form></dialog>
     </section>`;
+    if(T.alignMap)cleanups.push(T.alignMap(root));
+    $('#map-lead').onclick=()=>root.querySelector('[data-mission="'+lead+'"]').click();
     $('#restart').onclick = () => $('#reset').showModal();
     const hint = $('#map-hint');
     const message = $('#map-message');
@@ -437,31 +457,28 @@
           if (run.finale || run.rooms.film?.ended) run.rooms.film = {};
           if (run.rooms.film) run.rooms.film.paused = false;
         }
-        if (k === 'wall' && d.wall && run.rooms.wall?.sealed) open('front');
+        if (k === 'wall' && d.wall && (!run.rooms.wall || run.rooms.wall.sealed)) open('front');
         else open(k);
       };
     });
-    let welcome = run.finale ? 'map-end' : unlocked('film') ? 'map-film' :
-      unlocked('wall') ? 'open-wall' : count ? 'map-choice' : 'begin';
-    const leads = {archive:'lead-archive', field:'lead-field', lens:'map-photo-kept', wall:'map-saved', jury:'press-result-'+d.jury?.lead};
+    const welcome=run.finale?'map-end':({archive:'case-open',field:'case-field',jury:'case-jury',lens:'case-lens',wall:'case-wall',film:'case-finish'})[lead];
+    const leads={archive:d.archive?.byline==='gap'?'case-archive-gap':'case-archive-blame',field:'case-last',jury:d.jury?.lead==='later'?'case-repair':'case-opinion',lens:'case-date-right',wall:'map-saved'};
     if (earned) {
       note('✓ ' + namesById[earned] + ' · ' + (earned === 'wall' ? t('Newspaper saved','Giornale salvato') :
           t('Stamp earned','Timbro ottenuto')) + (earned !== 'lens' && run.fresh ? ' · +1 ' + t('print','stampa') : ''), 2400);
     }
-    if (earned === 'wall') say('map-saved');
-    else if (earned) say([...(d[earned]?.sentence ? ['tiles-proof-' + d[earned].sentence] : []),
-      leads[earned], ...(earned === 'field' ? ['witness-rain'] : []), welcome]);
-    else say([welcome, ...(count === 0 ? ['film-real'] : [])]);
+    const opening = !count && !run.met;
+    run.met=true;save();
+    if(earned && leads[earned])say([leads[earned],welcome]);
+    else if(opening)say(['case-predicted',welcome]);
+    else say(welcome);
   }
   function reward() {
     const key = run.reward,
       detail = run.done[key];
     const summary = {
       archive: t('Two dates. A missing voice.', 'Due date. Una voce che manca.'),
-      field:
-        detail.variable === 'blade'
-          ? t('Lower blade · 1 stop', 'Lama bassa · 1 blocco')
-          : t('Dry grain · 2 stops', 'Grano asciutto · 2 blocchi'),
+      field: window.Trail.ui("One medal, two different jobs"),
       jury:
         detail.lead === 'opinion'
           ? t('A judge disagrees', 'Un giudice in disaccordo')
@@ -475,10 +492,10 @@
         'film-dates',
       ],
       field: [
-        'harvest',
-        'art/history/field-1900-1912.jpg',
-        t('Photo hunt · 1900–1912', 'Caccia alla foto · 1900–1912'),
-        'photo-game',
+        'farm',
+        'art/pusey.webp',
+        window.Trail.ui("Pusey’s advice · p. 232"),
+        'farm-source',
       ],
       jury:
         detail.lead === 'opinion'
@@ -506,8 +523,8 @@
       ${detail.sentence ? '<p><b>'+text('tiles-proof-'+detail.sentence)+'</b></p>' : ''}<p>${text(outcome)}</p><div class="payout">${run.fresh ? '+1 ' : ''}${icon('photo')} ${t('Print token', 'Gettone stampa')}${run.fresh ? '' : ' · ' + t('already earned', 'già ottenuto')}</div>
       <div class="actions"><button class="secondary" id="to-map" data-voice="map">${icon('home')}${t('Map', 'Mappa')}</button>
       <button class="primary" id="receipt-voice">${icon('speak')} ${t('Hear the words','Ascolta le parole')}</button></div></div></section>`;
-    $('#proof').onclick = () => (key === 'field' ? open('lens') : open('album', proof[0]));
-    const reading = { archive: 'witness-hussey', field: 'witness-rain', jury: 'witness-pusey' }[key];
+    $('#proof').onclick = () => open('album',proof[0]);
+    const reading = { archive: 'witness-hussey', field: 'heritage-two-reapers', jury: 'witness-pusey' }[key];
     $('#receipt-voice').onclick = () => say(reading);
     $('#to-map').onclick = () => open('map');
     say([outcome, proof[3], 'map']);
@@ -560,10 +577,10 @@
       run.finale = false;
       save();
       sfx('paper');
-      homecoming('wall');
+      open('front');celebrate();
       return;
     }
-    if (key === 'jury' && run.rooms.wall?.lead !== data.lead) delete run.rooms.wall;
+    // Saved newspaper and the new jury lead remain independent.
     save();
     sfx('win');
     homecoming(key);
@@ -577,6 +594,7 @@
     cleanups.forEach((fn) => fn());
     cleanups = [];
     say([]);
+    T.activeLocale=lang;
     T.sound.init({ lang, t, icon, muted, onMusic: showTitleMusic });
     T.sound.music(music && view !== 'film', view === 'title');
     document.documentElement.lang = lang;
@@ -585,7 +603,7 @@
     document.title = t('Beyond <em><small>the</small> Medal</em>', 'Oltre <em><small>la</small> medaglia</em>').replace(/<[^>]+>/g, '') + ' · ' + t('A museum mystery with Niko', 'Un mistero al museo con Niko');
     document.body.dataset.view = view;
     root.className = ['title', 'map'].includes(view) ? 'wide' : 'trail-game';
-    root.replaceChildren();
+    root.replaceChildren();root.onclick=null;root.oninput=null;
     header();
     const builtin = { title, roles: jobs, map: atlas, reward };
     if (builtin[view]) builtin[view]();
@@ -621,7 +639,7 @@
         onLeave: (fn) => cleanups.push(fn),
         finish: (data) => {
           if (rev !== serial) return;
-          if ((view === 'archive' || view === 'jury') && !state.composing) {
+          if (view === 'archive' && !state.composing) {
             state.composing = { data, tiles: [] };
             save();
             sfx('paper');
@@ -629,7 +647,7 @@
           } else finish(data);
         },
       };
-      if (state.composing && (view === 'archive' || view === 'jury')) T.typeset(ctx);
+      if (state.composing && view === 'archive') T.typeset(ctx);
       else T[view](ctx);
     }
     if (top) {
@@ -646,12 +664,5 @@
     if (e.key === 'Escape' && !document.querySelector('dialog[open]') && run && view !== 'map')
       overlays.includes(view) ? back() : open('map');
   });
-  document.addEventListener(
-    'click',
-    (e) => {
-      if (e.target.closest('button')) sfx('tap');
-    },
-    true,
-  );
   render();
 })();

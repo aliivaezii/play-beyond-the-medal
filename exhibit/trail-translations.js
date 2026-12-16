@@ -105,7 +105,7 @@ window.Trail.translations = {
     "We have, then, two good American reaping-machines.": "پس ما دو ماشین دروی خوب آمریکایی داریم.",
     "It is a wonderful place—vast, strange, new, and impossible to describe.": "چه جای شگفت‌انگیزی! بزرگ، عجیب، تازه و وصف‌ناپذیر.",
     "Look at the people beside this reaper. This photo shows a different harvest, many years later.": "آدم‌های کنار ماشین درو رو ببین. این عکس رو سال‌ها بعد، موقع یه برداشت دیگه گرفتن.",
-    "London, 1851. My headline says “Best reaper in the world!” Can I prove it?": "لندن، ۱۸۵۱. نوشتم «بهترین ماشین دروی دنیا!» می‌تونم ثابتش کنم؟",
+    "London, 1851. My headline says “Best reaper in the world!” Can I prove it?": "لندن، ۱۸۵۱. «بهترین ماشین دروی دنیا!» واقعاً؟",
     "Visitors admired the Crystal Palace. Out in the wheat, judges tested two American machines that cut grain.": "همه محو کاخ بلورین بودن. توی مزرعه، داورها دو ماشین دروی آمریکایی رو امتحان کردن.",
     "The judges could reward both. McCormick earned a Council Medal. Hussey’s reaper sometimes jammed.": "هر دو شانس داشتن. مک‌کورمیک مدال شورا رو گرفت. ماشین هاسی گاهی گیر می‌کرد.",
     "But look! Pusey, the jury chairman, thought Hussey deserved a medal too. That was his opinion.": "پیوزی، رئیس داورها، می‌گفت هاسی هم حقش بوده مدال بگیره. این نظر خودش بود.",

@@ -1,5 +1,5 @@
-/* Run the farmer's news along six movable tracks. The subsequent repair
-   is a separate report from Thompson, revealed by operating the press. */
+/* The official award, a judge’s opinion and the account of the repair
+   are three distinct pieces of evidence on Class IX, p. 232. */
 (() => {
   'use strict';
   const { line } = window.Trail;
@@ -26,251 +26,203 @@
     'Per Pusey, Hussey meritava una medaglia. Ora sappiamo cosa gli sembrava giusto. Ma perché si bloccò la macchina?',
     'niko',
   );
-  window.Trail.jury = ({ root, role, state: s, t, save, say, sfx, finish, icon, text, go }) => {
-    const $ = (q) => root.querySelector(q);
-    const turns = [2, 2, 4, 4, 2, 2];
-    const hand = role === 'designer';
-    // Clockwise turns away from horizontal, or a bend from west to south.
-    // The lower right bend takes news coming from the north to the west.
-    if (!s.rot) s.rot = [1, 0, 2, 1, 1, 0];
-    const goal = [0, 0, 0, 1, 0, 0];
-    const track = [
-      'M0 50H100',
-      'M0 50H100',
-      'M0 50Q50 50 50 100',
-      'M0 50Q50 50 50 0',
-      'M0 50H100',
-      'M0 50H100',
-    ];
-    const label = [t('Farmer', 'Agricoltore'), '', '', 'Thompson', '', 'Pusey'];
-    function report() {
-      // Original pixels: source width, crop x/y/w/h, then the highlighted phrase.
-      // Keep these as live crops so magnification always uses the source scan.
-      const scans = {
-        defence: [
-          '../hussey-room/assets/testimony-detail.webp',
-          1038,
-          12,
-          253,
-          490,
-          97,
-          88,
-          286,
-          298,
-          32,
-          'improperly adjusted',
-        ],
-        opinion: [
-          '../assets/jury232.jpg',
-          1400,
-          94,
-          1487,
-          380,
-          73,
-          104,
-          1510,
-          260,
-          24,
-          'own individual opinion',
-        ],
-        later: ['../assets/jury232.jpg', 1400, 94, 1440, 380, 73, 139, 1463, 170, 24, 'mal-adjustment'],
-      };
-      const clip = (id) => {
-        const [src, width, x, y, w, h, left, top, length, height, phrase] = scans[id];
-        const pct = (n, base) => (100 * n) / base + '%';
-        const label = t('Zoom in', 'Ingrandisci') + ' · ' + phrase;
-        return `<button class="jp-zoom" data-fragment="${id}" aria-pressed="false"
-          aria-label="${label}" aria-describedby="jp-hint jp-${id}" style="--jp-ratio:${w}/${h}">
-          <span class="jp-print">
-            <img src="${src}" draggable="false" alt="" style="width:${pct(width, w)};left:${pct(-x, w)};top:${pct(-y, h)}">
-            <i style="left:${pct(left - x, w)};top:${pct(top - y, h)};width:${pct(length, w)};height:${pct(height, h)}"></i>
-          </span>
-          <span class="jp-loupe">${icon('search')}</span>
-        </button><input class="jp-pan" type="range" min="0" max="100" step="1"
-          aria-label="${t('Slide to read the enlarged line','Scorri per leggere la riga ingrandita')} · ${phrase}" hidden>`;
-      };
-      const source = (id) => {
-        const citation = id === 'defence' ? 'Hussey · p. 48' : 'Pusey · p. 232';
-        const name = t('Open the page', 'Apri la pagina') + ' · ' + citation;
-        return `<button class="jp-source" data-source="${id}" title="${name}" aria-label="${name}" aria-describedby="jp-${id}">
-          ${icon('book')}${id === 'defence' ? citation : ''}
-        </button>`;
-      };
-      const choice = (id, voice, name) => `<article class="jp-clue">
-        ${clip(id)}
-        <p id="jp-${id}" data-voice="${voice}">${text(voice)}</p>
-        <div class="jp-actions">
-          ${source(id)}
-          <button class="primary" data-lead="${id}" aria-describedby="jp-${id}">${icon(id)} ${name}</button>
-        </div>
-      </article>`;
-      root.innerHTML = `<section class="jp-sheet paper">
-        <h2 tabindex="-1" data-voice="press-compare">${text('press-compare')}</h2>
-        <div class="jp-case">
-          <div class="jp-account">
-            <img src="../hussey-room/assets/source-portrait.webp" alt="">
-            <div>${source('defence')}<p id="jp-defence" data-voice="card-defence">${text('card-defence')}</p></div>
-          </div>
-          ${clip('defence')}
-        </div>
-        <div class="jp-byline">
-          <small>${t('Pusey’s jury report', 'Rapporto di Pusey')} · 1852 · p. 232</small>
-          <span id="jp-hint">${icon('search')} ${t('Tap or drag to zoom', 'Tocca o trascina per ingrandire')}</span>
-        </div>
-        <div class="jp-evidence">
-          ${choice('opinion', 'card-opinion', t('Pick the opinion', 'Scelgo il parere'))}
-          ${choice('later', 'press-fix', t('Pick the repair', 'Scelgo la riparazione'))}
-        </div>
-      </section>`;
-      root.querySelectorAll('[data-fragment]').forEach(attachLens);
-      root
-        .querySelectorAll('[data-source]')
-        .forEach((b) => (b.onclick = () => go('album', b.dataset.source)));
-      root
-        .querySelectorAll('[data-lead]')
-        .forEach((b) => (b.onclick = () => finish({ lead: b.dataset.lead })));
-      $('.jp-sheet h2').focus({ preventScroll: true });
-      say(['card-defence', 'press-compare', 'card-opinion', 'press-fix']);
-    }
 
-    function attachLens(button) {
-      // Start on the whole marked phrase. Pusey's opinion starts at the left margin.
-      const centre = { defence: 45, opinion: 7, later: 35 }[button.dataset.fragment];
-      let start,
-        dragged,
-        position = centre;
-      const active = () => button.getAttribute('aria-pressed') === 'true';
-      const handle = button.nextElementSibling;
-      handle.oninput = () => zoom(true, +handle.value);
-      function zoom(on, x = centre) {
-        if (on && !active()) say($('#jp-' + button.dataset.fragment).dataset.voice);
-        position = Math.max(0, Math.min(100, x));
-        button.style.setProperty('--jp-focus', position + '%');
-        button.setAttribute('aria-pressed', String(on));
-        handle.hidden = !on;
-        handle.value = Math.round(position);
-      }
-      button.onpointerdown = (event) => {
-        if (!event.isPrimary || event.button !== 0) return;
-        start = event.clientX;
-        dragged = false;
-        button.setPointerCapture(event.pointerId);
-      };
-      button.onpointermove = (event) => {
-        if (!button.hasPointerCapture(event.pointerId)) return;
-        if (!dragged && Math.abs(event.clientX - start) < 5) return;
-        const rect = button.getBoundingClientRect();
-        dragged = true;
-        button.classList.add('jp-moving');
-        zoom(true, (100 * (event.clientX - rect.left)) / rect.width);
-      };
-      button.onlostpointercapture = () => button.classList.remove('jp-moving');
-      button.onclick = (event) => {
-        if (!dragged || !event.detail) zoom(!active());
-      };
-      button.onkeydown = (event) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        zoom(true, position + (event.key === 'ArrowLeft' ? -12 : 12));
-      };
+  window.Trail.jury = ({root, role, state:s, save, say, sfx, finish, icon, go, onLeave}) => {
+    const $=sel=>root.querySelector(sel);
+    const all=sel=>Array.from(root.querySelectorAll(sel));
+    const on=(sel,fn)=>all(sel).forEach(button=>button.onclick=e=>fn(button,e));
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const medal='<img alt="" class="sj-medal" draggable="false" src="art/prop-medal.webp">';
+    const spotlight=role==='designer';
+    const art=(name,cls='')=>`<img alt="" class="${cls}" draggable="false" src="art/${name}.webp">`;
+    const reports={
+      rule:[160,988,300,66,182,1010,222,25,'two Council Medals'],
+      opinion:[98,1490,327,66,103,1511,259,25,'own individual opinion'],
+      later:[94,1465,298,67,103,1488,234,25,'arrived to set it right'],
+      clog:[100,1204,234,63,102,1224,90,25,'clogged'],
+      medal:[99,1175,283,72,134,1200,182,26,'Council Medal']
+    };
+    function clipping(id){
+      const [x,y,w,h,dx,dy,dw,dh,label]=reports[id];
+      return `<button type="button" class="sj-scan" data-page="${id}" title="${window.Trail.ui("Open jury report, page 232")}" aria-label="${window.Trail.ui("Open jury report, page 232")}. ${label}.">
+        <svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true">
+         <image href="../assets/jury232.jpg" width="1400" height="2187"/>
+         <rect x="${dx}" y="${dy}" width="${dw}" height="${dh}" rx="3"/>
+        </svg><i>${icon('search')}</i>
+      </button>`;
     }
-    if (s.printed) {
-      report();
-      return;
-    }
-    root.innerHTML = `<section class="jp">
-      <div class="jp-top"><h2>${t('Fix the news tracks', 'Ripara i binari')}</h2>
-      <button class="secondary" id="jp-help" data-voice="press-help">✦ ${t('Hint', 'Aiuto')}</button></div>
-      <div class="jp-desk"><div class="jp-box">
-        <div class="jp-track">${[0, 1, 2, 5, 4, 3]
-          .map(
-            (
-              i,
-            ) => `<button data-track="${i}" aria-label="${t('Turn track', 'Gira binario')} ${i + 1} ${label[i]}">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-           <path class="jp-guide" d="${track[i]}" />
-           <g><path class="jp-channel" d="${track[i]}" /><path class="jp-rail" d="${track[i]}"/><path class="jp-news" d="${track[i]}"/></g>
-        </svg>
-        ${label[i] ? `<small>${label[i]}</small>` : ''}
-        </button>`,
-          )
-          .join('')}</div>
-        <div class="jp-route"><i data-voice="farmer">${icon('wheat')}</i>➜<i data-voice="thompson">${icon('talk')}</i>➜<i data-voice="pusey">${icon('quill')}</i></div>
-      </div>
-      <div class="jp-engine">
-        <div class="jp-gears">${icon('gear')}${icon('gear')}</div>
-        <div class="jp-letter">${icon('book')} <b>p. 232</b></div>
-        <div class="jp-roller"></div>
-        <button id="jp-lever" class="primary" data-voice="print-page">${icon('arrow')} ${t('Print', 'Stampa')}</button>
-      </div></div>
-      <div class="jp-progress" aria-live="polite"></div></section>`;
-    const buttons = Array.from(root.querySelectorAll('[data-track]')).sort(
-      (a, b) => a.dataset.track - b.dataset.track,
-    );
-    const connected = () => s.rot.findIndex((r, i) => r % turns[i] !== goal[i]);
-    let reached = 0;
-    function draw(silent = false) {
-      const pos = connected(),
-        n = pos < 0 ? 6 : pos;
-      buttons.forEach((b, i) => {
-        const angle = (s.rot[i] - goal[i]) * 90;
-        b.querySelector('g').style.transform = 'rotate(' + angle + 'deg)';
-        b.classList.toggle('jp-on', i < n);
-        b.disabled = i < n;
-        b.classList.toggle('jp-next', i === pos);
-        b.classList.toggle('jp-power', hand);
+    const paper=(id,summary)=>`<div class="sj-rule">${clipping(id)}<strong>${summary}</strong></div>`;
+    const portrait=(img,name)=>`<img class="sj-portrait" src="${img}" alt="${name}" draggable="false">`;
+    const guide=()=>`<button id="sj-light" class="secondary" aria-pressed="${s.light}" title="${window.Trail.ui("Spotlight the clues")}">${icon('lamp')} ${spotlight?window.Trail.ui("Spotlight"):window.Trail.ui("Hint")}</button>`;
+    let drag, ghost, noClick=false;
+    const desk=(headline,body,key)=>{
+      root.innerHTML=`<section class="sj-jury ${s.light?'sj-lit':''}" data-step="${s.scene}">
+        <header><div class="sj-place">${icon('quill')} ${window.Trail.ui("Jury room")}</div>
+          <h2 tabindex="-1">${headline}</h2>
+          ${s.scene==='choose'||s.scene==='press'||s.scene==='won'?
+            `<button data-page="${s.scene==='choose'?'rule':s.scene==='press'?'later':'medal'}" class="secondary" title="${window.Trail.ui("Open the report")}">${icon('book')} p. 232</button>`:guide()}
+        </header>
+        <div class="sj-table">${body}</div>
+      </section>`;
+      on('[data-page]',b=>go('album',b.dataset.page));
+      on('#sj-light',b=>{
+        s.light=!s.light; save();
+        b.setAttribute('aria-pressed',String(s.light));$('.sj-jury').classList.toggle('sj-lit',s.light);
+        sfx('spark');
+        if(s.light)say(s.scene==='assign'?'sj-hint':'sj-tool')
       });
-      $('.jp-progress').innerHTML =
-        `<strong>${n}/6</strong> ${n === 6 ? text('print-page') : t('Tap the tracks. Keep the gold line going!', 'Tocca i binari e continua la linea dorata!')}`;
-      $('.jp-engine').classList.toggle('jp-ready', n === 6);
-      $('#jp-lever').disabled = n < 6;
-      $('#jp-help').disabled = n === 6;
-      if (!silent) {
-        if (n === 6) {
-          sfx('spark');
-          say([
-            ...(reached < 1 ? ['farmer'] : []),
-            ...(reached < 4 ? ['thompson'] : []),
-            'pusey',
-            'print-page',
-          ]);
-        } else if (n >= 4 && reached < 4) {
-          sfx('pop');
-          say(reached === 0 ? ['farmer', 'thompson'] : 'thompson');
-        } else if (n >= 1 && reached === 0) {
-          sfx('pop');
-          say('farmer');
-        } else sfx('click');
+      $('.sj-jury h2').focus({preventScroll:true});
+      say(key)
+    };
+    const turn=k=>{s.scene=k;save();draw()};
+    const open=()=> {
+      const offer=n=>`<button data-predict="${n}" class="sj-box">
+        <span>${medal.repeat(n)}</span>
+        <b>${n===1?window.Trail.ui("One"):window.Trail.ui("Two")}</b>
+      </button>`;
+      desk(window.Trail.ui("How many medals were possible?"),`
+        <div class="sj-sealed">${art('trail-pose-0','sj-fox')}
+          <span>${icon('book')} ${window.Trail.ui("Guess before we look")}</span>
+        </div>
+        <div class="sj-bench">${offer(1)}${offer(2)}</div>
+      `,'sj-predict');
+      on('[data-predict]',b=>{
+        s.guess=+b.dataset.predict;sfx('paper');turn('assign')
+      })
+    };
+    function lane(k){
+      const has=s.scene==='won'&&k==='m';
+      return `<button class="sj-lane sj-${k} ${has?'sj-awarded':''}" data-award="${k}" ${s.scene==='won'?'disabled':''}>
+        <span class="sj-land"><img draggable="false" src="art/end-${k}.webp" alt="${k==='m'?window.Trail.ui("A cleared row"):window.Trail.ui("A jam in the wheat")}"></span>
+        <span class="sj-target">${has?medal:icon('medal')}</span>
+        <b>${k==='m'?window.Trail.ui("McCormick"):window.Trail.ui("Hussey")}</b>
+      </button>`
+    }
+    function award(k){
+      if(s.scene!=='assign')return;
+      s.attempts=(s.attempts||0)+1;
+      if(k==='h'){
+        save();sfx('jam');say('sj-try');
+        const wrong=$('[data-award=h]');
+        if(!reduced)wrong.animate([{transform:'translateX(0)'},{transform:'translateX(7px)'},{transform:'translateX(-7px)'},{transform:'translateX(0)'}],{iterations:2,duration:190});
+        $('.sj-notice').innerHTML=window.Trail.ui("Hussey’s reaper jammed.");
+        $('.sj-rule').outerHTML=paper('clog',window.Trail.ui("Hussey missed out."));
+        on('[data-page]',b=>go('album',b.dataset.page));
+        $('.sj-jury').classList.add('sj-lit');
+        return
       }
-      reached = n;
+      sfx('laurel');turn('won')
     }
-    function turn(i, help = false) {
-      const focused = document.activeElement === buttons[i];
-      if (help) {
-        while (s.rot[i] % turns[i] !== goal[i]) s.rot[i]++;
-      } else s.rot[i]++;
-      draw();
-      save();
-      if (focused && buttons[i].disabled)
-        (buttons[connected()] || $('#jp-lever')).focus({ preventScroll: true });
+    const resetDrag=()=>{
+      ghost?.remove();ghost=null;drag=null;
+      all('.sj-over,.sj-moving').forEach(el=>el.classList.remove('sj-over','sj-moving'))
+    };
+    onLeave(resetDrag);
+    function wire(){
+      const button=$('#sj-prize');
+      const hit=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-award]');
+      button.onclick=e=>{
+        if(e.detail&&noClick)return;
+        say('sj-drop');$('.sj-jury').classList.add('sj-aim');
+        $('.sj-notice').textContent=window.Trail.ui("Tap a machine.");
+        if(!e.detail)$('[data-award]').focus({preventScroll:true})
+      };
+      button.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0||drag)return;
+        noClick=false;
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+        button.setPointerCapture(e.pointerId)
+      };
+      button.onpointermove=e=>{
+        if(!drag||drag.id!==e.pointerId)return;
+        if(!ghost){
+          if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+          noClick=true;
+          ghost=button.firstElementChild.cloneNode(true);
+          ghost.className='sj-moving-medal';document.body.appendChild(ghost);
+          button.classList.add('sj-moving');sfx('pop')
+        }
+        ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+        const dest=hit(e);
+        all('[data-award]').forEach(b=>b.classList.toggle('sj-over',b===dest))
+      };
+      button.onpointerup=e=>{
+        if(!drag||drag.id!==e.pointerId)return;
+        const dest=ghost?hit(e):null;
+        resetDrag();
+        if(dest)award(dest.dataset.award)
+      };
+      button.onlostpointercapture=button.onpointercancel=resetDrag
     }
-    buttons.forEach((b, i) => (b.onclick = () => turn(i)));
-    $('#jp-help').onclick = () => {
-      const i = connected();
-      if (i !== -1) turn(i, true);
+    function give(){
+      const complete=s.scene==='won';
+      const appeal=complete
+        ?`${portrait('art/pusey.webp',window.Trail.ui("Philip Pusey"))}<strong>${window.Trail.ui("Pusey wanted a medal for Hussey too.")}</strong>
+           <button class="primary" id="sj-next">${window.Trail.ui("Check the jam")} ${icon('arrow')}</button>`
+        :`<span class="sj-notice" aria-live="polite">${window.Trail.ui("Drag the medal or tap a machine.")}</span>
+           <button id="sj-prize" aria-label="${window.Trail.ui("Pick up the medal")}">${medal}</button>`;
+      desk(complete?window.Trail.ui("One winner. One judge disagreed."):window.Trail.ui("Who won the medal?"),`
+        ${complete?paper('medal',window.Trail.ui("McCormick won.")):paper('rule',window.Trail.ui("Both could win if they qualified."))}
+        <div class="sj-bench">${s.order.map(lane).join('')}</div>
+        <div class="sj-tray">${appeal}</div>
+      `,complete?'sj-surprise':s.guess===1?'sj-one':'sj-two');
+      if(complete){
+        on('#sj-next',()=>{sfx('paper');turn('check')})
+      }else{
+        on('[data-award]',b=>award(b.dataset.award));wire()
+      }
+    }
+    const items={
+      opinion:{face:'art/pusey.webp',by:window.Trail.ui("Pusey’s opinion"),summary:window.Trail.ui("Hussey deserved a medal too."),symbol:'prop-medal',lead:window.Trail.ui("The disputed medal"),voice:'card-opinion'},
+      later:{face:'art/prop-opinion.webp',by:window.Trail.ui("Thompson’s news"),summary:window.Trail.ui("Hussey fixed a similar fault later."),symbol:'prop-later',lead:window.Trail.ui("The later repair"),voice:'press-fix'}
     };
-    $('#jp-lever').onclick = () => {
-      if (connected() !== -1) return;
-      s.printed = true;
-      save();
-      sfx('paper');
-      report();
-    };
-    draw(true);
-    say(
-      connected() === -1
-        ? ['pusey', 'print-page']
-        : ['press', ...(hand ? ['press-guide'] : []), 'press-help'],
-    );
+    function page(){
+      const press=s.scene==='press';
+      function slip(id){
+        const c=items[id];
+        return `<article class="sj-item sj-${id}">
+          <div class="sj-bylines">
+            <button type="button" class="sj-voice" data-read="${c.voice}" title="${window.Trail.ui("Listen to this clue")}">${portrait(c.face,'')}<strong>${c.by}</strong>${icon('speak')}</button>
+          </div>
+          ${clipping(id)}
+          <button class="sj-clue" ${press?'data-lead':'data-case'}="${id}">
+            ${art(c.symbol,'sj-emblem')}<span>${c.summary}</span>
+            <b>${press?icon('quill')+' '+c.lead:icon('search')+(" "+window.Trail.ui("Check this"))}</b>
+          </button>
+        </article>`
+      }
+      const foot=press?window.Trail.ui("A later fix is a clue. The cause is still open."):
+        s.triedOpinion?window.Trail.ui("That’s about fairness. What changed later?"):window.Trail.ui("Hussey blamed the setup.");
+      desk(press?window.Trail.ui("Which story goes in our paper?"):window.Trail.ui("Which clue could explain the jam?"),`
+        <div class="sj-words">${press?art('trail-pose-1','sj-fox'):portrait('../hussey-room/assets/source-portrait.webp',window.Trail.ui("Obed Hussey"))}
+          <strong aria-live="polite">${foot}</strong>
+        </div>
+        <div class="sj-bench">${s.clues.map(slip).join('')}</div>
+      `,press?['sj-repair','sj-lead']:'sj-case');
+      on('[data-read]',b=>say(b.dataset.read));
+      on('[data-case]',b=>{
+        if(b.dataset.case==='opinion'){
+          s.triedOpinion=true;save();sfx('scribe');say('sj-fair');
+          $('.sj-words strong').textContent=window.Trail.ui("That’s about fairness. What changed later?");
+          $('.sj-jury').classList.add('sj-lit');$('.sj-opinion .sj-clue b').innerHTML=icon('opinion')+(" "+window.Trail.ui("Fairness"));
+          return
+        }
+        sfx('spark');turn('press')
+      });
+      on('[data-lead]',b=>{
+        const lead=b.dataset.lead;
+        finish({lead,prediction:s.guess,winner:'m',attempts:s.attempts,checkedOpinion:!!s.triedOpinion,repairSource:'Thompson via Pusey'})
+      })
+    }
+    function draw(){
+      if(s.scene==='choose')open();
+      else if(s.scene==='assign'||s.scene==='won')give();
+      else page()
+    }
+    s.scene??='choose';s.light??=spotlight;
+    s.order??=Math.random()<.5?['m','h']:['h','m'];
+    s.clues??=Math.random()<.5?['opinion','later']:['later','opinion'];
+    s.printed=true;save();draw()
   };
+
 })();

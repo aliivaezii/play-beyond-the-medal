@@ -102,8 +102,8 @@
       medal: part(
         t('The medal', 'La medaglia'),
         'card-medal',
-        1057,
-        217,
+        976,
+        301,
         t(
           'The jury tested whether each reaper was good enough for a medal.',
           'La giuria verificò se ogni mietitrice meritasse una medaglia.',
@@ -154,6 +154,9 @@
         ),
         cast.pusey,
       ),
+      farm: part(window.Trail.ui("Two farms"), 'farm-source', 1835, 147, window.Trail.ui("Pusey favoured McCormick for loose oats and barley, and Hussey for grain flattened by weather or growing on steep ridges.")),
+      tilt: {...other('statement', 'tilt-source'),crop:[91,1556,1023,145],size:[1196,1920],title:window.Trail.ui("Hussey’s platform"),ref:window.Trail.ui("Hussey’s account, p. 48"),detail:window.Trail.ui("Hussey said the back of the platform rose. The worker had to push wet wheat uphill.")},
+      rule: part(window.Trail.ui("The award rule"),'rule-source',973,180,window.Trail.ui("Each reaper could earn a Council Medal if it qualified.")),
       both: part(
         t('Two good reapers', 'Due buone mietitrici'),
         'heritage-two-reapers',
@@ -581,7 +584,7 @@
     const earned = run.done[id];
     const label = {
       medal: t('Medal', 'Medaglia'),
-      clog: t('Jam', 'Blocco'),
+      clog: t('Jam', 'Blocco'),farm:window.Trail.ui("Two farms"),harvest:window.Trail.ui("My photo"),
       defence: t('Hussey’s account', 'Racconto di Hussey'),
       opinion: t('Opinion', 'Parere'),
       later: t('Later test', 'Altra prova'),
@@ -589,13 +592,13 @@
     };
     const source = {
       archive: 'signature',
-      field: 'mccormick',
+      field: 'farm',
       jury: earned.lead === 'opinion' ? 'opinion' : 'later',
       wall: id === 'wall' ? window.Trail.editions.theme(earned, t).page : 'medal',
     }[id];
     const title = {
       archive: t('Hussey’s two dates', 'Le due date di Hussey'),
-      field: t('My toy reaper', 'La mia mietitrice in miniatura'),
+      field: window.Trail.ui("A job for each reaper"),
       jury: list[source].title,
       wall: id === 'wall' ? window.Trail.editions.theme(earned, t).title : '',
     }[id];
@@ -618,30 +621,18 @@
         refs.push(first);
       }
     } else if (id === 'field') {
-      const blade = earned.variable === 'blade';
-      voices.push(blade ? 'note-blade' : 'note-crop');
-      notes.push(
-        text(voices[0]),
-        blade
-          ? t('I kept the grain damp.', 'Ho mantenuto il grano umido.')
-          : t('I kept the blade high.', 'Ho lasciato la lama alta.'),
-      );
-      notes.push(
-        t(
-          'The game invents these counts. Hussey wrote that lowering the cutters tilted the platform.',
-          'Il gioco inventa questi numeri. Hussey scrisse che abbassando le lame si inclinò la piattaforma.',
-        ),
-      );
-      refs.push('defence');
+      voices.push('farm-source','tilt-source');
+      notes.push(text('farm-source'),text('tilt-source'));
+      refs.push('tilt');
     } else if (id === 'jury') {
       voices.push(source === 'later' ? 'later' : 'card-opinion');
       notes.push(text(voices[0]), list[source].detail);
     } else {
-      voices.push('final-' + window.Trail.editions.angleOf(earned), 'card-medal', earned.caption);
+      voices.push(window.Trail.editions.finalKey(earned), 'card-medal', earned.caption);
       notes.push(text(voices[0]));
-      refs.push('medal', 'defence', 'later');
+      refs.push('medal');
       if (earned.note) voices.push(earned.note);
-      notes.push(text('card-medal'), 'Niko · ' + text(earned.caption));
+      notes.push(text('card-medal'), window.Trail.ui('Niko')+' · ' + text(earned.caption));
       if (earned.note) notes.push(text(earned.note));
       notes.push(earned.cards.map((k) => label[k]).join(' → '));
       refs.push(...earned.cards);
@@ -657,6 +648,7 @@
         swap.push(t('Niko now asks', 'Ora Niko chiede') + ' · ' + text('ask-' + earned.added));
         refs.push(earned.removed);
       }
+      if (earned.note === 'note-field') refs.push('tilt');
       if (earned.note === 'note-archivist') refs.push('signature');
       if (earned.note === 'note-designer') refs.push('bronte');
       if (earned.noteText) swap.push(t('My note', 'La mia nota') + ' · ' + earned.noteText);
@@ -666,7 +658,7 @@
       t,
     );
     if (photo) refs.push('harvest');
-    const records = refs.map((k) => list[k]);
+    const records = refs.map((k) => list[k]).filter(Boolean);
     const links = records.filter((s, i) => records.findIndex((r) => r.url === s.url) === i);
     const key = { signature: 'signature', mccormick: 'machine', fieldPrint: 'fieldPrint', defence: 'defence' }[source] || 'report';
     return {
@@ -676,7 +668,7 @@
       swap,
       links,
       voices,
-      bytes: window.MuseumPrintPlates[key],
+      bytes: source==='harvest'?window.HarvestPlate:window.MuseumPrintPlates[key],
       photo,
       record: id === 'wall' ? window.Trail.recordData(ctx, earned) : null,
     };

@@ -26,6 +26,8 @@
   };
   T.filmCaption = (i, time, lang) => {
     const name = T.reel[i][1];
+    // English and Italian breaks below are from the longer, original cut.
+    if (time >= 72 && (lang==='it'||lang==='en')) time += 7;
     const line = T.lines['film-' + name];
     const words = T.language.translate(lang, line.en, line.it).split(' ');
     let from = 0;
@@ -77,6 +79,11 @@
       save();
       go('coda');
     }
+    const reader=id=>{
+      const name=T.filmReader(id,lang);
+      if(lang!=='fa' && lang!=='zh')return name;
+      return name.replace('Mira',T.ui('Mira')).replace('Niko',T.ui('Niko')).replace(' & ',lang==='fa'?' و ':'和');
+    };
     const controls = `<div class="film-actions">
       <button id="film-source" title="${text('film-source')}">${icon('book')} <span></span></button>
       <button id="film-mode">${icon(s.reading ? 'play' : 'captions')} ${s.reading ? t('Watch film', 'Guarda il film') : t('Read story', 'Leggi la storia')}</button>
@@ -144,7 +151,7 @@
           picture.insertAdjacentHTML('beforeend', `<span>${plate.date} · ${plate.ref}</span>`);
         } else picture.querySelector('img').src = still(i);
         $('.film-leaf small').textContent =
-          `${i + 1} / ${reel.length}   ·   ${T.filmReader(key(i), lang)}`;
+          `${i + 1} / ${reel.length}   ·   ${reader(key(i))}`;
         $('.film-leaf p').textContent = text(key(i));
         $('#film-prev').disabled = i === 0;
         $('#film-source span').textContent = label(i);
@@ -164,7 +171,7 @@
     root.innerHTML = `<section class="cinema">
       <div class="screen-crop"><div class="film-screen">
         <video playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="${t('The story behind the medal', 'La storia della medaglia')}"></video>
-        <div class="film-cards" hidden aria-hidden="true">${wall.cards.map((k) => `<img src="art/prop-${k}.webp" alt="">`).join('')}</div>
+        <div class="film-cards" hidden aria-hidden="true"></div>
         <button id="film-play" hidden>${icon('play')} ${t('Tap to play', 'Tocca per avviare')}</button>
         <button id="film-narrate" hidden>${icon('book')}${t('Listen to the story','Ascolta la storia')}</button>
       </div></div>
@@ -188,7 +195,7 @@
       if (i !== frame) {
         frame = i;
         $('#film-source span').textContent = label(i);
-        $('.phone-subtitles strong').textContent = T.filmReader(key(i), lang);
+        $('.phone-subtitles strong').textContent = reader(key(i));
       }
       const subtitle = T.filmCaption(i, time, lang);
       const phone = $('.phone-subtitles span');
@@ -313,6 +320,7 @@
     video.muted = muted;
     video.poster = still(locate(s.time || 0));
     video.src = 'film/history-' + T.language.audio(lang) + '.mp4';
+    T.sound.paceFilm(video);
     sync(s.time || 0);
     if (!s.paused) start();
     else status();

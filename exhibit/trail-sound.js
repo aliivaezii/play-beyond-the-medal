@@ -47,6 +47,28 @@
     opening = false,
     playing = false,
     held = false;
+  // The same tempo does not suit every cast. These are small corrections to
+  // the measured delivery in this edition, relative to each recording.
+  const pace = {
+    en:[.96,.93,.97,.97], it:[.98,.99,.98,.98], fa:[1,1,1,1],
+    fr:[.92,.93,.95,.96], de:[.91,1,.96,.96], es:[.96,.95,.97,.97],
+    nl:[1,1,.99,.99], zh:[.98,.98,.98,.98], tr:[.99,.99,.99,.99]
+  };
+  let preference = 1;
+  try {
+    const saved=Number(localStorage.getItem('btm.trail.v1.pace'));
+    if([.85,1,1.1].includes(saved)) preference=saved;
+  } catch {}
+  function setRate(element,channel) {
+    const speed=(pace[config.lang]||pace.en)[channel]*preference;
+    element.preservesPitch=true;
+    element.defaultPlaybackRate=element.playbackRate=Math.max(.78,Math.min(1.1,+speed.toFixed(3)));
+  }
+  function paceVoice(key) {
+    const part=(T.lines[key]||clips[key])?.speaker||'mira';
+    const channel=part==='niko'?0:part==='mira'?1:2;
+    setRate(voice,key==='film-harvest' && config.lang==='fa'?1:channel);
+  }
   function musicState() {
     playing = !!score && !score.paused && !score.error && score.readyState >= 2;
     config?.onMusic?.(playing);
@@ -91,8 +113,9 @@
   function mixScore() {
     if (!requested || muted || held || document.hidden) return silenceScore();
     if (!score) prepareScore();
-    const level = current && !current.error ? 0.15 : opening ? 0.7 : 0.42;
-    const seconds = level < 0.3 ? 0.1 : 0.48;
+    const speaking = current && !current.error;
+    const level = speaking ? (config.lang==='fa' ? .035 : .07) : opening ? 0.7 : 0.42;
+    const seconds = level < 0.3 ? 0.045 : 0.48;
     if (musicGain) {
       const now = ac.currentTime;
       musicGain.cancelScheduledValues(now);
@@ -168,7 +191,9 @@
   function sfx(name) {
     if (muted || !effects || document.hidden) return;
     const at = ac.currentTime;
-    if (['camera', 'paper', 'sweep', 'whoosh', 'click'].includes(name)) {
+    // The Persian mix omits broadband rustles, which sound like static
+    // under short replies. Keep the pitched feedback for taps and jams.
+    if (config?.lang!=='fa' && !current && ['camera', 'paper', 'sweep', 'whoosh', 'click'].includes(name)) {
       const len = { camera: 0.13, paper: 0.21, sweep: 0.31, whoosh: 0.34, click: 0.045 }[name];
       const b = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate),
         data = b.getChannelData(0);
@@ -182,10 +207,10 @@
       n.buffer = b;
       n.connect(f).connect(g).connect(effects);
       g.gain.value = 0.001;
-      g.gain.linearRampToValueAtTime(0.14, at + len * 0.22);
+      g.gain.linearRampToValueAtTime(0.065, at + len * 0.22);
       if (name === 'camera') {
         g.gain.linearRampToValueAtTime(0.001, at + 0.06);
-        g.gain.linearRampToValueAtTime(0.35, at + 0.09);
+        g.gain.linearRampToValueAtTime(0.12, at + 0.09);
       }
       g.gain.exponentialRampToValueAtTime(0.001, at + len);
       n.start();
@@ -209,7 +234,7 @@
         o.frequency.exponentialRampToValueAtTime(freq * (short ? 0.61 : 1.12), start + duration);
       o.connect(g).connect(effects);
       g.gain.value = 0.0001;
-      g.gain.linearRampToValueAtTime(short ? 0.047 : 0.079, start + 0.009);
+      g.gain.linearRampToValueAtTime((short ? 0.036 : 0.06) * (current ? .23 : 1), start + 0.009);
       g.gain.exponentialRampToValueAtTime(0.0001, start + duration);
       o.start(start);
       o.stop(start + duration + 0.01);
@@ -309,13 +334,17 @@
     const id = ticket;
     timer = setTimeout(() => {
       if (id === ticket && !paused) next();
-    }, Math.max(1800, text(queue[index]).length * 48));
+    }, Math.max(2100, text(queue[index]).length * (config.lang==='zh'?245:68))/preference);
   }
   function next() {
     stop();
     if (index + 1 < queue.length) {
-      index++;
-      play();
+      const before = queue[index++];
+      const ticketAtPause = ticket;
+      const who = key=>(T.lines[key]||clips[key])?.speaker||'mira';
+      // Make space for a reply. Cancel the gap on any new action.
+      const beat = who(before)!==who(queue[index]) ? 310 : /[?؟？]$/.test(text(before)) ? 270 : 180;
+      timer=setTimeout(()=>{if(ticket===ticketAtPause&&!paused)play()},beat/preference);
     } else {
       paused = true;
       index = 0;
@@ -352,8 +381,8 @@
     $('name').textContent = historical
       ? historical.name + ' · ' + config.t('modern reading', 'lettura tradotta')
       : speaker === 'niko'
-        ? 'Niko'
-        : 'Mira';
+        ? T.ui('Niko')
+        : T.ui('Mira');
     $('words').textContent = text(key);
     buttons();
     document.querySelectorAll('[data-voice="' + key + '"]').forEach((el) => el.classList.add('voicing'));
@@ -367,6 +396,7 @@
     current = voice;
     if (voice.getAttribute('src') !== src || voice.error) voice.src = src;
     else voice.currentTime = 0;
+    paceVoice(key);
     voice.onplaying = () => {
       if (id !== ticket || paused || voice.paused) return;
       clearTimeout(timer);
@@ -407,6 +437,16 @@
     text,
     sfx,
     music,
+    speed: () => preference,
+    paceFilm: film => setRate(film,3),
+    speedSelect(value) {
+      if(![.85,1,1.1].includes(value))return;
+      preference=value;
+      try{localStorage.setItem('btm.trail.v1.pace',String(value))}catch{}
+      if(current)paceVoice(queue[index]);
+      const film=document.querySelector('.cinema video');
+      if(film)setRate(film,3);
+    },
     isMusicPlaying: () => playing,
     mute(value) {
       muted = value;

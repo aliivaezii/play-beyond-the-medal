@@ -220,4 +220,6 @@ window.Trail.reel = [
   [109, 'keep', 'harvest', 'Yorkshire Museum', 'Yorkshire Museum'],
   [119, 'close', 'fieldPrint', 'Reaper print', 'Stampa'],
 ];
-window.Trail.reelLength = 125;
+// In this cut the editor can keep the first layout or make a swap.
+window.Trail.reel = window.Trail.reel.filter(row=>row[1]!=='change').map(([at,...v])=>[at>=79?at-7:at,...v]);
+window.Trail.reelLength = 118;

@@ -4,9 +4,9 @@ The project team used [Piper 1.9.1](https://github.com/OHF-Voice/piper1-gpl) to 
 
 ## Voices and source recordings
 
-The Iranian Persian cast uses the same two voices as the first Persian edition. Amir plays Niko and Ganji reads Mira’s guide lines. Ganji opens the film with the place and year. Amir takes over for Niko’s headline. Ganji reads the date of the harvest photo. The script gives vowels, word links (ezafe), historical names and dates explicit pronunciations.
+Persian Niko is voiced by the Mana preset, powered by [tiny-ava v2 (Mehdi Allahyari / OncillaAI)](https://huggingface.co/mehdi-hf/tiny-ava) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The team adapted pronunciation, pacing and emphasis and produced new audio from the game script. [Mana-TTS](https://huggingface.co/datasets/MahtaFetrat/Mana-TTS) supplied the studio source recordings. Ganji plays Mira, introduces London and the year, and reads the harvest date in the film. The Piper casts below also supply the modern readings of historical sources. The Persian lines include pronunciation guidance for names, dates, short vowels and word links (ezafe).
 
-The Piper links below lead to the voice model cards. The licences listed for source recordings apply to the datasets. When two voices appear, the first reads Mira and Charlotte Brontë and the second reads the other roles.
+The Piper links below lead to the voice model cards. The licences listed for source recordings apply to the datasets. Outside the Persian cast, when two voices appear, the first reads Mira and Charlotte Brontë and the second reads the other roles.
 
 | Language | Voice models | Source recordings and terms |
 | --- | --- | --- |

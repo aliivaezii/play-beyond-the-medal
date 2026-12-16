@@ -87,9 +87,9 @@
   const themes = (t) => ({
     winner: {
       label: t('The winner', 'Il vincitore'),
-      title: t('What McCormick won', 'Il premio di McCormick'),
+      title: window.Trail.ui("One medal, two different jobs"),
       icon: 'medal',
-      page: 'medal',
+      page: 'farm',
       id: 'S3-p232',
       image: 'art/mccormick.webp',
       credit: t('Cyrus McCormick · Portrait', 'Cyrus McCormick · Ritratto'),
@@ -98,7 +98,7 @@
     },
     inventor: {
       label: t('The inventor', 'L’inventore'),
-      title: t('Hussey’s missing clue', 'L’indizio che mancava a Hussey'),
+      title: window.Trail.ui("Why did Hussey’s reaper jam?"),
       icon: 'later',
       page: 'defence',
       id: 'S5-p48',
@@ -109,12 +109,12 @@
     },
     workers: {
       label: t('The workers', 'I lavoratori'),
-      title: t('Who drove the reaper?', 'Chi guidava la mietitrice?'),
+      title: window.Trail.ui("Who worked at the trial?"),
       icon: 'clog',
-      page: 'fieldPrint',
-      id: 'X5',
-      image: '../assets/hussey.jpg',
-      credit: t('Print · Date unknown', 'Stampa · Data ignota'),
+      page: 'harvest',
+      id: 'S9',
+      image: 'art/history/field-1900-1912.jpg',
+      credit: 'Yorkshire Museum · YORYM S79 · 1900–1912',
       color: '#9ce3ce',
       sound: 'wind',
     },
@@ -136,17 +136,35 @@
       : { defence: 'inventor', later: 'inventor', clog: 'workers', opinion: 'history', clayton: 'winner' }[
           r.added
         ] || 'history';
-  const theme = (result, t) => themes(t)[angleOf(result)];
+  // A pair of editorial choices may point to the same facts, but never to facts
+  // that left the page. These rules also drive the story picker and exports.
+  const requires = { winner:['farm'], inventor:['clog','defence'], workers:['harvest'], history:['opinion'] };
+  const missing = (angle, cards) => requires[angle].filter(k => !cards.includes(k));
+  const finalKey = r => {
+    const angle = angleOf(r);
+    const cards = r.cards || [];
+    if (!cards.includes('medal') || missing(angle,cards).length) return 'card-medal';
+    if (angle === 'workers') return ['machine','driver','group'].includes(r.photo) ? 'paper-' + r.photo : 'card-harvest';
+    if (angle === 'winner') return 'paper-farm';
+    if (angle === 'inventor') return cards.includes('later') ? 'paper-repair' : 'paper-defence';
+    return 'paper-history';
+  };
+  const theme = (r,t) => {
+    const ed = themes(t)[angleOf(r)];
+    if (r.cards && missing(angleOf(r),r.cards).length) return {...ed,title:window.Trail.ui("What the medal tells us"),page:'medal'};
+    if (angleOf(r)==='inventor' && r.cards?.includes('later')) ed.title=window.Trail.ui("A later repair offers a clue");
+    return ed;
+  };
   const stamp = ({ icon }, label = '') => `<img src="art/prop-${icon}.webp" alt="${label}">`;
   function choices(ctx, selected) {
-    const { t, run } = ctx,
+    const { t, run, state } = ctx,
       details = themes(t);
     return `<div class="edition-picks">${ids
       .map(
         (
           id,
         ) => `<button data-edition="${id}" data-voice="angle-${id}" style="--wash:${details[id].color}" aria-pressed="${selected === id}">
-        ${stamp(details[id])}<span>${details[id].label}</span>${run.editions?.[id] ? '<i>★</i>' : ''}</button>`,
+        ${stamp(details[id])}<span>${details[id].label}<small>${missing(id,state.cards).length ? ctx.icon('swap')+(" "+window.Trail.ui("Make room")) : ctx.icon('check')+(" "+window.Trail.ui("Ready"))}</small></span>${run.editions?.[id] ? '<i>★</i>' : ''}</button>`,
       )
       .join('')}</div>`;
   }
@@ -155,7 +173,11 @@
       ? `<svg role="img" aria-label="${item.title}" viewBox="${item.crop.join(' ')}"><image width="${item.size[0]}" height="${item.size[1]}" href="${item.image}"/></svg>`
       : `<img alt="${item.title}" src="${item.image}">`;
   const set = (s) => Array.from(new Set(s));
-  T.editions = { ids, angleOf, theme, stamp, choices };
+  const frame=(key,t)=>{
+    const photo=T.lensPhoto?.(key,t);
+    return photo ? clipped({...photo,title:photo.label+' · '+photo.date}) : '';
+  };
+  T.editions = { ids, angleOf, theme, stamp, choices, frame, missing, finalKey };
   T.coda = (ctx) => {
     const { root, run, t, icon, text, go, say, sfx, celebrate } = ctx,
       result = run.done.wall,
@@ -163,11 +185,11 @@
       ed = theme(result, t),
       source = T.records(ctx)[ed.page];
     root.innerHTML = `<section class="editor-scene ed-${angle}" style="--wash:${ed.color}">
-      <div class="ed-stage"><div class="ed-subject"><img alt="" src="${ed.image}"><b>${ed.credit}</b></div>
+      <div class="ed-stage"><div class="ed-subject">${angle === 'workers' ? frame(result.photo,t) : `<img alt="" src="${ed.image}">`}<b>${ed.credit}</b></div>
         <div class="ed-cut">${clipped(source)}</div><div class="ed-seal">${stamp(ed)}</div>
       </div>
       <div class="ed-result"><strong>${t('The end', 'Fine')} · ${ed.label}</strong><h2>${ed.title}</h2>
-      <p>${text('final-' + angle)}</p>
+      <p>${text(finalKey(result))}</p>
       <section class="heritage-rule"><strong>${t('Digital heritage','Patrimonio digitale')}</strong>
       <span>${text('sources-rule')}</span></section>
       <div class="actions"><button id="edition-source" class="secondary">${icon('book')} ${t('Source', 'Fonte')}</button>
@@ -185,7 +207,7 @@
     };
     root.querySelector('#edition-source').onclick = () => go('album', ed.page);
     sfx(ed.sound);
-    say(['final-' + angle, 'sources-rule', 'editor-next']);
+    say([finalKey(result), 'editor-next']);
   };
   // Capture a snapshot. Later changes to the field, album or camera cannot change past editions.
   T.snapshot = (run, role, record) => {
@@ -198,9 +220,9 @@
         String(date.getMonth() + 1).padStart(2, '0'),
         String(date.getDate()).padStart(2, '0'),
       ].join('-'),
-      jury: run.done.jury?.lead,
-      photo: run.rooms.lens?.kept || null,
-      noteText: '',
+      jury: record.jury || run.done.jury?.lead,
+      photo: record.photo || run.rooms.lens?.kept || null,
+      noteText: record.noteText || '',
       serial: (run.issueNo = (run.issueNo || 0) + 1),
     };
   };
@@ -217,6 +239,8 @@
       opinion: 'S3-p232',
       later: 'S3-p232',
       clayton: 'S3-p242',
+      farm: 'S3-p232',
+      tilt: 'S5-p48',
       harvest: 'S9-jpg',
       bronte: 'S6-p425',
       signature: 'S5-p49',
@@ -229,8 +253,7 @@
         ...r.cards,
         r.removed,
         r.jury,
-        'defence',
-        'later',
+        ...(r.note === 'note-field' ? ['tilt'] : []),
         ...(photo ? ['harvest'] : []),
         ...(r.note === 'note-designer' ? ['bronte'] : r.note === 'note-archivist' ? ['signature'] : []),
       ].filter((k) => list[k]),
@@ -254,8 +277,7 @@
       })),
       evidence: {
         award: text('card-medal'),
-        hypothesis: text('press-result-later'),
-        missing: text('film-missing'),
+        onThePage: r.cards.map(key=>({key, text:text('card-'+key)})),
       },
       decisions: {
         role: r.role || ctx.role,
@@ -265,10 +287,10 @@
         removed: r.removed,
         added: r.added,
         swaps: r.swaps,
-        before: text(T.caption(r.before)),
+        before: r.before ? text(T.caption(r.before)) : null,
         after: text(r.caption),
         question: text('ask-' + r.added),
-        selectedReading: text('final-' + angle),
+        selectedReading: text(finalKey(r)),
         roleNote: r.note ? text(r.note) : null,
         visitorNote: r.noteText || '',
       },
@@ -285,7 +307,7 @@
           }
         : null,
       method:
-        'A visitor selected and exchanged evidence and chose a perspective. The game pairs those decisions with authored interpretations. No historical testimony was generated.',
+        window.Trail.ui("A visitor chose evidence and an editorial angle. The game pairs the clues with authored interpretations. The letters and dialogue are fictional."),
     };
   };
   T.record = (ctx) => {
@@ -310,14 +332,15 @@
           <h3>${t('My source', 'La mia fonte')}</h3>
           <button data-item="${ed.page}" class="ed-scan">${clipped(proof)}<b>${icon('search')} ${t('Inspect', 'Esamina')}</b></button>
           <p>${proof.citation}</p>
-          ${photo ? `<button data-item="harvest" class="ed-photo">${clipped({ ...photo, title: photo.label })}<span>${photo.label} · ${photo.date}<br>${photo.ref}</span></button>` : ''}
+          ${photo ? `<button data-item="harvest" class="ed-photo">${clipped({ ...photo, title: photo.label })}<span>${photo.label} · <bdi dir="ltr">${photo.date}</bdi><br><bdi dir="ltr">${photo.ref}</bdi></span></button>` : ''}
           ${run.rooms.lens?.kept && r.photo !== run.rooms.lens.kept ? `<button class="ed-attach">${icon('photo')} ${t('Add my new frame', 'Aggiungi la nuova foto')}</button>` : ''}
           <small>${data.source[0].catalogueId} · ${t('My record', 'La mia scheda')} · ${r.printed || '—'}</small>
         </article>
         <article class="ed-explain">
           <h3>${ed.title}</h3>
-          <p>${text('final-' + id)}</p>
-          <div class="ed-history"><img src="art/prop-${r.removed}.webp" alt="${text('card-' + r.removed)}"> ${icon('arrow')} <img src="art/prop-${r.added}.webp" alt="${text('card-' + r.added)}"> <b>${data.decisions.question}</b></div>
+          <p>${text(finalKey(r))}</p>
+          <button class="secondary" id="edit-copy">${icon('swap')} ${window.Trail.ui("Edit this edition")}</button>
+          <div class="ed-history">${r.removed ? T.wallArt(r.removed,r.photo,t)+icon('arrow') : ''} ${T.wallArt(r.added,r.photo,t)} <b>${data.decisions.question}</b></div>
           <label for="visitor-note">${t('Why did you pick this story?', 'Perché hai scelto questa storia?')}</label>
           <textarea id="visitor-note" rows="2" maxlength="160" placeholder="${t('Optional · Leave out names', 'Facoltativo · Senza nomi')}"></textarea>
           <small id="editor-status" aria-live="polite">${t('Your words stay here and in the files you save.', 'Il testo resta qui e nei file che salvi.')}</small>
@@ -339,6 +362,11 @@
     download();
     onLeave(() => URL.revokeObjectURL(url));
     $('#return-front').onclick = back;
+    $('#edit-copy').onclick = () => {
+      run.rooms.wall = T.editDraft(r);
+      save();
+      go('wall');
+    };
     if ($('.ed-attach'))
       $('.ed-attach').onclick = () => {
         r.photo = run.rooms.lens.kept;
@@ -371,6 +399,6 @@
         }),
     );
     root.querySelectorAll('[data-item]').forEach((b) => (b.onclick = () => go('album', b.dataset.item)));
-    say(['final-' + id, 'editor-why', 'editor-credits']);
+    say([finalKey(r), 'editor-why']);
   };
 })();
