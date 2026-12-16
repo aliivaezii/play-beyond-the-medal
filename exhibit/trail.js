@@ -321,7 +321,6 @@
     // have different controls in this release, so resume them at a safe step.
     if (!run.storyRevision) {
       const room=run.rooms;
-      if(room.film?.time>=72)room.film.time=Math.max(72,room.film.time-7);
       if(room.field && !room.field.ramp) room.field={};
       if(room.jury && !room.jury.scene) room.jury={};
       if(room.wall && !room.wall.sealed && !run.done.wall) {
@@ -332,6 +331,12 @@
       }
       if(run.done.wall && room.wall)room.wall.sealed=true;
       run.storyRevision=1;
+    }
+    // The edit has a different opening, question and payoff. Do not start a
+    // new film at an unrelated timestamp saved by the preceding edition.
+    if (run.cinemaRevision !== 2) {
+      if (run.rooms.film) run.rooms.film = {reading: !!run.rooms.film.reading};
+      run.cinemaRevision = 2;
     }
     arrival = undefined;
     if (run.rooms.lens?.kept) run.photoStamped = true;

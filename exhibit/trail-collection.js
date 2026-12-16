@@ -219,7 +219,7 @@
         ),
         url: 'https://commons.wikimedia.org/wiki/File:Great_Exhibition,_NW_corner_of_building,_HF_Talbot,_1851.jpg',
         ref: 'Hyde Park, 1851',
-        voice: 'film-palace',
+        voice: 'film-cut-london',
         citation: t(
           'Hyde Park · Photo, 1851 · Reports by the Juries, 1852',
           'Hyde Park · Foto del 1851 · Reports by the Juries, 1852',

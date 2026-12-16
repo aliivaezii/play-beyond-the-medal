@@ -125,15 +125,10 @@ html.subtitled .cover h1 { font-size:min(7vw,12svh,113px); }
   .subtitled .film-actions { gap:4px; }
   .subtitled .film-actions .ico { display:none; }
 }
-/* Show live subtitles beneath the film instead of shrinking the type on phones. */
-.subtitled .screen-crop { aspect-ratio:1280/574; flex:none; }
-.subtitled .phone-subtitles { display:block; color:var(--cream); background:#082c2c; border-top:2px solid var(--gold); text-align:center; text-wrap:balance; }
-.subtitled .phone-subtitles strong { color:var(--gold); margin-inline-end:6px; }
-@media (min-width:761px) and (min-height:581px) {
-  .subtitled .phone-subtitles { font-weight:600; padding:12px 20px; font-size:clamp(17px,min(2vw,3vh),29px); line-height:1.32; min-height:3.85em; }
-  .subtitled .cinema { --chrome:calc(var(--hud) + 171px); }
-  .subtitled .cinema:is(:fullscreen,.projector) { --chrome:144px; }
-}
+/* Every language now has full-size captions in the picture. The cinema's
+   small-screen rules replace that band with larger, reflowable subtitles. */
+.phone-subtitles {color:var(--cream);text-align:center;text-wrap:balance;}
+.phone-subtitles strong {color:var(--gold);margin-inline-end:6px;}
 /* Keep the physical stage, historical pages, pan controls and the news tracks
    in source coordinates. Reading order follows Persian elsewhere. */
 html[lang=fa] { font-family:Vazirmatn,DM,sans-serif; }

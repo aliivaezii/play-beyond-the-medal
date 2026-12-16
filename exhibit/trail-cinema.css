@@ -442,7 +442,7 @@ body.film-wide #hud {
   }
   .screen-crop {
     flex: none;
-    aspect-ratio: 1280/574;
+    aspect-ratio: 1280/557;
   }
   .phone-subtitles {
     display: block;
@@ -647,12 +647,12 @@ body.film-wide #hud {
     padding-block: 3px;
   }
   .screen-crop {
-    width: calc((100svh - var(--hud) - 145px) * 1280 / 574);
+    width: calc((100svh - var(--hud) - 145px) * 1280 / 557);
     max-width: 100%;
     margin: auto;
   }
   .cinema:is(:fullscreen, .projector) .screen-crop {
-    width: calc((100svh - 145px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) * 1280 / 574);
+    width: calc((100svh - 145px - env(safe-area-inset-bottom) - env(safe-area-inset-top)) * 1280 / 557);
   }
   .phone-subtitles {
     min-height: 3.3em;

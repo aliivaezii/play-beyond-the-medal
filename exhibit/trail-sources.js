@@ -411,19 +411,6 @@
         'Abbiamo animato foto e scansioni e aggiunto evidenziazioni, voci e musica. I movimenti di camera sono stati creati per il gioco.',
       ),
     );
-    made(
-      'fileCheck',
-      'S9-jpg · F-' + lang,
-      t('Preserving a file', 'Conservare un file'),
-      t('Same photo, different code?', 'Stessa foto, codice diverso?'),
-      t(
-        'We changed one byte in a test copy. The film shows the first eight characters of each file’s SHA-256 code. Compare the full codes to check a copy. To date the photo, read the museum record.',
-        'Abbiamo cambiato un byte in una copia di prova. Il film mostra i primi otto caratteri dei codici SHA-256. Confronta i codici interi per verificare la copia. Per la data, leggi la scheda del museo.',
-      ),
-      'history/field-1900-1912.jpg',
-      null,
-      'Yorkshire Museum · YORYM S79',
-    );
     const piper = !['en', 'it'].includes(lang);
     const persian = lang === 'fa';
     made(
@@ -552,26 +539,27 @@
       case 'film': {
         const time = root.querySelector('video')?.currentTime ?? rooms.film?.time ?? 0;
         const frame = T.reel.filter((r) => r[0] <= time).pop() || T.reel[0];
-        const shown =
-          {
-            medal: ['mccormickFace', 'portrait', 'clog'],
-            hall: ['bronte','bronteFace','interior'],
-            view: ['puseyFace'],
-            defence: ['portrait'],
-            copies: ['fileCheck', 'camera'],
-            missing: ['defence', 'later'],
-            horses: ['hall'],
-            palace: ['cards'],
-            harvest: ['camera'],
-            crop: ['camera'],
-            choices: ['camera', 'edition'],
-            keep: ['edition'],
-            dates: ['reprint'],
-            repair: ['farmer'],
-            change: [...(wall?.cards || []), 'cards'],
-          }[frame[1]] || [];
+        const shown = {
+          award: ['mccormickFace', 'portrait', 'clog'],
+          london: ['hallPrint', 'interior'],
+          letter: ['portrait'],
+          pages: ['signature'],
+          signed: ['reprint'],
+          repair: ['defence', 'farmer'],
+          rain: ['model', 'defence'],
+          slide: ['model', 'clog'],
+          tilt: ['model', 'defence'],
+          clear: ['model', 'clog'],
+          doubt: ['model', 'later'],
+          riddle: ['puseyFace', 'farm'],
+          crop: ['camera', 'edition'],
+          people: ['camera', 'fieldPrint'],
+          rewrite: ['cards', 'edition'],
+          end: ['cards', 'medal', 'edition'],
+          question: ['camera', 'fieldPrint'],
+        }[frame[1].slice(4)] || [];
         return [
-          frame[1] === 'change' ? wall?.added : frame[2],
+          frame[2],
           ...shown,
           'movie',
           'hall',

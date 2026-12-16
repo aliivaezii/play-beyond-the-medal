@@ -14,6 +14,10 @@ What can a medal tell us about the Great Exhibition of 1851? Choose a farm for t
 
 Che cosa racconta una medaglia della Grande Esposizione del 1851? Aiuta Niko a leggere il rapporto della giuria, scopri come il grano bagnato può bloccarsi in salita e scegli gli indizi per il giornale. Torna alla mappa dopo ogni visita, raccogli quattro indizi e salva la prima pagina. Scegli Cinema per il film finale.
 
+Save your newspaper to unlock Cinema. The 2:05 film follows Niko from his first headline to his correction. The globe changes the film, captions and narrated pages together.
+
+Salva il giornale per aprire il Cinema. Il film di 2 minuti e 5 secondi segue Niko dal primo titolo alla sua correzione. Il mappamondo cambia la lingua del film, dei sottotitoli e delle pagine narrate.
+
 Tap the information icon for the sources behind a scene. In the archive, drag the wooden handle below the glass. Use Hint for a clue. If a browser pauses the narrator, use Tap to listen.
 
 Tocca l’icona delle informazioni per scoprire le fonti della scena. In archivio trascina il manico di legno sotto la lente. Usa Aiuto per avere un indizio. Se il browser interrompe la voce, tocca il pulsante di ascolto.

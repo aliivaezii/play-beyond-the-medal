@@ -60,14 +60,15 @@
     if([.85,1,1.1].includes(saved)) preference=saved;
   } catch {}
   function setRate(element,channel) {
-    const speed=(pace[config.lang]||pace.en)[channel]*preference;
+    // The new cinema mix already includes its final pacing.
+    const speed=(channel===3 ? 1 : (pace[config.lang]||pace.en)[channel])*preference;
     element.preservesPitch=true;
     element.defaultPlaybackRate=element.playbackRate=Math.max(.78,Math.min(1.1,+speed.toFixed(3)));
   }
   function paceVoice(key) {
     const part=(T.lines[key]||clips[key])?.speaker||'mira';
     const channel=part==='niko'?0:part==='mira'?1:2;
-    setRate(voice,key==='film-harvest' && config.lang==='fa'?1:channel);
+    setRate(voice,key.startsWith('film-cut-')?3:channel);
   }
   function musicState() {
     playing = !!score && !score.paused && !score.error && score.readyState >= 2;
@@ -255,7 +256,7 @@
   }
   const text = (key) => {
     const entry = T.lines[key] || clips[key];
-    return entry ? config.t(entry.en, entry.it) : '';
+    return entry?.localized?.[config.lang] ?? (entry ? config.t(entry.en, entry.it) : '');
   };
   function buttons() {
     const { icon, t } = config;
@@ -379,7 +380,7 @@
             : 'art/trail-pose-0.webp'
         : 'art/mira.webp');
     $('name').textContent = historical
-      ? historical.name + ' · ' + config.t('modern reading', 'lettura tradotta')
+      ? (entry.localized ? T.filmReader(key, lang) : historical.name + ' · ' + config.t('modern reading', 'lettura tradotta'))
       : speaker === 'niko'
         ? T.ui('Niko')
         : T.ui('Mira');

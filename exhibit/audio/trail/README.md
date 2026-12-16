@@ -15,6 +15,10 @@ Mira and Niko are fictional museum characters. The game plays locally generated 
 
 The English edition uses British English throughout. Niko and Mira use eSpeak NG’s Received Pronunciation setting (`en-gb-x-rp`). The four historical readers use `en-gb`. These accents are a production choice for the London setting. The Italian edition uses only Italian presets and Italian pronunciation, with individual pronunciation guides for historical names.
 
+## Cinema
+
+The 2:05 film contains thirty spoken lines in seven chapters. The [timed text](../../trail-cinema-lines.js) supplies the same words to the phone captions and the narrated pages. The [language menu](../../trail-language.js) also changes the voice speed. The film uses the original cast with timing adapted to each shot. The English performance uses speed factors 0.974 for Niko, 0.96 for Mira, 0.94 for Hussey and 0.935 for Pusey. English narration introduces the paper and the field in British English. The historical quotations have present-day synthetic readers. Hussey’s statement comes from page 48 and Pusey’s assessment from page 232.
+
 ## Readings in the game and film
 
 The [script](../../trail-film-lines.js) pairs each English extract with its Italian translation. The album holds the corresponding pages.
