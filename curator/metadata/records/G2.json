@@ -1,0 +1,50 @@
+{
+  "id": "G2",
+  "group": "Places and coordinates",
+  "title": "The south-east plaque",
+  "creator_or_custodian": "David Hawgood, Geograph Britain and Ireland, 27 April 2012",
+  "locator": "Geograph 2920156, Subject Location, TQ 2730 7975.",
+  "what_it_supports": "We use the published position of a commemorative plaque.",
+  "limit": "The source reports 10 m grid precision. The pin represents a corner, without reconstructing the building.",
+  "use_and_edits": "P1 plaque location. V4 carries the separate photograph credit.",
+  "rights": "Geograph · CC BY-SA 2.0 · Coordinate only",
+  "source": "https://www.geograph.org.uk/photo/2920156",
+  "related_records": "Licence https://creativecommons.org/licenses/by-sa/2.0/ | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "2012-04-27",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Photographer and contributor of the grid reference.",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "We used the published subject location. The map uses only this coordinate. The related gallery photograph has its own credit in V4. Use reported plaque position TQ 2730 7975. Photograph dated 27 April 2012.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "G1 V4",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/G2.json",
+  "register_page": "metadata/index.html#G2",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Licence",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

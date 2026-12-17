@@ -1,0 +1,392 @@
+/* Final reading desk, set like the two leaves of an exhibition catalogue. */
+#stage > .defenceDesk {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    linear-gradient(110deg, #0d241fee, #0b201cf9),
+    url(media/interior.jpg) center/cover;
+  overflow: auto;
+  scrollbar-color: #b8955b #153732;
+}
+.defenceTop,
+.defenceTop > div,
+.openRecords,
+.defendActions,
+.readingTabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.65vw, 32px);
+}
+.defenceTop {
+  padding: clamp(9px, 1.8dvh, 22px) var(--pad);
+  justify-content: space-between;
+  border-bottom: 1px solid #d5bb8244;
+}
+.defenceTop > div:first-child {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.readingSpread {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  min-height: 0;
+}
+.witnessPane,
+.draftPane {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: clamp(24px, 4.6vh, 70px) clamp(28px, 5.25vw, 100px);
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.witnessPane {
+  background: linear-gradient(110deg, #f7edda, #efe0bc);
+  color: #163731;
+  box-shadow: inset -12px 0 42px #50250818;
+  scrollbar-color: #9c7945 #ecdbc3;
+}
+.readingTabs {
+  border-bottom: 1px solid #6b481d5c;
+  margin-bottom: clamp(18px, 4dvh, 62px);
+}
+.readingTabs button {
+  border-bottom: 3px solid transparent;
+  padding: 8px 0 12px;
+  color: #425650;
+  line-height: 1.15;
+  font-size: clamp(14px, 1.17vw, 22px);
+  font-weight: 550;
+  min-height: 44px;
+}
+.readingTabs button[aria-pressed='true'] {
+  color: #742f15;
+  border-color: #993e17;
+}
+.readMark {
+  font-size: 0.86em;
+  font-style: normal;
+}
+.witnessLocator {
+  font-size: clamp(11px, 0.88vw, 16px);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #80441e;
+  font-weight: 650;
+}
+.witnessEntry h2,
+.draftPane h2 {
+  font-size: clamp(30px, min(3.2vw, 6dvh), 72px);
+  line-height: 1.12;
+  margin: 1.7dvh 0 2.4dvh;
+}
+.pageFacsimile {
+  display: block;
+  width: 100%;
+  margin: 0 0 2.6dvh;
+  box-shadow: 0 7px 17px #35130920;
+  outline: 1px solid #9a773747;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.pageFacsimile svg {
+  display: block;
+  width: 100%;
+  background: #dfc898;
+}
+.pageFacsimile .proofPhoto {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 24dvh, 340px);
+  object-fit: contain;
+  background: #18312e;
+}
+.fromCatalogue .pageFacsimile {
+  display: none;
+}
+.witnessEntry blockquote {
+  margin: 0 0 1.6dvh;
+  line-height: 1.35;
+  font:
+    italic clamp(20px, 1.92vw, 40px) / 1.32 Georgia,
+    serif;
+  color: #773c22;
+  text-wrap: pretty;
+}
+.witnessEntry p,
+.draftLimit,
+.draftPane label,
+.editorFlag {
+  font-size: clamp(15px, 1.17vw, 22px);
+  line-height: 1.48;
+}
+.openRecords {
+  margin: 1.55dvh 0;
+  flex-wrap: wrap;
+}
+.openRecords .plain {
+  color: #193d34;
+  font-weight: 650;
+  border-bottom: 1px solid #8e765d;
+  min-height: 40px;
+}
+#compareHint {
+  font-size: clamp(13px, 1vw, 18px);
+  color: #693817;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.draftPane > * {
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+.draftPane .over {
+  line-height: 1.48;
+  white-space: normal;
+}
+.claimQuote {
+  font: clamp(20px, 1.63vw, 34px) / 1.36 var(--serif);
+}
+.draftLimit {
+  padding: 0 0 0 1em;
+  color: var(--pale);
+  margin-top: 1.6dvh;
+  border-left: 2px solid #cfae71;
+}
+.editorFlag {
+  border: 1px solid #dfb07685;
+  background: #82452346;
+  color: #ffdfb1;
+  padding: 12px 16px;
+  margin-top: 1.8dvh;
+}
+.earlierReason {
+  margin-top: 1.8dvh;
+  color: var(--pale);
+  line-height: 1.45;
+}
+.earlierReason summary {
+  cursor: pointer;
+  color: #efd39a;
+}
+.earlierReason p {
+  margin: 0.6em 0;
+}
+.draftPane label {
+  margin: 2.6dvh 0 8px;
+}
+.draftPane textarea {
+  resize: vertical;
+  min-height: 85px;
+  width: 100%;
+  font:
+    clamp(16px, 1.14vw, 22px) / 1.45 DM,
+    sans-serif;
+  color: var(--ivory);
+  background: #05131188;
+  border: 1px solid #cdba8b99;
+  border-radius: 4px;
+  padding: 12px;
+}
+.draftPane textarea::placeholder {
+  color: #e4ddc4ab;
+}
+.defendActions {
+  margin: 2.25dvh 0 1.4dvh;
+  flex-wrap: wrap;
+}
+.defendActions .brass {
+  min-height: 47px;
+  font-size: clamp(14px, 1.05vw, 19px);
+  padding: 10px 20px;
+}
+.defendHint {
+  font-size: clamp(13px, 0.98vw, 17px);
+  color: #d5c9ab;
+}
+.defendHint.retry {
+  color: #ffd59c;
+}
+.endArt small {
+  right: 5%;
+  color: #fffde8;
+  text-shadow: 0 2px 6px #000;
+  background: #071a17bb;
+  width: fit-content;
+  padding: 6px 10px;
+}
+.endCopy p,
+.finding,
+.roomEnd p,
+.endLine {
+  overflow-wrap: anywhere;
+}
+.endCopy .briefDo {
+  flex-wrap: wrap;
+}
+.endCopy .studyInvite {
+  max-width: max-content;
+  font-size: 14px;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-underline-offset: 4px;
+}
+.pagesBook .finding small {
+  display: block;
+  color: var(--gold);
+  letter-spacing: 0.07em;
+  margin-top: 10px;
+}
+@media (min-width: 781px) and (max-height: 740px) {
+  .witnessPane,
+  .draftPane {
+    padding: 20px 4vw;
+  }
+  .defenceTop {
+    padding-block: 7px;
+  }
+  .readingTabs {
+    margin-bottom: 16px;
+  }
+  .witnessEntry h2,
+  .draftPane h2 {
+    margin: 10px 0 15px;
+  }
+  .defendActions {
+    margin: 12px 0 8px;
+  }
+  .draftPane label {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 780px), (max-height: 470px) {
+  #stage > .defenceDesk,
+  .readingSpread,
+  .witnessPane,
+  .draftPane {
+    display: block;
+  }
+  .witnessPane,
+  .draftPane {
+    padding: 24px 6vw;
+    overflow: visible;
+  }
+  .draftPane {
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
+  }
+  .defenceTop {
+    padding: 8px 6vw;
+    gap: 4px;
+  }
+  .defenceTop > div:first-child {
+    letter-spacing: 0.095em;
+    font-size: 10px;
+  }
+  .defenceTop > div:first-child svg {
+    display: none;
+  }
+  .defenceTop .plain {
+    font-size: 13px;
+  }
+  .readingTabs {
+    margin: 0 0 21px;
+    gap: 5vw;
+  }
+  .witnessEntry h2,
+  .draftPane h2 {
+    font-size: clamp(27px, 6.6vw, 36px);
+    margin: 10px 0 16px;
+  }
+  .claimQuote {
+    font-size: 20px;
+  }
+  .defendActions .brass {
+    padding-inline: 13px;
+  }
+  .defendActions .plain {
+    min-height: 44px;
+  }
+  .draftPane textarea {
+    max-height: 35vh;
+  }
+  .openRecords {
+    margin: 8px 0;
+  }
+  .readingTabs button {
+    font-size: 14px;
+    gap: 7px;
+  }
+}
+.ownPrompt {
+  margin: 0 0 11px;
+  color: var(--pale);
+}
+.ownPrompt summary {
+  width: fit-content;
+  color: var(--gold);
+  cursor: pointer;
+  padding: 7px 0 10px;
+  font-weight: 600;
+  font-size: clamp(15px, 1.15vw, 22px);
+}
+.ownPrompt label,
+.ownPrompt small {
+  display: block;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+.ownPrompt textarea {
+  display: block;
+  color: var(--ivory);
+  font:
+    16px/1.45 DM,
+    sans-serif;
+  resize: vertical;
+  width: 100%;
+  margin: 8px 0 12px;
+  border: 1px solid #dbbd84aa;
+  background: #0b211e;
+  padding: 10px 12px;
+}
+.ownPrompt .brass {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.ownPrompt[open] + .studyPicks {
+  margin-top: 10px;
+}
+.ownPrompt summary:focus-visible {
+  outline: 2px solid #edc681;
+}
+.wingTextBox h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Keep the decisive passage beside the visitor's interpretation. */
+#sourceDetail {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .6em .7em;
+  font: 16px/1.35 DM, sans-serif;
+  color: #193731;
+  border: 1px solid #dcb875;
+  border-radius: 3px;
+  background: #fff3da;
+}
+#sourceDetail:disabled { opacity:.62 }
+#sourceDetail:focus-visible { outline: 3px solid #ffdc99; outline-offset: 4px }
+#detailResponse { font-size:clamp(14px,1vw,18px); color:#ffdda0; line-height:1.4; margin-top:8px }
+#draftFlag[hidden] {display:none}
+.draftPane label[for="sourceDetail"],.draftPane label[for="reason"] { margin-top: 1.6dvh }
+@media (min-width:781px) {
+  .draftPane { padding-block: 2.5dvh }
+  .draftPane h2 { font-size:clamp(30px,min(3vw,5.4dvh),64px); margin-block:1.2dvh }
+  .draftPane textarea { min-height:75px }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "M2-QGIS-NOTICES-YOCTO-QUEUE-TXT",
+  "group": "Type and supporting software",
+  "title": "yocto-queue · licence notice",
+  "description": "Third-party licence associated with the browser map integration.",
+  "creator_roles": "Sindre Sorhus · copyright holder named in the notice.",
+  "object_date": "Original release date unknown from the supplied package. Included in the 2026-12-17 edition.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "M2",
+  "sources": "qgis/README.txt | https://github.com/sindresorhus/yocto-queue/tree/v1.2.2",
+  "paradata": "The project includes this notice to preserve copyright and permission terms. Software build settings do not apply to a licence text.",
+  "rights": "MIT licence. Retain the copyright and permission notices.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "Plain text",
+  "size_bytes": 1117,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Revision 3 · 2026-12-17 · yocto-queue 1.2.2",
+  "runtime_file": "qgis/notices/yocto-queue.txt",
+  "download_filename": "M2-QGIS-NOTICES-YOCTO-QUEUE-TXT-yocto-queue.txt",
+  "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+  "record_file": "metadata/outputs/M2-QGIS-NOTICES-YOCTO-QUEUE-TXT.json",
+  "register_page": "metadata/production.html#M2-QGIS-NOTICES-YOCTO-QUEUE-TXT",
+  "source_records": [
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

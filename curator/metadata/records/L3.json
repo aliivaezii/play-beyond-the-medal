@@ -1,0 +1,58 @@
+{
+  "id": "L3",
+  "group": "Maps, methods and production",
+  "title": "Editing and evidence activities",
+  "creator_or_custodian": "Library of Congress, Mission US, Columbia University and Adobe",
+  "locator": "Claim, evidence and reasoning. TimeSnap, About. Film Language Glossary, Wipe. Adobe guides to split edits and match cuts.",
+  "what_it_supports": "The word match connects two records. In the lessons the narration leads the next image. Selecting a source requires a claim it can support.",
+  "limit": "Editing and game design are modern interpretations. Classroom outcomes remain to be tested.",
+  "use_and_edits": "Course and design rationale. See learning.html for page locators.",
+  "rights": "External teaching and design references only.",
+  "source": "https://blogs.loc.gov/teachers/2022/05/using-claim-evidence-and-reasoning-cer-with-primary-source-analysis/",
+  "related_records": "TimeSnap https://www.mission-us.org/timesnap/about/ | Wipe https://filmglossary.ccnmtl.columbia.edu/term/wipe/ | J and L cuts https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html | Match cut https://www.adobe.com/uk/creativecloud/video/discover/match-cut.html | Teaching guide learning.html",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "Mixed references. The Library of Congress post dates from May 2022. Other dates are unknown in the cited notes.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Education and film reference publishers.",
+  "place": "No geographic feature. This record describes a teaching or production method.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "We used a graphic match for the printed word, an audio lead between shots and a source choice before the visitor completes a label. These are editorial decisions.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "L1 L2 J2 S3",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/L3.json",
+  "register_page": "metadata/index.html#L3",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "TimeSnap",
+      "url": "https://www.mission-us.org/timesnap/about/"
+    },
+    {
+      "label": "Wipe",
+      "url": "https://filmglossary.ccnmtl.columbia.edu/term/wipe/"
+    },
+    {
+      "label": "J and L cuts",
+      "url": "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html"
+    },
+    {
+      "label": "Match cut",
+      "url": "https://www.adobe.com/uk/creativecloud/video/discover/match-cut.html"
+    },
+    {
+      "label": "Teaching guide",
+      "url": "learning.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

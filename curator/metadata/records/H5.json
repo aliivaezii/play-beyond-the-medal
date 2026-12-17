@@ -1,0 +1,66 @@
+{
+  "id": "H5",
+  "group": "Images and collections",
+  "title": "Benjamin P. Johnson’s letter",
+  "creator_or_custodian": "B. P. Johnson, London, 29 July 1851 · Reprinted by Charles T. Rodgers in 1852",
+  "locator": "American Superiority at the World’s Fair, p. 15, introduction and first paragraph. M. R. Patrick’s memorial, pp. 73, 83–84, confirms his identity.",
+  "what_it_supports": "The editor identifies Johnson as secretary of the New York State Agricultural Society. Johnson names himself as one of the jurors who visited Mechi’s farm.",
+  "limit": "The page also appears as J1. We show his printed letter because we could not verify an openly reusable portrait.",
+  "use_and_edits": "People gallery. Printed letter in place of an unverified likeness.",
+  "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+  "related_records": "Class IX jury, p. 225 https://archive.org/details/reportsjurieson00grea/page/n356/mode/1up | Memorial, full name, p. 73 https://books.google.com/books?id=4c1FAAAAYAAJ&pg=PA73 | Initials and name, p. 83 https://books.google.com/books?id=4c1FAAAAYAAJ&pg=PA83 | Jury role, p. 84 https://books.google.com/books?id=4c1FAAAAYAAJ&pg=PA84 | Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "media/rodgers15.jpg",
+  "sha256_local_image": "6dd1dbb01dc9e5f02bffe5553f598ba3a0b1476d3727cc37fbcead7df325ef53",
+  "object_date": "Letter dated 1851-07-29. Reprinted in 1852. The visit was on 1851-07-24.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Juror and letter writer. Rodgers reproduced the letter. Patrick’s memorial helps identify Johnson.",
+  "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown. The letter is datelined London.",
+  "coordinates": "P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "We used his printed letter because the project could not verify an open portrait. H5 and J1 are identical files. Their records describe the person and the farm visit respectively.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "JPEG",
+  "size_bytes": 911217,
+  "resolution": "1243 × 2100 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "J1 H3 H4",
+  "id_copy": "metadata/files/H5-rodgers15.jpg",
+  "record_file": "metadata/records/H5.json",
+  "register_page": "metadata/index.html#H5",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Class IX jury, p. 225",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n356/mode/1up"
+    },
+    {
+      "label": "Memorial, full name, p. 73",
+      "url": "https://books.google.com/books?id=4c1FAAAAYAAJ&pg=PA73"
+    },
+    {
+      "label": "Initials and name, p. 83",
+      "url": "https://books.google.com/books?id=4c1FAAAAYAAJ&pg=PA83"
+    },
+    {
+      "label": "Jury role, p. 84",
+      "url": "https://books.google.com/books?id=4c1FAAAAYAAJ&pg=PA84"
+    },
+    {
+      "label": "Edition and rights",
+      "url": "https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

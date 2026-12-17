@@ -5,7 +5,24 @@ importScripts('./exhibit/expedition-pack.js');
 const game = new URL('./', self.location.href);
 const root = new URL('exhibit/', game);
 const prefix = 'btm-expedition:' + root.pathname + ':';
-const cacheName = prefix + self.ExpeditionPack.version;
+const cacheName = prefix + (self.ExpeditionPack.storyCache || self.ExpeditionPack.version);
+const storyHome = new URL('index.html', game).href;
+function curatorURL(url) {
+  const language = (url.searchParams.get('lang') || '').toLowerCase();
+  if ((url.searchParams.get('edition') || '').toLowerCase() === 'story' ||
+      ['it','fa','fr','de','es','nl','zh','tr'].includes(language)) return null;
+  const dest = new URL('./curator/', url);
+  dest.search = url.search;
+  dest.hash = url.hash;
+  // Remove only redundant English routing flags. Keep the remaining query
+  // intact, including duplicate keys and percent-encoded values.
+  if (language === 'en') {
+    dest.search = url.search.slice(1).split('&').filter(pair =>
+      (new URLSearchParams(pair).get('lang') || '').toLowerCase() !== 'en'
+    ).join('&');
+  }
+  return dest;
+}
 const files = new Map(self.ExpeditionPack.assets.map(([path, hash]) => [new URL(path, root).href, hash]));
 const launcher = new URL('update.html', game);
 // The published game needs only the selected language. Older classroom
@@ -89,6 +106,16 @@ self.addEventListener('install', (event) => {
     (async () => {
       const existed = await caches.has(cacheName);
       const cache = await caches.open(cacheName);
+      // A route-only update shares every verified Story asset except the
+      // HTML shell. Replace just that response after a complete integrity
+      // check. Existing tabs finish normally and all language saves remain.
+      if (existed && self.ExpeditionPack.storyCache) {
+        const present = new Set((await cache.keys()).map(key => key.url));
+        if (shared.every(([url]) => url === storyHome || present.has(url))) {
+          await cache.put(storyHome, await completeAsset(storyHome, files.get(storyHome), 'reload'));
+          return;
+        }
+      }
       // Recheck downloaded media on upgrade without fetching unused languages.
       const previousName = (await caches.keys()).find(n => n.startsWith(prefix) && n !== cacheName);
       const previous = previousName && await caches.open(previousName);
@@ -162,6 +189,36 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== root.origin) return;
   const entry = new URL('index.html', root);
+  // Only intercept the root and launcher. Curator owns its narrower scope.
+  // A connectivity flag may be true on a disconnected network. Check the
+  // small public landing page before leaving the installed exhibition.
+  const gate = request.mode === 'navigate' &&
+    (url.pathname === game.pathname || url.pathname === new URL(storyHome).pathname ||
+     url.pathname === launcher.pathname);
+  const target = gate && curatorURL(url);
+  if (target) {
+    event.respondWith((async () => {
+      if (self.navigator.onLine !== false) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6500);
+        try {
+          const page = await fetch(new URL('curator/', game), {
+            cache: 'no-cache', signal: controller.signal, redirect: 'error',
+          });
+          if (page.ok) return Response.redirect(target.href, 302);
+        } catch { /* The installed Story edition is still available. */ }
+        finally { clearTimeout(timer); }
+      }
+      // An explicit selector prevents a false-positive network state from
+      // sending a cached fallback back to Curator, even after a refresh.
+      const story = new URL('./', game);
+      story.search = url.search;
+      story.hash = url.hash;
+      story.searchParams.set('edition', 'story');
+      return Response.redirect(story.href, 302);
+    })());
+    return;
+  }
   // Keep the launcher fresh. A phone with this worker can also follow the
   // update link offline and play the installed game at its normal base URL.
   if (request.mode === 'navigate' && url.pathname === launcher.pathname) {
@@ -173,8 +230,11 @@ self.addEventListener('fetch', (event) => {
         if (page.ok) return page;
       } catch { /* Slow or unavailable network. */ }
       finally { clearTimeout(timer); }
-      entry.search = url.search;
-      return Response.redirect(entry.href);
+      const story = new URL('./', game);
+      story.search = url.search;
+      story.hash = url.hash;
+      story.searchParams.set('edition', 'story');
+      return Response.redirect(story.href, 302);
     })());
     return;
   }

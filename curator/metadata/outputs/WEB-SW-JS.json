@@ -1,0 +1,39 @@
+{
+  "id": "WEB-SW-JS",
+  "group": "Exhibition and teaching",
+  "title": "Curator service worker",
+  "description": "Supplies isolation headers for the Curator entry page and browser workers.",
+  "creator_roles": "Beyond the Medal exhibition team · public web edition",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "M2",
+  "sources": "index.html | coi.js | qgis/README.txt",
+  "paradata": "Handles selected requests under the Curator path. Video ranges and WebAssembly downloads pass through unchanged.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "JavaScript",
+  "size_bytes": 1269,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "sw.js",
+  "download_filename": "WEB-SW-JS-sw.js",
+  "sha256": "2b86bf33d1254193b58eb9c9d77b1b352244dc8783424f220d152df2027c4157",
+  "record_file": "metadata/outputs/WEB-SW-JS.json",
+  "register_page": "metadata/production.html#WEB-SW-JS",
+  "source_records": [
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

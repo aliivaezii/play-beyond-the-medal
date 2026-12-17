@@ -4,16 +4,44 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#103d3b" />
-    <base href="./exhibit/" />
-    <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/" />
-    <meta name="description" content="Help Niko solve an 1851 museum mystery. Read the clues and print your own front page. Play in English, Italian, Persian, French, German, Spanish, Dutch, Chinese or Turkish." />
-    <meta property="og:title" content="Beyond the Medal · Niko’s museum mystery" />
-    <meta property="og:description" content="One medal, four stories. Which one would you print? Play in English, Italian, Persian, French, German, Spanish, Dutch, Chinese or Turkish." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aliivaezii.github.io/play-beyond-the-medal/" />
-    <meta property="og:image" content="https://aliivaezii.github.io/play-beyond-the-medal/exhibit/art/expedition-icon-512.png" />
     <meta name="referrer" content="no-referrer" />
-    <title>Beyond the Medal · Niko’s museum mystery</title>
+    <base href="./exhibit/" />
+    <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/curator/" />
+    <meta name="description" content="Did the medal mean “best”? Compare the 1851 accounts, explore a map and build an exhibition label from the evidence." />
+    <meta property="og:title" content="Beyond the Medal · English Curator Edition 3" />
+    <meta property="og:description" content="Did the medal mean “best”? Compare the 1851 accounts, explore a map and build an exhibition label from the evidence." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://aliivaezii.github.io/play-beyond-the-medal/curator/" />
+    <meta property="og:image" content="https://aliivaezii.github.io/play-beyond-the-medal/curator/media/palace-1851.jpg" />
+    <meta property="og:image:alt" content="The Crystal Palace at the Great Exhibition in London, 1851." />
+    <title>Beyond the Medal · English Curator Edition 3</title>
+    <script data-curator-route="3">
+(() => {
+  'use strict';
+  function curatorURL(url) {
+    const language = (url.searchParams.get('lang') || '').toLowerCase();
+    if ((url.searchParams.get('edition') || '').toLowerCase() === 'story' ||
+        ['it','fa','fr','de','es','nl','zh','tr'].includes(language)) return null;
+    const dest = new URL('./curator/', url);
+    dest.search = url.search;
+    dest.hash = url.hash;
+    // Remove only redundant English routing flags. Keep the remaining query
+    // intact, including duplicate keys and percent-encoded values.
+    if (language === 'en') {
+      dest.search = url.search.slice(1).split('&').filter(pair =>
+        (new URLSearchParams(pair).get('lang') || '').toLowerCase() !== 'en'
+      ).join('&');
+    }
+    return dest;
+  }
+  if (!/^https?:$/.test(location.protocol) || navigator.onLine === false) return;
+  const target = curatorURL(new URL(location.href));
+  if (!target) return;
+  window.btmOpeningCurator = true;
+  location.replace(target.href);
+})();
+    </script>
     <link rel="manifest" href="expedition.webmanifest" />
     <link rel="icon" href="art/expedition-icon-192.png" />
     <link rel="apple-touch-icon" href="art/expedition-icon-180.png" />
@@ -7430,7 +7458,11 @@ html[lang=fa] #scene .wk-game[data-action=tilt] #wk-task {padding-inline:.24em .
           status.dir = retry.dir = lang === 'fa' ? 'rtl' : 'ltr';
           status.textContent = words[lang][0];
           retry.textContent = words[lang][1];
-          retry.href = new URL('../?lang=' + lang + '&retry=' + Date.now(), document.baseURI).href;
+          var again = new URL(location.href);
+          again.searchParams.set('edition', 'story');
+          again.searchParams.set('lang', lang);
+          again.searchParams.set('retry', Date.now());
+          retry.href = again.href;
           setTimeout(function () {
             if (document.getElementById('launch')) retry.hidden = false;
           }, 8000);
@@ -18629,6 +18661,7 @@ window.Trail.typeset=ctx=>{
 /* One local, resumable case file per detective role. Older museum passes are untouched. */
 (() => {
   'use strict';
+  if (window.btmOpeningCurator) return;
   const T = window.Trail,
     $ = (s) => document.querySelector(s),
     root = $('#scene'),
@@ -19310,7 +19343,7 @@ window.Trail.typeset=ctx=>{
 /* Native packages use their bundled assets. Browser installs use an HTTPS worker. */
 (() => {
   "use strict";
-  if (!("serviceWorker" in navigator) || !isSecureContext ||
+  if (window.btmOpeningCurator || !("serviceWorker" in navigator) || !isSecureContext ||
       !["http:", "https:"].includes(location.protocol) ||
       window.Capacitor?.isNativePlatform?.()) return;
   const status = value => { document.documentElement.dataset.expeditionOffline = value; };
@@ -19341,6 +19374,7 @@ window.Trail.typeset=ctx=>{
 </script>
     <script>
       (() => {
+        if (window.btmOpeningCurator) return;
         const start = document.getElementById('start');
         if (start && start.onclick) document.getElementById('launch').remove();
         if (location.protocol === 'file:') return;
@@ -19350,6 +19384,8 @@ window.Trail.typeset=ctx=>{
           catch { /* The game also supports in-memory play. */ }
         }
         const home = new URL('./', location.href);
+        home.search = location.search;
+        home.hash = location.hash;
         try {
           if (location.href !== home.href) history.replaceState(history.state, '', home.href);
         } catch { /* An embedded preview can forbid changes to its URL. */ }

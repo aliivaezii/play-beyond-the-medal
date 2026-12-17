@@ -1,0 +1,50 @@
+{
+  "id": "H2",
+  "group": "Images and collections",
+  "title": "Obed Hussey",
+  "creator_or_custodian": "Artist unconfirmed · Library of Congress, A Brief Narrative of the Invention of Reaping Machines",
+  "locator": "LCCN 45052393, 1897 reprint, frontispiece. Scan n5, PDF p. 6.",
+  "what_it_supports": "The portrait and the reproduced name beneath it identify the inventor who defended his machine on pp. 48–49.",
+  "limit": "This detail comes from a later edition. The date of the sitting is unknown.",
+  "use_and_edits": "People gallery. Historical portrait. This detail comes from a later edition. The date of the sitting is unknown.",
+  "rights": "Public domain in the US · Library of Congress via Internet Archive",
+  "source": "https://archive.org/details/briefnarrativeof01stab/page/n5/mode/1up",
+  "related_records": "Reprint year https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up | Hussey’s account https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up | Library record https://www.loc.gov/item/45052393/",
+  "local_image": "media/hussey.jpg",
+  "sha256_local_image": "dfae3e62702e846acef66952593149bcbe8c65082b262499b63001d51c40190d",
+  "object_date": "1897 printed reproduction. Sitting date unknown because the frontispiece does not supply one.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Artist unknown. The Library of Congress supplied the volume.",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "We matched the existing portrait crop to the frontispiece and reproduced name on scan n5. The earlier crop settings are unknown.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "JPEG",
+  "size_bytes": 132430,
+  "resolution": "682 × 793 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "D2 S5 H1",
+  "id_copy": "metadata/files/H2-hussey.jpg",
+  "record_file": "metadata/records/H2.json",
+  "register_page": "metadata/index.html#H2",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Reprint year",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up"
+    },
+    {
+      "label": "Hussey’s account",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up"
+    },
+    {
+      "label": "Library record",
+      "url": "https://www.loc.gov/item/45052393/"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

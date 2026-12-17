@@ -1,0 +1,50 @@
+{
+  "id": "P0",
+  "group": "Images and collections",
+  "title": "The Crystal Palace in Hyde Park for Grand International Exhibition of 1851",
+  "creator_or_custodian": "Read & Co., London, 1851",
+  "locator": "View from the Knightsbridge Road. Commons file 48718934, description and caption below the image.",
+  "what_it_supports": "A view of the Hyde Park site and visitors outside the exhibition. The opening camera moves across this print.",
+  "limit": "The lighting effects, title and camera move are contemporary additions. Open the full sheet below to see its edges and title.",
+  "use_and_edits": "Opening screen and film. Detail of the sheet, enlarged and darkened for legibility. The opening uses a 2,048-pixel-wide WebP access copy.",
+  "rights": "Public Domain Mark 1.0",
+  "source": "https://commons.wikimedia.org/?curid=48718934",
+  "related_records": "Coordinates gis/places.geojson | Map methods gis/guide.html | Opening screen · WebP metadata/production.html#WEB-P0-WEBP",
+  "local_image": "media/palace.jpg",
+  "sha256_local_image": "1fee126d55d293b3d12e08d3cf27239a2a033ec1a5320ae00dc44eb7990c673c",
+  "object_date": "1851",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Firm credited with the view.",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The opening enlarges and darkens a detail for text contrast. The downloadable sheet retains its printed caption. Compare it with the modern plaque.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "JPEG",
+  "size_bytes": 16023860,
+  "resolution": "6113 × 4049 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "V4 I1 G1",
+  "id_copy": "metadata/files/P0-palace.jpg",
+  "record_file": "metadata/records/P0.json",
+  "register_page": "metadata/index.html#P0",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    },
+    {
+      "label": "Opening screen · WebP",
+      "url": "metadata/production.html#WEB-P0-WEBP"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

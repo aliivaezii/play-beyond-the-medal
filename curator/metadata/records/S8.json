@@ -1,0 +1,46 @@
+{
+  "id": "S8",
+  "group": "Images and collections",
+  "title": "View of Transept, Looking South",
+  "creator_or_custodian": "Hugh Owen, artist, and Nicolaas Henneman, printer, as credited by The Met",
+  "locator": "The Met, 1982.1010.3, object 263303, Artwork Details, 1851.",
+  "what_it_supports": "The photograph shows the glass roof, tree and fountain inside the building.",
+  "limit": "A photograph of the hall cannot document a field trial.",
+  "use_and_edits": "Mira’s introduction at 1:11. The guide is a modern addition to the scan.",
+  "rights": "The Metropolitan Museum of Art · Purchase, Emanuel Gerard Gift, 1982 · Public domain",
+  "source": "https://www.metmuseum.org/art/collection/search/263303",
+  "related_records": "Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "media/transept-1851.jpg",
+  "sha256_local_image": "6fa33b2992c7a6508065e10857626df5fa82131ee1f46a5c5f95b8af5af177b5",
+  "object_date": "1851",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Photographer and printer, as credited by The Met.",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The film places the fictional guide over this photograph. The downloadable file retains the historical view without the guide.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "JPEG",
+  "size_bytes": 1633666,
+  "resolution": "2788 × 3863 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "I1 S7 A1",
+  "id_copy": "metadata/files/S8-transept-1851.jpg",
+  "record_file": "metadata/records/S8.json",
+  "register_page": "metadata/index.html#S8",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "M2-GIS-UNLOCATED-CSV",
+  "group": "Map project and data",
+  "title": "Unlocated · two records",
+  "description": "U1 represents the second trial. U2 represents the later photograph.",
+  "creator_roles": "Beyond the Medal exhibition team · concept, editing and implementation. Individual roles unknown in the release credits.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Unknown. Neither event has a secure location in the cited evidence.",
+  "coordinates": "Unknown for U1 and U2. No coordinates assigned.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "M2 J2 S3 S9",
+  "sources": "gis/guide.html | gis/places.geojson | qgis/README.txt",
+  "paradata": "The team retained both descriptions in a CSV without geometry. A named host and a collection address cannot establish the exact field or the camera position.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "CSV",
+  "size_bytes": 396,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "gis/unlocated.csv",
+  "download_filename": "M2-GIS-UNLOCATED-CSV-unlocated.csv",
+  "sha256": "a7fce99f67b91e54efb7afa14ce95ee1661a9b301a3dcf5856a51bdb3caee3bf",
+  "record_file": "metadata/outputs/M2-GIS-UNLOCATED-CSV.json",
+  "register_page": "metadata/production.html#M2-GIS-UNLOCATED-CSV",
+  "source_records": [
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    },
+    {
+      "id": "J2",
+      "title": "A correspondent ranks the machines",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+      "credit": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 16, section introduced by the 21 August date, final paragraph above India Rubber Fabrics. PDF p. 22.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J2.json"
+    },
+    {
+      "id": "S3",
+      "title": "How the jury judged the reapers",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+      "credit": "Philip Pusey, Reports by the Juries (1852)",
+      "locator": "Class IX, p. 232, left column, from the first trial through the crop advice. Author on p. 225.",
+      "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+      "metadata": "metadata/records/S3.json"
+    },
+    {
+      "id": "S9",
+      "title": "Following the reaper",
+      "url": "https://commons.wikimedia.org/wiki/File:Following_the_reaper_YORYM-S79.jpg",
+      "credit": "Sydney Harold Smith or collaborators, 1900–1912",
+      "locator": "Yorkshire Museum, YORYM S79. York Museums Trust contribution, Description, Date, Accession number and Permission.",
+      "rights": "York Museums Trust · Public Domain Mark 1.0",
+      "metadata": "metadata/records/S9.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

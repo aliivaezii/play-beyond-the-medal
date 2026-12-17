@@ -1,0 +1,39 @@
+{
+  "id": "A1-EXPLORATION-MP3",
+  "group": "Guide, voice and score",
+  "title": "Exploration score",
+  "description": "Instrumental music for exploring the gallery.",
+  "creator_roles": "Beyond the Medal exhibition team · original score. VSCO 2 Community Edition · sample library. Individual composer unknown.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1",
+  "sources": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e | production.html | game.js",
+  "paradata": "The team arranged a score with sampled instruments and supplied it as MP3. The detailed mix and encoder settings are unknown from the release credits.",
+  "rights": "VSCO 2 Community Edition samples are CC0. The sample licence does not establish a licence for the mixed score. The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "MP3 · MPEG Audio Layer III",
+  "size_bytes": 771556,
+  "resolution": "44,100 Hz · stereo",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "media/exploration.mp3",
+  "download_filename": "A1-EXPLORATION-MP3-exploration.mp3",
+  "sha256": "8e81f17112ca906eaa9214fbb4e2173983f5e059cf0a51afab0b1a9abe4a50da",
+  "record_file": "metadata/outputs/A1-EXPLORATION-MP3.json",
+  "register_page": "metadata/production.html#A1-EXPLORATION-MP3",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

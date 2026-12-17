@@ -1,0 +1,62 @@
+{
+  "id": "V3",
+  "group": "Images and collections",
+  "title": "Copper Horse Statue, King George III, Windsor Great Park",
+  "creator_or_custodian": "Colin Park, 21 December 1980",
+  "locator": "Geograph Britain and Ireland, photograph 6429941. See the date and author in the Commons summary.",
+  "what_it_supports": "The photograph shows the statue of George III on horseback above its stone base.",
+  "limit": "The newspaper places a demonstration behind the statue. This later photograph gives no record of the reaper’s path.",
+  "use_and_edits": "Evidence gallery. Original photograph and licence in the place record.",
+  "rights": "© Colin Park · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged",
+  "source": "https://commons.wikimedia.org/wiki/File:Copper_Horse_Statue,_King_George_III,_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg",
+  "related_records": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/ | Geograph record https://www.geograph.org.uk/photo/6429941 | Listed statue https://historicengland.org.uk/listing/the-list/list-entry/1323671 | Source image https://upload.wikimedia.org/wikipedia/commons/0/0b/Copper_Horse_Statue%2C_King_George_III%2C_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "media/copper-horse.jpg",
+  "sha256_local_image": "f2d3301d24ef19b6ba9aaefbfced7bf45e13ca38bbaeb09190728583812339f2",
+  "object_date": "1980-12-21",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Photographer credited by the source.",
+  "place": "Windsor Great Park, England. The statue marks the vicinity of a separate demonstration.",
+  "coordinates": "P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The JPEG matches the Commons download. The gallery uses this photograph to identify the statue near the demonstration. Reuse requires the stated credit and licence. The point identifies the subject. The camera position remains unspecified.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "JPEG",
+  "size_bytes": 320005,
+  "resolution": "1200 × 1800 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "G4 W1 W2",
+  "id_copy": "metadata/files/V3-copper-horse.jpg",
+  "record_file": "metadata/records/V3.json",
+  "register_page": "metadata/index.html#V3",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "label": "Geograph record",
+      "url": "https://www.geograph.org.uk/photo/6429941"
+    },
+    {
+      "label": "Listed statue",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1323671"
+    },
+    {
+      "label": "Source image",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Copper_Horse_Statue%2C_King_George_III%2C_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

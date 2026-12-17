@@ -1,0 +1,66 @@
+{
+  "id": "J1",
+  "group": "Printed evidence",
+  "title": "A juror visits Mechi’s farm",
+  "creator_or_custodian": "B. P. Johnson, letter of 29 July 1851, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+  "locator": "Printed p. 15, first paragraph of the letter. PDF p. 21.",
+  "what_it_supports": "Johnson places the jurors at Tiptree Hall in Essex on 24 July. He describes rain and green wheat.",
+  "limit": "The letter dates the visit. It gives no boundary for the field. Read it alongside the report.",
+  "use_and_edits": "The map and film use Johnson’s letter to identify the first farm. A field label citing J1 or G3 illustrates that visit with a detail from Johnson’s page. Guided labels carry a “2 views compared” stamp. Independent writing remains unstamped.",
+  "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+  "related_records": "Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Coordinates gis/places.geojson | Map methods gis/guide.html | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js",
+  "local_image": "media/rodgers15.jpg",
+  "sha256_local_image": "6dd1dbb01dc9e5f02bffe5553f598ba3a0b1476d3727cc37fbcead7df325ef53",
+  "object_date": "Letter dated 1851-07-29. Reprinted in 1852. The visit was on 1851-07-24.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Juror and letter writer. Rodgers reproduced the text.",
+  "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown. Johnson wrote from London.",
+  "coordinates": "P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The map and final comparison use the first paragraph on p. 15 (x 40, y 503, 1124 × 135). A field label citing J1 or G3 takes its illustration from J1 (x 39, y 505, 1122 × 262). These are source pixels in the original JPEG. G3 supplies the location only. The printed page is also H5. Two readings of one letter cannot corroborate each other.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "JPEG",
+  "size_bytes": 911217,
+  "resolution": "1243 × 2100 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "H5 G3 V1 J2 S3",
+  "id_copy": "metadata/files/J1-rodgers15.jpg",
+  "record_file": "metadata/records/J1.json",
+  "register_page": "metadata/index.html#J1",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Edition and rights",
+      "url": "https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    },
+    {
+      "label": "Activity implementation",
+      "url": "plays.js"
+    },
+    {
+      "label": "Curatorial decisions",
+      "url": "curator.js"
+    },
+    {
+      "label": "Final reading and independent writing",
+      "url": "defence.js"
+    },
+    {
+      "label": "Guided label choices",
+      "url": "studio.js"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

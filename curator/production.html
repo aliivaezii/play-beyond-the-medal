@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we built the exhibition • Beyond the Medal</title>
+<link rel="stylesheet" href="reference.css">
+<link rel="stylesheet" href="notes.css">
+<style>
+.doc header{gap:14px;flex-wrap:wrap}
+.doc .cover{display:grid;grid-template-columns:1.04fr 1fr;gap:5%;align-items:center}
+.cover h1{font-size:clamp(38px,4.2vw,61px);margin:16px 0}
+.doc .cover img{aspect-ratio:1.22;object-fit:cover;object-position:55% 60%;margin:0}
+.doc figcaption{line-height:1.5;color:var(--text);margin-top:7px}
+.doc section>div{min-width:0}
+.doc section h2{font-size:clamp(25px,2.1vw,30px)}
+.doc .cover .actions{gap:10px;margin:20px 0 0}
+.doc .cover .outline{padding-inline:13px;font-size:14px}
+.doc .compare{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:18px 0}
+.compare svg{display:block;width:100%;border-radius:3px}
+.doc .small{line-height:1.6;font-size:14px}
+.doc .cue{margin:18px 0 14px;padding:0;list-style:none}
+.cue li{display:grid;grid-template-columns:4.7em 1fr;gap:9px;margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.cue time{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:650}
+.doc summary{cursor:pointer;font-weight:650;line-height:1.4;padding:10px 0}
+.doc details{border-top:1px solid var(--line);margin-top:16px}
+.doc .foot{gap:18px}
+@media(max-width:820px){.doc .cover{grid-template-columns:1fr;gap:22px}.doc .cover img{aspect-ratio:2.35}.cover h1{max-width:23ch}}
+@media(max-width:565px){.doc .compare{grid-template-columns:1fr}.doc .section h1{font-size:36px}.doc header .primary{padding:10px 14px}.doc .foot{gap:14px}.doc section{padding-block:22px}.doc .cue li{font-size:14px;grid-template-columns:3.3em 1fr}}
+@media print{.doc section{break-inside:auto}.doc .cover{grid-template-columns:1fr 1fr}.doc h2,.doc h3{break-after:avoid}.doc .compare,.doc figure,.doc p{break-inside:avoid}}
+.sceneList{padding:0;list-style:none}.sceneList li{border-top:1px solid #97704244;padding:16px 0}.sceneList li>a{font-weight:700}.sceneList p{margin:8px 0}.sceneList li div{font-size:14px;overflow-wrap:anywhere}
+.doc{--gold:#805124}
+.doc .cover{gap:4%}
+.doc .cover .actions{align-items:center}
+.doc .cover .primary{font-size:14px;padding:12px 15px}
+.doc p{color:var(--text);text-wrap:pretty}
+.doc main a:not(.primary,.outline){text-underline-offset:3px;text-decoration-thickness:1px}
+.doc main a:hover:not(.primary,.outline){text-decoration-thickness:2px;color:var(--ink)}
+.doc .stepIndex{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:12px 0;height:auto;border-top:1px solid var(--line)}
+.doc main .stepIndex a{font-size:14px;text-decoration:none;color:var(--ink);opacity:1;padding:5px 0}
+.doc .stepIndex b{font-size:12px;color:#86592f;letter-spacing:.07em}
+.doc .mapPair{gap:12px;margin:21px 0}
+.doc .mapPair svg{aspect-ratio:1.28;border:1px solid #d3c4a6}
+.doc main figure>a{display:block}
+.doc .proof{padding:16px 21px 14px;border:1px solid #d9cdb6;background:#f4efdf;margin:22px 0 16px}
+.doc .proof h3{margin:0 0 8px}
+.doc .proof p{margin:6px 0 12px}
+.doc .proof code{font-size:.92em;color:#183f35}
+.doc .pairs{display:grid;grid-template-columns:1fr auto;gap:7px 17px}
+.doc .pairs b{font-size:14px}
+.doc .pairs code{color:var(--ink)}
+.doc .sceneList{padding:0}
+.doc .sceneList li{margin:0;padding:16px 0}
+.doc .sceneList li>a{font-size:18px}
+.doc .sceneList li div a{display:inline-block;padding:3px 0}
+.doc section{scroll-margin:10px}
+.doc .sceneList li p{max-width:70ch}
+.doc #methods details{margin-top:0}
+@media(max-width:820px){.doc .cover{max-width:100%}}
+@media(max-width:565px){.doc .stepIndex{column-gap:13px}.doc .stepIndex a{font-size:13px}.doc .proof{padding:14px}.doc .pairs{grid-template-columns:1fr;gap:2px}.doc .pairs b{margin-bottom:5px}}
+@media print{.doc .stepIndex{display:none}.doc .sceneList li,.doc .proof{break-inside:avoid}.doc .cover .actions{display:none}}
+</style>
+</head>
+<body class="doc wrap">
+<header><strong>Beyond the Medal</strong><a class="primary" href="index.html">Enter the exhibition →</a></header>
+<main>
+<div class="section cover">
+<div>
+<span class="eyebrow">Curator edition · 17 December 2026</span>
+<h1>What did the medal mean?</h1>
+<p>At London’s Great Exhibition in 1851, Cyrus McCormick earned a Council Medal for a reaper, a machine that cuts grain. An <a href="index.html#source-J2">Albany Journal correspondent</a> called it the best. Did <a href="index.html#source-S3">the jury</a> set out to rank the machines?</p>
+<p>You’re the curator. Compare four groups of evidence, choose what to display and build a label that tells visitors how far the evidence reaches.</p>
+<div class="actions"><a class="primary" href="index.html#methods">Watch the closing film</a><a class="outline" href="#methods">Methods by scene</a><a class="outline" href="index.html#gallery">27 exhibits</a><a class="outline" href="metadata/index.html">40 records</a><a class="outline" href="index.html#qgis">QGIS practice</a></div>
+</div>
+<figure><a href="index.html#source-P0"><img src="media/palace.jpg" alt="Visitors outside the vast glazed façade of the Crystal Palace in Hyde Park."></a><figcaption>Read &amp; Co., Hyde Park from Knightsbridge Road, 1851. Detail of the <a href="index.html#source-P0">opening print, P0</a>.</figcaption></figure>
+</div>
+<nav class="stepIndex" aria-label="Production guide"><a href="#chapters">Start here</a><a href="#archive"><b>I</b> Archive</a><a href="#field"><b>II</b> Field trials</a><a href="#jury"><b>III</b> Jury</a><a href="#workers"><b>IV</b> Photograph</a><a href="#label"><b>V</b> Your label</a><a href="#qgis">Run QGIS</a><a href="#register">Metadata</a><a href="#course">Credits</a></nav>
+<section id="chapters"><div><span class="caps">Before you play</span><h2>Enter the exhibition</h2></div><div>
+<p><a href="index.html">Open the exhibition</a> in your browser. No account is needed. For the live QGIS engine, <a href="#qgis">check your browser</a>.</p>
+<p>Choose <b>Start</b> for the opening film or <b>Continue</b> to resume a saved investigation. The first 21 seconds introduce the assignment. The historical account follows. Select a line in <b>Transcript</b> to jump to it. Pause on a source to inspect it.</p>
+<p>Choose <b>Your assignment</b> to skip to the <a href="index.html#visit">briefing</a>. Predict what the jury was judging, read the five steps and select <b>Enter the archive</b>. Tap Mira for a clue. Each of the first four investigations ends with a short lesson and a question you can retry.</p>
+<p>In <a href="index.html#gallery">Collection</a>, turn through ten highlights or browse 27 exhibits by category. Try <a href="index.html#object-V7">McCormick’s patent</a> and select <b>Compare</b> to see Hussey’s drawing. Use <b>Look closer</b> for details. Select the percentage to fit the image again.</p>
+<p>Your browser keeps progress and drafts locally when it permits storage. Keep using the same address for your visit. Export your <a href="index.html#notebook">Notebook</a> before switching devices, changing launch methods or restarting. External catalogue links require internet access.</p>
+<p class="small"><a href="learning.html">Visitor guide and practice films</a> · <a href="index.html#sources">Source catalogue</a> · <a href="index.html#exhibition">My gallery</a></p>
+</div></section>
+<section id="archive"><div><span class="caps">I · Archive</span><h2>Was the inventor there?</h2></div><div>
+<p>Start with the publication history. On <a href="index.html#source-D1">p. 49</a>, Obed Hussey dated his statement 1 January 1852. The <a href="index.html#source-D2">title leaf</a> gives two more dates. The collection appeared in 1854. The scan preserves an 1897 reprint. Match each year to the event it dates.</p>
+<p>Now read <a href="index.html#object-S5">Hussey’s account on p. 48</a>. He blames the machine’s problems on poor adjustment. Where was he during the trial? Find the words that tell you. Consider what an inventor defending his design could know first-hand.</p>
+<p>Read “My machine was very improperly adjusted” in the opening paragraph. Compare Hussey’s description of the operators with his absence. Whose explanation do we have? You can display his absence, the date of his reply or the missing testimony of the workers.</p>
+</div></section>
+<section id="field"><div><span class="caps">II · Field trials</span><h2>What can a point establish?</h2></div><div>
+<p>On the <a href="index.html#map">field map</a>, choose <b>Start guided QGIS</b> or <b>Resume guided QGIS</b>.</p>
+<ol>
+<li>Check the four rows in <b>All places</b>. Choose <b>Show 1851 events</b>.</li>
+<li>Compare the <b>All</b> and <b>1851</b> columns. Open P4, Royal Commission Archive. Why does this modern address disappear?</li>
+<li>Choose <b>Open Unlocated</b>. Select U1, Second jury trial. Why can’t <b>All places</b> show this 1851 record?</li>
+</ol>
+<p>Use hints and feedback as needed. Review both reasons and choose <b>Read Johnson’s letter</b>. Distinguish the visit on 24 July from the <a href="index.html#object-J1">letter of 29 July, p. 15</a>. Select Tiptree Hall on the map.</p>
+<p>Compare <a href="index.html#object-V1">William Brown’s painting</a> with the modern map of Tiptree Hall, Essex. <a href="index.html#source-G3">Historic England’s listing</a> locates John Joseph Mechi’s hall. Neither the painting nor the listing establishes the exact strip of wheat the machines cut.</p>
+<p>For the next trial, identify the host in <a href="index.html#source-J2">the press account, p. 16</a>. Check the sequence of events in <a href="index.html#source-S3">Pusey’s report, p. 232</a>. Does his reference to Cirencester College describe that trial? Decide whether to place a point or keep the account in a table without coordinates.</p>
+<p>Keep the letter or the painting for your gallery. Compare the <a href="index.html#source-W1">separate Windsor demonstration</a> with the <a href="index.html#source-G5">Royal Commission’s present London address</a>. The latter is a research contact. The <a href="index.html#source-G6">archive catalogue</a> describes Bowring’s jury reports.</p>
+</div></section>
+<section id="hyde"><div><span class="caps">Map comparison</span><h2>Hyde Park in 1851 and today</h2></div><div>
+<p>Find the striped Exhibition Building near rows 4 and 5 of the <a href="index.html#object-M3">1851 West End plan</a>. The present-day marker locates the plaque at the south-east corner of the original Crystal Palace site.</p>
+<div class="compare mapPair">
+<figure><a href="index.html#palace-map"><svg viewBox="308 1030 1024 800" role="img" aria-label="West End guide map. The hatched Exhibition Building runs along Hyde Park’s southern edge."><image href="media/hyde-1851.jpg" width="1659" height="2400"/></svg></a><figcaption><a href="metadata/index.html#M3">M3 · 1851</a><br><i>The British Metropolis in 1851</i>, PDF p. 76. Detail from the left panel.</figcaption></figure>
+<figure><a href="index.html#palace-map"><svg viewBox="764 82 1024 800" role="img" aria-label="Modern map of Hyde Park and Knightsbridge, with a red marker at the corner plaque."><image href="gis/london.png" width="2000" height="1280"/><circle cx="1275.294" cy="487.860" r="18" fill="#a13418" stroke="#fff9de" stroke-width="6"/></svg></a><figcaption><a href="metadata/index.html#M1">M1 · 2026</a><br>OpenFreeMap · © OpenMapTiles · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Marker from <a href="index.html#source-G2">G2</a>.</figcaption></figure>
+</div>
+<p>The views have different scales. We kept the guide in its printed frame because one known corner cannot reliably align the whole sheet. <a href="index.html#palace-map">Zoom and pan the two maps independently</a> and inspect the <a href="index.html#object-V4">plaque photograph</a>. Could either source locate a particular reaper inside the Palace?</p>
+</div></section>
+<section id="jury"><div><span class="caps">III · Jury room</span><h2>Who said “best”?</h2></div><div>
+<p>Mark “best” in the correspondent’s account. The camera follows that word into the jury report. Find the short word that changes the sentence, then stamp the rule the jury followed.</p>
+<div class="compare">
+<figure><a href="index.html#source-J2"><svg viewBox="68 1336 417 62" role="img" aria-label="The correspondent calls McCormick’s machine the best reaper."><image href="media/rodgers16.jpg" width="1243" height="2100"/><path d="M249 1384h55" stroke="#a1321b" stroke-width="3"/></svg></a><figcaption><a href="index.html#source-J2">J2 · Press account</a><br>Rodgers, 1852, p. 16.</figcaption></figure>
+<figure><a href="index.html#source-S3"><svg viewBox="95 1071 505 75" role="img" aria-label="Pusey explains that the jury did not set out to choose the best implement."><image href="media/jury232.jpg" width="1400" height="2187"/><path d="M103 1108h36 M407 1108h42" stroke="#a1321b" stroke-width="3"/></svg></a><figcaption><a href="index.html#source-S3">S3 · Jury report</a><br>Pusey, 1852, p. 232, left column.</figcaption></figure>
+</div>
+<p>The underlines are editorial additions. Open either detail for the surrounding page. The correspondent ranked the machines. Philip Pusey explains that the jury could award medals to both. Further down the same column, he gives his own opinion that Hussey merited one too. In the final paragraph he recommends different machines for different harvests. His advice about unbound barley and oats answers a practical question. It does not define the award rule.</p>
+<p>Read the title of the volume that reprinted the press account, <i>American Superiority at the World’s Fair</i>. What kind of story might its editor favour? Choose which voice to put first in your gallery. You can foreground the correspondent, the jury’s rule or Pusey’s personal assessment.</p>
+</div></section>
+<section id="workers"><div><span class="caps">IV · Photograph</span><h2>Who disappears?</h2></div><div>
+<p>Widen the crop and mark the three people in <a href="index.html#object-S9"><i>Following the reaper</i></a>. Check Yorkshire Museum record YORYM S79. The negative dates to 1900–1912, decades after the trials.</p>
+<p>Compare the full photograph with <a href="index.html#object-X5">the illustration of Hussey’s reaper</a>. Both show people and horses at work. Neither identifies the Tiptree crew. Write your own question for a worker or choose one about skill, responsibility or pay. The game keeps the question open.</p>
+<p>The catalogue number and date are <b>metadata</b>. We cropped the photograph to isolate the mechanism and let visitors discover the labour beyond it. Our <a href="metadata/index.html#S9">record of that editorial decision</a> is <b>paradata</b>.</p>
+</div></section>
+<section id="label"><div><span class="caps">V · Exhibition</span><h2>Make a label for a visitor</h2></div><div>
+<p>All four findings unlock <b>Choose a story</b>. Revisit <a href="index.html#exhibition">My gallery</a>. Choose <a href="index.html#source-S3">the medal</a>, <a href="index.html#source-J1">the missing field</a> or <a href="index.html#source-S9">a later harvest</a>.</p>
+<p><b>Guided</b> opens by default and requires no typing. Choose a lead record from two views. Select a caption and a limit. Each has more than one defensible answer. Feedback explains when a choice goes beyond the evidence. Compare both views. Answer a visitor’s challenge by choosing a reason the sources support.</p>
+<p>The museum supplies the wording. Visitors choose the argument. The guided stamp marks a completed comparison of two views. It cannot establish independent writing or learning.</p>
+<p><b>Write my own.</b> Choose a main reference and write a claim and a limit. Choose <b>Review label</b> for a lesson and question. Open both views and explain in writing how a detail supports the claim. Select a supporting detail. Choose <b>Finish comparison</b> to display a visitor draft pending human review. Independent writing receives no stamp. A flagged claim can become an unsealed discussion draft. Wording checks can miss errors or flag careful phrasing. A human reader must judge the argument.</p>
+<p>Save the illustrated label as a PNG and export the notebook with its citations. <b>How we made it</b> opens the short documentary and your personal afterword. The standalone film below screens the documentary alone.</p>
+<p class="small"><a href="index.html?practice=label">Rehearse the exhibition</a> without saving progress or earning game credit. <a href="index.html#lesson-5">Lesson 5</a> offers a separate practice film for free writing.</p>
+</div></section>
+<section id="qgis"><div><span class="caps">Spatial methods</span><h2>Run QGIS in the browser</h2></div><div>
+<p>The <a href="index.html#map">field map</a> uses Leaflet. The separate <a href="index.html#qgis">QGIS lab</a> reads the same four places and the two records without coordinates. You can run QGIS Core in the browser without installing QGIS Desktop.</p>
+<div class="proof"><h3>Check the engine</h3><p>Use a recent desktop Chrome or Edge. Open <a href="index.html#qgis">free practice</a> and check for <b>QGIS Core 4.4.0</b> in the header.</p></div>
+<p>Opening the HTML file directly, using a phone or running an incompatible browser gives you <b>Browser preview</b>. That mode uses JavaScript to filter the same records. The header tells you which engine produced the result.</p>
+<p>In free practice, choose one of the four presets. Use <b>Run</b> to repeat a query. Compare the returned identifiers. Select a row to zoom to the landmark. The count covers the whole layer, even when your view covers only Essex or London. Choose <b>Start Field Trials</b> for the guided map.</p>
+<details><summary>Check the four expressions and expected IDs</summary>
+<div class="pairs"><code>TRUE</code><b>P1, P2, P3, P4</b><code>"period" = '1851'</code><b>P1, P2, P3</b><code>"period" = 'today'</code><b>P4</b><code>"role" = 'first_trial'</code><b>P2</b></div>
+<p>Open <b>Unlocated</b> to see why U1 and U2 have no geometry. Choose <b>Export matches</b> to save the matching points as GeoJSON. Compare them with the original <a href="gis/places.geojson">Places layer</a>.</p>
+<p>The lab uses a QGIS feature request to find matching records and temporarily filters the layer to draw them. In QGIS Desktop, <b>Select by Expression</b> highlights matches alongside the other points. The <a href="gis/guide.html">field guide</a> explains how to repeat the exercise.</p>
+</details>
+<details><summary>How the project runs in the browser</summary>
+<p>WebAssembly threads require cross-origin isolation. The <a href="qgis/qgis-worker.js">exhibition module</a> uses <a href="https://github.com/qgis/qgis-js/tree/v4.4.0">qgis-js 4.4.0</a> to open the six layers of the <a href="gis/Beyond_the_Medal.qgs">QGIS project</a>.</p>
+<p>The points use WGS 84 (EPSG:4326), with longitude first. The four map views use Web Mercator (EPSG:3857). For this runtime we copied the PNG rasters to GeoTIFF and checked that every pixel value, coordinate system and affine transform matched. Only the in-memory project changes its raster paths.</p>
+<p>In Chrome 159, the embedded engine loaded all six layers and rendered the four views. WebKit 26 lacked the required JavaScript Promise Integration for WebAssembly. A visual check in QGIS Desktop is still pending.</p>
+<p class="small"><a href="qgis/README.txt">Runtime, licence and verification</a> · <a href="qgis/runtime/LICENSE">QGIS licence</a> · <a href="gis/QGIS_README.txt">Desktop setup</a> · <a href="metadata/index.html#M2">M2 · Coordinate systems</a> · <a href="gis/tiles.csv">Tile inventory</a></p>
+</details>
+</div></section>
+<section id="register"><div><span class="caps">Metadata</span><h2>Trace a claim to its source</h2></div><div>
+<p>The <a href="metadata/index.html">metadata register</a> covers 40 records. The <a href="index.html#gallery">collection</a> shows the 27 entries with an image. The other records document locations, methods and reference material.</p>
+<p>Try <a href="metadata/index.html#M3">M3</a>. Follow the source link to PDF p. 76 and check the title leaf on p. 9. Compare the <a href="metadata/files/M3-hyde-1851.jpg">local page image</a> with the map detail above. The record explains how we rendered the page and why we kept the two map views separate.</p>
+<p>Each item has an identifier and a JSON record. The register gives the creator or custodian, source location, rights, evidence limits and editorial choices. A SHA-256 checksum lets you verify a local image against the registered copy.</p>
+<p class="small"><a href="evidence.csv">All 40 records · CSV</a> · <a href="metadata/records/M3.json">Sample record · JSON</a> · <a href="index.html#sources">Browse the catalogue</a></p>
+</div></section>
+<section id="methods"><div><span class="caps">Closing film · 2:00</span><h2>How we made the game</h2></div><div>
+<p><a href="index.html#methods"><b>Watch with interactive sources</b></a> · <a href="media/cinema.mp4">Landscape MP4</a> · <a href="media/cinema-mobile.mp4">Portrait MP4</a> · <a href="media/cinema.vtt">Captions</a></p>
+<p>The documentary shows how the team built the exhibition. The labels on screen are examples. Your own label appears in the interactive afterword when you watch from your exhibition. Choose a scene below to start there. Times show elapsed whole seconds.</p>
+<details open><summary>Scene guide and methods</summary><ol class="sceneList">
+<li><a href="index.html#methods-0">0:00 &nbsp; Behind the label</a><p>Visitors select museum wording or write their own. Both routes ask them to compare two views and defend a claim within the limits of the evidence. The image credit and references travel with the label. The contemporary stamp marks the guided comparison only.</p><div><a href="index.html#source-I1">I1</a> · <a href="index.html#source-J1">J1</a> · <a href="index.html#source-S9">S9</a> · <a href="evidence.csv">All sources and edits</a> · <a href="metadata/index.html">Technical metadata</a></div></li>
+<li><a href="index.html#methods-1">0:06 &nbsp; Ask a historical question</a><p>The press account and the jury report use “best” differently. This disagreement prompted the word comparison. See Time Capsule, p. 54.</p><div><a href="index.html#source-J2">J2</a> · <a href="index.html#source-S3">S3</a></div></li>
+<li><a href="index.html#methods-2">0:14 &nbsp; Compare the decision rules</a><p>Read the left column on p. 232. The jury assessed eligibility for each machine. Pusey also gave his own view about Hussey. We added an underline to direct attention to the judging rule.</p><div><a href="index.html#source-S3">S3</a> · <a href="index.html#source-J2">J2</a></div></li>
+<li><a href="index.html#methods-3">0:23 &nbsp; Track provenance</a><p>Johnson’s letter of 29 July dates the visit to 24 July. The register identifies the author, publication, page, limits, rights and edits. It also gives a checksum for each local source image.</p><div><a href="index.html#source-J1">J1</a> · <a href="index.html#source-G3">G3</a> · <a href="evidence.csv">Evidence register · CSV</a> · <a href="metadata/index.html#J1">J1 metadata</a></div></li>
+<li><a href="index.html#methods-4">0:28 &nbsp; Separate the dates</a><p>The date under Hussey’s name belongs to his statement. The title leaf distinguishes the 1854 collection from the 1897 reprint. The timeline makes these layers of publication visible.</p><div><a href="index.html#source-D1">D1</a> · <a href="index.html#source-D2">D2</a> · <a href="index.html#source-S5">S5</a></div></li>
+<li><a href="index.html#methods-5">0:36 &nbsp; Describe the object</a><p>The catalogue describes a glass plate negative, YORYM S79, dated 1900–1912. The photograph cannot identify the 1851 crew. See Data, Metadata, Paradata for Heritage, pp. 3 and 24–25.</p><div><a href="index.html#source-S9">S9</a></div></li>
+<li><a href="index.html#methods-6">0:44 &nbsp; Explain an editorial choice</a><p>We hid people in the initial crop so that widening the frame would reveal how an editor directs attention. Lesson 3, p. 30 illustrates how to record such choices. See also Time Capsule, pp. 52–53.</p><div><a href="index.html#source-S9">S9</a> · <a href="metadata/index.html#S9">Crop decision</a></div></li>
+<li><a href="index.html#methods-7">0:52 &nbsp; Locate the landmark</a><p>We matched Johnson’s farm name to Historic England’s National Heritage List entry 1224973. That match locates Tiptree Hall. The precise cutting strip remains unknown.</p><div><a href="index.html#source-J1">J1</a> · <a href="index.html#source-S3">S3</a> · <a href="index.html#source-G3">G3</a> · <a href="gis/guide.html">Field guide</a></div></li>
+<li><a href="index.html#methods-8">1:00 &nbsp; Convert and document coordinates</a><p>We converted TL 89052 14776 to 589052 m east and 214776 m north in EPSG:27700. Python and pyproj gave the WGS 84 coordinates [0.740371, 51.799666], longitude first. See Metadata, 25 November 2026, slide 52.</p><div><a href="index.html#source-G3">G3</a> · <a href="index.html#source-M2">M2</a> · <a href="gis/places.geojson">Places · GeoJSON</a> · <a href="gis/QGIS_README.txt">QGIS project instructions</a> · <a href="https://pyproj4.github.io/pyproj/stable/api/transformer.html">pyproj · Transformer</a></div></li>
+<li><a href="index.html#methods-9">1:09 &nbsp; Select by period</a><p>We styled OpenFreeMap vector tiles in Python to make four modern maps. The 1851 expression returns three landmarks. The date excludes P4. U1 has no point to filter. In the lab, QGIS filters the point layer for display. See Lesson 4, pp. 4–6.</p><div><a href="index.html#source-M1">M1</a> · <a href="index.html#source-M2">M2</a> · <a href="index.html#source-G1">G1</a> · <a href="index.html#source-G4">G4</a> · <a href="index.html#source-G5">G5</a> · <a href="gis/guide.html">Field guide and project</a> · <a href="gis/tiles.csv">Map tile sources and checksums</a> · <a href="qgis/README.txt">Browser engine and licences</a> · <a href="index.html#qgis">Open QGIS lab</a> · <a href="leaflet/LICENSE">Leaflet licence</a> · <a href="metadata/index.html#M3">M3 · 1851 plan</a></div></li>
+<li><a href="index.html#methods-10">1:17 &nbsp; Retain a location gap</a><p>The correspondent mentions Pusey’s farm but gives no precise site. U1 preserves that account. U2 records the photograph’s unresolved location. Neither row has coordinates.</p><div><a href="index.html#source-J2">J2</a> · <a href="index.html#source-S3">S3</a> · <a href="gis/unlocated.csv">Unlocated records · CSV</a></div></li>
+<li><a href="index.html#methods-11">1:27 &nbsp; Design actions around evidence</a><p>The linked examples informed dragging, sorting, framing and returning to an earlier decision. See Time Capsule, p. 54 and Erik Champion’s lecture of 13 October 2026, pp. 53 and 56.</p><div><a href="index.html#source-D1">D1</a> · <a href="index.html#source-D2">D2</a> · <a href="index.html#source-S9">S9</a> · <a href="https://github.com/tom-james-watson/wikitrivia/blob/dcf2c721c0dcc39ffa90d78e71145382f94a6d4b/components/draggable-deck-card.tsx#L35-L59">Wikitrivia · draggable cards</a> · <a href="https://github.com/KDE/gcompris/blob/a725644c67e662a5588f26ac8e232b491d455e78/src/activities/categorization/categorization.js#L273-L291">GCompris · drop zones</a> · <a href="https://github.com/ncase/wbwwb/blob/7c68c7e44e66b5be95ebd07d22391de707090397/js/game/Camera.js#L117-L151">Nicky Case · camera feedback</a> · <a href="https://github.com/inkle/the-intercept/blob/2a816b56e61ce4bf02bec1c638074645bdd871e3/Assets/Ink/TheIntercept.ink#L1337">The Intercept · stored clue</a></div></li>
+<li><a href="index.html#methods-12">1:35 &nbsp; Build a present-day guide</a><p>Mira is fictional. ImageGen supplied her portrait. Rhubarb timed mouth positions to the Kokoro voice. We used Canvas to render the two film layouts and FFmpeg to encode them.</p><div><a href="index.html#source-A1">A1</a> · <a href="https://ffmpeg.org/">FFmpeg</a> · <a href="https://github.com/Brooooooklyn/canvas">Canvas renderer</a></div></li>
+<li><a href="index.html#methods-13">1:44 &nbsp; Test the implementation</a><p>The technical checks cover the browser controls and map layers. The embedded QGIS runtime rendered all four views in desktop Chrome. We still need visitor evidence to assess learning.</p><div><a href="index.html#source-M1">M1</a> · <a href="index.html#source-M2">M2</a> · <a href="https://playwright.dev/">Playwright</a> · <a href="gis/QGIS_README.txt">QGIS verification notes</a></div></li>
+<li><a href="index.html#methods-14">1:51 &nbsp; Return to the evidence</a><p>Compare the report with Hussey’s reply. Which account would you introduce first? The afterword reunites your reasoning, your chosen voice and your question about work. The caption dates S9 to 1900–1912, a different harvest.</p><div><a href="index.html#source-S3">S3</a> · <a href="index.html#source-J2">J2</a> · <a href="index.html#source-S5">S5</a> · <a href="index.html#source-S9">S9</a> · <a href="evidence.csv">Evidence register</a> · <a href="production.html#course">Course references and credits</a></div></li>
+</ol></details>
+</div></section>
+<section id="credits"><div><span class="caps">Production</span><h2>Images, voice and sound</h2></div><div>
+<p>Mira is an original fictional guide from the present day. The team used ImageGen for her portrait and desk. A shallow three-dimensional model animates her face during the film introduction and in the browser. <a href="index.html#source-A1">Production record A1</a> distinguishes these additions from historical material. The <a href="metadata/production.html">production register</a> links each output to its methods and file details.</p>
+<p><a href="https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md">Kokoro</a> generated the English narration using <code>bf_emma</code> at speed 0.96. <a href="https://github.com/DanielSWolf/rhubarb-lip-sync">Rhubarb Lip Sync</a> 1.14.0 supplied mouth timings for the guide. The original score uses <a href="https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e">VSCO 2 Community Edition samples</a> under CC0.</p>
+<p class="small">The field map uses <a href="leaflet/LICENSE">Leaflet 1.9.4</a>. The lab uses <a href="qgis/README.txt">QGIS Core through qgis-js</a>. The typefaces are <a href="media/LICENSE-gloock.txt">Gloock</a> and <a href="media/LICENSE-dm-sans.txt">DM Sans</a>. Each link opens the bundled licence.</p>
+<details><summary>Film timings and evidence</summary>
+<p>The opening runs for about 97 seconds. Choose between <a href="media/prologue.mp4">landscape</a> and <a href="media/prologue-mobile.mp4">portrait</a> versions. English captions appear in the picture. The <a href="media/prologue.vtt">caption file</a> gives exact cue times. The list below rounds each start to the nearest second.</p>
+<ul class="cue">
+<li><time datetime="PT0S">0:00</time><span>Your assignment · <a href="index.html#object-V5">Reaper design</a>, <a href="index.html#object-J2">the press claim</a> and <a href="index.html#object-I1">the exhibition interior</a>.</span></li>
+<li><time datetime="PT21S">0:21</time><span>Hyde Park and the hall · <a href="index.html#source-P0">Read &amp; Co.</a> and <a href="index.html#source-I1">Absolon and Telbin</a>.</span></li>
+<li><time datetime="PT35S">0:35</time><span>The machine · <a href="index.html#source-X5">Hussey reaper illustration</a>, reproduced later.</span></li>
+<li><time datetime="PT41S">0:41</time><span>Trials · <a href="index.html#source-J1">Johnson, p. 15</a> and <a href="index.html#source-S3">Pusey, p. 232</a>.</span></li>
+<li><time datetime="PT53S">0:53</time><span>Two readings · <a href="index.html#source-J2">the press, p. 16</a> and <a href="index.html#source-S3">the jury report</a>.</span></li>
+<li><time datetime="PT63S">1:03</time><span>Hussey’s account · <a href="index.html#source-D1">printed sign-off</a> and <a href="index.html#source-D2">title leaf</a>.</span></li>
+<li><time datetime="PT71S">1:11</time><span>Briefing · <a href="index.html#source-S8">Palace transept</a>, title leaf, <a href="index.html#source-M1">map</a>, press, report and <a href="index.html#source-S9">later harvest</a>.</span></li>
+</ul>
+<p>The <a href="#methods">closing film guide</a> lists its fifteen scenes with sources and methods.</p>
+</details>
+</div></section>
+<section><div><span class="caps">Design references</span><h2>Why these actions?</h2></div><div>
+<p>The <a href="https://museum.unesco.org/">UNESCO Virtual Museum of Stolen Cultural Objects</a> inspired the move from a gallery to a single <a href="https://museum.unesco.org/stolen-objects/VM-BG-24-007_Statue_of_the_goddess_AphroditeVenus_bathing/">object record</a>. Our room uses CSS perspective and static archival images. The room is a contemporary display. The historical hall appears in <a href="index.html#object-I1">the 1851 interior print</a>.</p>
+<p class="small"><a href="https://github.com/tom-james-watson/wikitrivia/blob/dcf2c721c0dcc39ffa90d78e71145382f94a6d4b/components/draggable-deck-card.tsx#L35-L59">Wikitrivia’s movable card</a> informed the timeline. <a href="https://github.com/KDE/gcompris/blob/a725644c67e662a5588f26ac8e232b491d455e78/src/activities/categorization/categorization.js#L273-L291">GCompris classification</a> informed matching dates to events. <a href="https://github.com/ncase/wbwwb/blob/7c68c7e44e66b5be95ebd07d22391de707090397/js/game/Camera.js#L117-L151">Nicky Case’s camera interaction</a> prompted the question of what a crop conceals. <a href="https://github.com/inkle/the-intercept/blob/2a816b56e61ce4bf02bec1c638074645bdd871e3/Assets/Ink/TheIntercept.ink#L1337">The Intercept</a> illustrates how an earlier choice returns. Here, the afterword recalls the voice you foregrounded and the question you would ask a worker.</p>
+<details id="course" open><summary>Course materials and exact locators</summary>
+<p class="small">The following citations identify the design references. Lecture files are not included.</p>
+<ul class="small">
+<li><i>Time Capsule</i>, lesson 2, pp. 47, 51–56 and 70. One historical question guides the selection of sources, audience and digital format.</li>
+<li><i>Data, Metadata, Paradata for Heritage</i>, lesson 3, pp. 3, 24–25 and 30. Describe the object and record the decisions behind a reconstruction.</li>
+<li>Erik Champion, <i>From Digital Games to Community Heritage Experiences</i>, 13 October 2026, pp. 53, 56, 58 and 62. Connect collections to actions, feedback and visitor testing.</li>
+<li><i>Overview accessible digital tools</i>, lesson 4, pp. 4–6, introduces QGIS. <i>Whose Heritage?</i>, lesson 7, pp. 14–15 and 42, links maps to dated archival records.</li>
+<li><i>Artificial intelligence in the context of Digital Heritage</i>, lesson 5, pp. 39–42. The museum example connects collection browsing to close examination of one object.</li>
+<li><i>Metadata, standards, Linked Data and CIDOC-CRM</i>, 25 November 2026, slide 52. Record each spatial reference system, source, method and uncertainty.</li>
+</ul>
+</details>
+</div></section>
+</main>
+<footer class="foot"><a href="index.html">Play the demo</a><a href="index.html#source-S3">Read the jury report</a><a href="index.html#qgis">Open QGIS practice</a></footer>
+</body></html>

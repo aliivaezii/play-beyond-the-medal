@@ -1,0 +1,54 @@
+{
+  "id": "L2",
+  "group": "Maps, methods and production",
+  "title": "Interactive exhibition precedents",
+  "creator_or_custodian": "UNESCO and course examples",
+  "locator": "Champion, 13 October, p. 19. Lesson 5, pp. 39–42.",
+  "what_it_supports": "The guided route and independent collection draw on Dive into Heritage and the Virtual Museum of Stolen Cultural Objects.",
+  "limit": "The virtual room is a modern display. It does not reconstruct the Crystal Palace floor plan.",
+  "use_and_edits": "Course and design rationale. See learning.html for page locators.",
+  "rights": "Independent classroom design. No UNESCO assets or affiliation.",
+  "source": "https://whc.unesco.org/en/dive-into-heritage/",
+  "related_records": "Virtual Museum https://museum.unesco.org/ | Course example https://museum.unesco.org/stolen-objects/VM-BG-24-007_Statue_of_the_goddess_AphroditeVenus_bathing/ | Reconstruction decisions https://museum.unesco.org/legals/883873d6-1961-4b83-8801-d5447ea032b2/ | Teaching guide learning.html",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "Course examples from 2026. Individual website publication dates unknown from the teaching materials.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "UNESCO published the examples. The lecturers introduced them in class.",
+  "place": "No geographic feature. This record describes a teaching or production method.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "We adapted guided and independent viewing to this collection. The contemporary room presents flat images and explicitly records gaps.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "L1 L3",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/L2.json",
+  "register_page": "metadata/index.html#L2",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Virtual Museum",
+      "url": "https://museum.unesco.org/"
+    },
+    {
+      "label": "Course example",
+      "url": "https://museum.unesco.org/stolen-objects/VM-BG-24-007_Statue_of_the_goddess_AphroditeVenus_bathing/"
+    },
+    {
+      "label": "Reconstruction decisions",
+      "url": "https://museum.unesco.org/legals/883873d6-1961-4b83-8801-d5447ea032b2/"
+    },
+    {
+      "label": "Teaching guide",
+      "url": "learning.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

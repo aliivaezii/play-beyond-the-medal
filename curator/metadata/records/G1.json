@@ -1,0 +1,46 @@
+{
+  "id": "G1",
+  "group": "Places and coordinates",
+  "title": "The original Crystal Palace",
+  "creator_or_custodian": "The Royal Parks",
+  "locator": "The Great Exhibition Augmented Reality Experience, introduction and The Legacy.",
+  "what_it_supports": "The Great Exhibition occupied the south side of Hyde Park in 1851. Plaques mark the site.",
+  "limit": "The later site at Sydenham would put this exhibition in the wrong place.",
+  "use_and_edits": "P1 historical identification.",
+  "rights": "Linked for context. No park imagery copied.",
+  "source": "https://www.royalparks.org.uk/visit/parks/hyde-park/things-to-do/great-exhibition-augmented-reality-experience",
+  "related_records": "Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "Exhibition held in 1851. Publication date unknown. The cited web record supplies no date in our source notes.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Institutional publisher.",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "We identified the original London site from the park history and assigned the plaque reference from G2. Use reported plaque position TQ 2730 7975. Photograph dated 27 April 2012.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "G2 V4 I1 P0",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/G1.json",
+  "register_page": "metadata/index.html#G1",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

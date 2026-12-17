@@ -1,0 +1,39 @@
+{
+  "id": "M2-RUNTIME-QGIS-JS-DATA",
+  "group": "Type and supporting software",
+  "title": "qgis-js · Engine data files",
+  "description": "Component of the packaged browser map engine. Keep the directory layout intact.",
+  "creator_roles": "QGIS and qgis-js contributors · engine, browser bindings and distribution. The bundled notices identify dependencies.",
+  "object_date": "Original release date unknown from the supplied package. Included in the 2026-12-17 edition.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "M2",
+  "sources": "https://github.com/qgis/qgis-js/tree/26a16cd73ad8e8118c3a2242316c22b284d7dd9a | qgis/README.txt | https://registry.npmjs.org/qgis-js/-/qgis-js-4.4.0.tgz",
+  "paradata": "The team bundled qgis-js 4.4.0 from npm. Its README lists dependencies. The exhibition engine requires WebAssembly threads and JSPI. Unsupported browsers use a separate JavaScript preview.",
+  "rights": "GPL-2.0-or-later for qgis-js. See the upstream licence, dependency credits and build instructions.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "Binary package data",
+  "size_bytes": 15001446,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Revision 3 · 2026-12-17 · qgis-js 4.4.0",
+  "runtime_file": "qgis/runtime/dist/assets/wasm/qgis-js.data",
+  "download_filename": "M2-RUNTIME-QGIS-JS-DATA-qgis-js.data",
+  "sha256": "1541c081da976023624cce2022e60bce32f134856efed0b00c31db575b391792",
+  "record_file": "metadata/outputs/M2-RUNTIME-QGIS-JS-DATA.json",
+  "register_page": "metadata/production.html#M2-RUNTIME-QGIS-JS-DATA",
+  "source_records": [
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

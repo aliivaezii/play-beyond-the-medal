@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "name": "places",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "P1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.16732,
+          51.50236
+        ]
+      },
+      "properties": {
+        "id": "P1",
+        "title": "Crystal Palace",
+        "role": "exhibition",
+        "period": "1851",
+        "view": "london",
+        "precision": "South-east corner plaque, 10 m grid reference",
+        "source_url": "https://www.geograph.org.uk/photo/2920156",
+        "evidence": "G1 + G2 · Royal Parks and D. Hawgood, Geograph 2920156, Subject Location",
+        "method": "Use reported plaque position TQ 2730 7975. Photograph dated 27 April 2012.",
+        "limit": "Marks a corner of the original Hyde Park building. No exhibit position follows from this point.",
+        "rights": "David Hawgood, Geograph Britain and Ireland, CC BY-SA 2.0. Plaque location from record 2920156. See V4 for the photograph.",
+        "recorded": "2026-12-17",
+        "format": "GeoJSON Point, WGS 84, longitude then latitude",
+        "editor": "Beyond the Medal • English prototype"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "P2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.740371,
+          51.799666
+        ]
+      },
+      "properties": {
+        "id": "P2",
+        "title": "Tiptree Hall",
+        "role": "first_trial",
+        "period": "1851",
+        "view": "essex",
+        "precision": "Listed hall, farm landmark",
+        "source_url": "https://historicengland.org.uk/listing/the-list/list-entry/1224973",
+        "evidence": "G3 + J1 + S3 · List 1224973, Johnson p. 15, Pusey p. 232",
+        "method": "Convert TL 89052 14776 from EPSG:27700. Johnson dates the visit to 24 July 1851.",
+        "limit": "The first trial took place on the farm. Its exact cutting strip remains unknown.",
+        "rights": "Historic England, OGL v3.0. Grid only.",
+        "recorded": "2026-12-17",
+        "format": "GeoJSON Point, WGS 84, longitude then latitude",
+        "editor": "Beyond the Medal • English prototype"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "P3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.609323,
+          51.445091
+        ]
+      },
+      "properties": {
+        "id": "P3",
+        "title": "Windsor Great Park",
+        "role": "demonstration",
+        "period": "1851",
+        "view": "windsor",
+        "precision": "George III statue, nearby landmark",
+        "source_url": "https://historicengland.org.uk/listing/the-list/list-entry/1323671",
+        "evidence": "G4 + W1 + W2 · List 1323671, London Daily News reprint p. 65 and Grey p. 66",
+        "method": "Convert SU 96744 72706 from EPSG:27700. Grey wrote on 13 November 1851.",
+        "limit": "The report places the demonstration behind the statue. Grey’s letter date is distinct from the event date.",
+        "rights": "Historic England, OGL v3.0. Grid only.",
+        "recorded": "2026-12-17",
+        "format": "GeoJSON Point, WGS 84, longitude then latitude",
+        "editor": "Beyond the Medal • English prototype"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "P4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1776083,
+          51.4986669
+        ]
+      },
+      "properties": {
+        "id": "P4",
+        "title": "Royal Commission Archive",
+        "role": "archive",
+        "period": "today",
+        "view": "london",
+        "precision": "Sherfield Building, contact address",
+        "source_url": "https://www.openstreetmap.org/way/110085221",
+        "evidence": "G5 + G6 + G7 · Commission contact, Royal Collection Trust, OpenStreetMap way 110085221",
+        "method": "Match the Commission address at Imperial College London to the building via Nominatim.",
+        "limit": "Modern contact for the archive. The jury report scan comes from the Smithsonian copy.",
+        "rights": "© OpenStreetMap contributors, ODbL 1.0.",
+        "recorded": "2026-12-17",
+        "format": "GeoJSON Point, WGS 84, longitude then latitude",
+        "editor": "Beyond the Medal • English prototype"
+      }
+    }
+  ]
+}

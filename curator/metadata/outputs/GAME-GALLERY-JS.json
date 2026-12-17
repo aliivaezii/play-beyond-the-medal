@@ -1,0 +1,48 @@
+{
+  "id": "GAME-GALLERY-JS",
+  "group": "Exhibition and teaching",
+  "title": "Collection and notebook",
+  "description": "A component of the English digital exhibition.",
+  "creator_roles": "Beyond the Medal exhibition team · concept, editing and implementation. Individual roles unknown in the release credits.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 L1",
+  "sources": "index.html | production.html | learning.html",
+  "paradata": "JavaScript links objects with their records and prepares a local text export.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "JavaScript",
+  "size_bytes": 22835,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "gallery.js",
+  "download_filename": "GAME-GALLERY-JS-gallery.js",
+  "sha256": "688275f8d458fd3c6c8c2d622b5137a72feab1163136705ebbfb380f29bd9e84",
+  "record_file": "metadata/outputs/GAME-GALLERY-JS.json",
+  "register_page": "metadata/production.html#GAME-GALLERY-JS",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "L1",
+      "title": "The course and the five lessons",
+      "url": "learning.html",
+      "credit": "Digital Heritage · 2026 course materials",
+      "locator": "L2 Time Capsule, pp. 46, 51–56 and 70. L3 Data, Metadata, Paradata, pp. 24 and 30. L4, pp. 4–6. Metadata, 25 November, slide 52.",
+      "rights": "Lecture sources cited by page. No slides reproduced.",
+      "metadata": "metadata/records/L1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

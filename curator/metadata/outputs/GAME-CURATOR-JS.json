@@ -1,0 +1,84 @@
+{
+  "id": "GAME-CURATOR-JS",
+  "group": "Exhibition and teaching",
+  "title": "Curatorial choices",
+  "description": "A component of the English digital exhibition.",
+  "creator_roles": "Beyond the Medal exhibition team · concept, editing and implementation. Individual roles unknown in the release credits.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 J1 J2 S3 G3 S9",
+  "sources": "index.html | production.html | learning.html",
+  "paradata": "JavaScript connects each finding to the gallery and handles written labels.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "JavaScript",
+  "size_bytes": 31454,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "curator.js",
+  "download_filename": "GAME-CURATOR-JS-curator.js",
+  "sha256": "e6aa3acd111c7503402ff5b0ecc097968b11587c34b7aedade1d7b49eb7d48df",
+  "record_file": "metadata/outputs/GAME-CURATOR-JS.json",
+  "register_page": "metadata/production.html#GAME-CURATOR-JS",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "J1",
+      "title": "A juror visits Mechi’s farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+      "credit": "B. P. Johnson, letter of 29 July 1851, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 15, first paragraph of the letter. PDF p. 21.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J1.json"
+    },
+    {
+      "id": "J2",
+      "title": "A correspondent ranks the machines",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+      "credit": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 16, section introduced by the 21 August date, final paragraph above India Rubber Fabrics. PDF p. 22.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J2.json"
+    },
+    {
+      "id": "S3",
+      "title": "How the jury judged the reapers",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+      "credit": "Philip Pusey, Reports by the Juries (1852)",
+      "locator": "Class IX, p. 232, left column, from the first trial through the crop advice. Author on p. 225.",
+      "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+      "metadata": "metadata/records/S3.json"
+    },
+    {
+      "id": "G3",
+      "title": "Tiptree Hall",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1224973",
+      "credit": "Historic England, National Heritage List for England",
+      "locator": "List entry 1224973, Location and Details. National Grid reference TL 89052 14776.",
+      "rights": "Contains public sector information licensed under the Open Government Licence v3.0. No map tiles copied.",
+      "metadata": "metadata/records/G3.json"
+    },
+    {
+      "id": "S9",
+      "title": "Following the reaper",
+      "url": "https://commons.wikimedia.org/wiki/File:Following_the_reaper_YORYM-S79.jpg",
+      "credit": "Sydney Harold Smith or collaborators, 1900–1912",
+      "locator": "Yorkshire Museum, YORYM S79. York Museums Trust contribution, Description, Date, Accession number and Permission.",
+      "rights": "York Museums Trust · Public Domain Mark 1.0",
+      "metadata": "metadata/records/S9.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

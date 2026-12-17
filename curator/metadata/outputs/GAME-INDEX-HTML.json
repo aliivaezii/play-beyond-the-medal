@@ -1,0 +1,66 @@
+{
+  "id": "GAME-INDEX-HTML",
+  "group": "Exhibition and teaching",
+  "title": "Beyond the Medal · exhibition",
+  "description": "A museum investigation of two reapers and the 1851 Great Exhibition.",
+  "creator_roles": "Beyond the Medal exhibition team · concept, editing and implementation. Individual roles unknown in the release credits.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 L1 P0 S7",
+  "sources": "README.txt | production.html | learning.html | game.js | coi.js | media/palace-screen.webp",
+  "paradata": "The entry page loads the exhibition scripts, controls and styles. The opening uses a WebP copy of P0. The social preview points to S7.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "HTML",
+  "size_bytes": 5121,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "index.html",
+  "download_filename": "GAME-INDEX-HTML-index.html",
+  "sha256": "00347e5cd038578344e6c90793cb283fbdb1f7ad7f2f685662a63de4379c6850",
+  "record_file": "metadata/outputs/GAME-INDEX-HTML.json",
+  "register_page": "metadata/production.html#GAME-INDEX-HTML",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "L1",
+      "title": "The course and the five lessons",
+      "url": "learning.html",
+      "credit": "Digital Heritage · 2026 course materials",
+      "locator": "L2 Time Capsule, pp. 46, 51–56 and 70. L3 Data, Metadata, Paradata, pp. 24 and 30. L4, pp. 4–6. Metadata, 25 November, slide 52.",
+      "rights": "Lecture sources cited by page. No slides reproduced.",
+      "metadata": "metadata/records/L1.json"
+    },
+    {
+      "id": "P0",
+      "title": "The Crystal Palace in Hyde Park for Grand International Exhibition of 1851",
+      "url": "https://commons.wikimedia.org/?curid=48718934",
+      "credit": "Read & Co., London, 1851",
+      "locator": "View from the Knightsbridge Road. Commons file 48718934, description and caption below the image.",
+      "rights": "Public Domain Mark 1.0",
+      "metadata": "metadata/records/P0.json"
+    },
+    {
+      "id": "S7",
+      "title": "View of North-West Corner of Building",
+      "url": "https://commons.wikimedia.org/wiki/File:Great_Exhibition,_NW_corner_of_building,_HF_Talbot,_1851.jpg",
+      "credit": "1851 photograph, reproduced in the 1852 jury reports",
+      "locator": "Mounted print, caption below image. Royal Collection Trust, RCIN 2800047, description and inscription.",
+      "rights": "Wikimedia Commons via Bonhams · Public domain in the US",
+      "metadata": "metadata/records/S7.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

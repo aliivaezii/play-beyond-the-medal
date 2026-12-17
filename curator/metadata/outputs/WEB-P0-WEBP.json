@@ -1,0 +1,39 @@
+{
+  "id": "WEB-P0-WEBP",
+  "group": "Exhibition and teaching",
+  "title": "Hyde Park · opening screen",
+  "description": "Access copy of the Read & Co. view of the Crystal Palace.",
+  "creator_roles": "Read & Co., London, 1851 · original view. Beyond the Medal exhibition team · web copy.",
+  "object_date": "1851 · original print. 2026-12-17 · public edition.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "P0",
+  "sources": "media/palace.jpg | index.html | style.css",
+  "paradata": "Scaled the image to 2,048 pixels wide and encoded it as WebP for the first screen. The source record retains the full JPEG.",
+  "rights": "Public Domain Mark 1.0",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 892742,
+  "resolution": "2048 × 1357 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "media/palace-screen.webp",
+  "download_filename": "WEB-P0-WEBP-palace-screen.webp",
+  "sha256": "6676f869ff2053b078f883008d49e5b9e9df2566dae1a3ce874a7956ae8b1ea7",
+  "record_file": "metadata/outputs/WEB-P0-WEBP.json",
+  "register_page": "metadata/production.html#WEB-P0-WEBP",
+  "source_records": [
+    {
+      "id": "P0",
+      "title": "The Crystal Palace in Hyde Park for Grand International Exhibition of 1851",
+      "url": "https://commons.wikimedia.org/?curid=48718934",
+      "credit": "Read & Co., London, 1851",
+      "locator": "View from the Knightsbridge Road. Commons file 48718934, description and caption below the image.",
+      "rights": "Public Domain Mark 1.0",
+      "metadata": "metadata/records/P0.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

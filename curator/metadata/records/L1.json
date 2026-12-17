@@ -1,0 +1,46 @@
+{
+  "id": "L1",
+  "group": "Maps, methods and production",
+  "title": "The course and the five lessons",
+  "creator_or_custodian": "Digital Heritage · 2026 course materials",
+  "locator": "L2 Time Capsule, pp. 46, 51–56 and 70. L3 Data, Metadata, Paradata, pp. 24 and 30. L4, pp. 4–6. Metadata, 25 November, slide 52.",
+  "what_it_supports": "The five short films connect the actions to provenance, spatial precision, source criticism, framing and interpretation.",
+  "limit": "The learning checks give feedback during play. They do not measure lasting learning.",
+  "use_and_edits": "Course and design rationale. See learning.html for page locators.",
+  "rights": "Lecture sources cited by page. No slides reproduced.",
+  "source": "learning.html",
+  "related_records": "Visitor guide learning.html | QGIS practice gis/guide.html",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "2026 course. Minimum metadata lecture given 2026-11-25.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Course lecturers supplied the teaching material. The exhibition team designed the activities.",
+  "place": "No geographic feature. This record describes a teaching or production method.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "We associated each question with a source and an activity. The metadata register follows the minimum fields on slide 52. Class files remain with the course.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "S3 J2 D1 S9 M2",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/L1.json",
+  "register_page": "metadata/index.html#L1",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Visitor guide",
+      "url": "learning.html"
+    },
+    {
+      "label": "QGIS practice",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

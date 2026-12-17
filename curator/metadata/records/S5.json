@@ -1,0 +1,54 @@
+{
+  "id": "S5",
+  "group": "Printed evidence",
+  "title": "Hussey’s account",
+  "creator_or_custodian": "Obed Hussey in A Brief Narrative, 1854 collection, reprinted in 1897",
+  "locator": "Printed p. 48, opening and final paragraphs. Scan n55.",
+  "what_it_supports": "Hussey says unfamiliar operators adjusted the machine poorly. He also says he was outside England at the time.",
+  "limit": "The inventor defends his own design. His explanation cannot establish the cause by itself.",
+  "use_and_edits": "Archive. The first page supplies the heading above the signature. The full page opens from the source record.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "source": "https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up",
+  "related_records": "Library record https://www.loc.gov/item/45052393/ | Book, p. 48 https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=56 | Activity implementation plays.js | Curatorial decisions curator.js",
+  "local_image": "media/hussey_statement_p48.png",
+  "sha256_local_image": "b4561f1a3c73941af38a0a9e02fb20d0476ccc402343db34676756a3c0b6a565",
+  "object_date": "Account dated 1852-01-01. Collection issued in 1854 and reprinted in 1897.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Inventor and author of the account.",
+  "place": "Baltimore, United States, as given on the closing page D1. No point assigned.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "The archive pairs the opening on p. 48 with the date on p. 49. The first paragraph supplies the exact words “My machine was very improperly adjusted” and the statement of absence. We ask whose account of work the page leaves out.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "PNG",
+  "size_bytes": 2120633,
+  "resolution": "1196 × 1920 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "D1 D2 S3 H2",
+  "id_copy": "metadata/files/S5-hussey_statement_p48.png",
+  "record_file": "metadata/records/S5.json",
+  "register_page": "metadata/index.html#S5",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Library record",
+      "url": "https://www.loc.gov/item/45052393/"
+    },
+    {
+      "label": "Book, p. 48",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=56"
+    },
+    {
+      "label": "Activity implementation",
+      "url": "plays.js"
+    },
+    {
+      "label": "Curatorial decisions",
+      "url": "curator.js"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

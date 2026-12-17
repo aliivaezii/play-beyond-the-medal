@@ -1,0 +1,485 @@
+<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
+<qgis version="3.44.0-Solothurn" projectname="Beyond the Medal | Places of evidence">
+  <homePath path="" />
+  <title>Beyond the Medal | Places of evidence</title>
+  <transaction mode="Disabled" />
+  <projectFlags set="" />
+  <projectCrs>
+    <spatialrefsys nativeFormat="Wkt">
+      <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+      <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+      <srsid>3857</srsid>
+      <srid>3857</srid>
+      <authid>EPSG:3857</authid>
+      <description>WGS 84 / Pseudo-Mercator</description>
+      <projectionacronym>merc</projectionacronym>
+      <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+      <geographicflag>false</geographicflag>
+    </spatialrefsys>
+  </projectCrs>
+  <layer-tree-group expanded="1" checked="Qt::Checked">
+    <layer-tree-layer id="places_58939b2d_a46e_5491_874d_2ded46407a2e" name="Places | Identify a point for its sources" providerKey="ogr" source="./places.geojson" checked="Qt::Checked" expanded="1" />
+    <layer-tree-layer id="unlocated_db973f79_f869_50bf_957e_77afe441c343" name="Unlocated records | Open attribute table" providerKey="ogr" source="./unlocated.csv" checked="Qt::Checked" expanded="0" />
+    <layer-tree-layer id="london_d37e6772_f964_5e53_b55c_9344bb4db8ec" name="London | Palace and archive" providerKey="gdal" source="./london.png" checked="Qt::Unchecked" expanded="0" />
+    <layer-tree-layer id="essex_c480251b_266c_56c6_a7ad_90d9fc9f726d" name="Essex | Tiptree Hall" providerKey="gdal" source="./essex.png" checked="Qt::Unchecked" expanded="0" />
+    <layer-tree-layer id="windsor_c3d135ff_eed1_564a_a818_7e645ab03609" name="Windsor | George III statue" providerKey="gdal" source="./windsor.png" checked="Qt::Unchecked" expanded="0" />
+    <layer-tree-layer id="region_dace3427_4a69_54ba_aa9f_f424bf404716" name="Regional overview | Southern England" providerKey="gdal" source="./region.png" checked="Qt::Checked" expanded="0" />
+    <custom-order enabled="0" />
+  </layer-tree-group>
+  <mapcanvas name="theMapCanvas" annotationsVisible="1">
+    <units>meters</units>
+    <extent>
+      <xmin>-87942.3977266883</xmin>
+      <ymin>6670794.423257212</ymin>
+      <xmax>103527.12643774191</xmax>
+      <ymax>6793334.91872245</ymax>
+    </extent>
+    <rotation>0</rotation>
+    <destinationsrs>
+      <spatialrefsys nativeFormat="Wkt">
+        <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+        <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+        <srsid>3857</srsid>
+        <srid>3857</srid>
+        <authid>EPSG:3857</authid>
+        <description>WGS 84 / Pseudo-Mercator</description>
+        <projectionacronym>merc</projectionacronym>
+        <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+        <geographicflag>false</geographicflag>
+      </spatialrefsys>
+    </destinationsrs>
+    <rendermaptile>0</rendermaptile>
+  </mapcanvas>
+  <projectlayers>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshEnabled="0" styleCategories="AllStyleCategories" readOnly="1" minScale="1e+08" maxScale="0" geometry="Point" wkbType="Point" labelsEnabled="1">
+      <extent>
+        <xmin>-0.609323</xmin>
+        <ymin>51.445091</ymin>
+        <xmax>0.740371</xmax>
+        <ymax>51.799666</ymax>
+      </extent>
+      <id>places_58939b2d_a46e_5491_874d_2ded46407a2e</id>
+      <datasource>./places.geojson</datasource>
+      <layername>Places | Identify a point for its sources</layername>
+      <shortname>places</shortname>
+      <attribution>Contains public sector information licensed under the Open Government Licence v3.0 from Historic England. Plaque location from David Hawgood, Geograph Britain and Ireland, CC BY-SA 2.0. Archive building © OpenStreetMap contributors, ODbL 1.0.</attribution>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt>GEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],CS[ellipsoidal,2],AXIS["geodetic latitude (Lat)",north,ORDER[1],ANGLEUNIT["degree",0.0174532925199433]],AXIS["geodetic longitude (Lon)",east,ORDER[2],ANGLEUNIT["degree",0.0174532925199433]],USAGE[SCOPE["Horizontal component of 3D system."],AREA["World."],BBOX[-90,-180,90,180]],ID["EPSG",4326]]</wkt>
+          <proj4>+proj=longlat +datum=WGS84 +no_defs</proj4>
+          <srsid>3452</srsid>
+          <srid>4326</srid>
+          <authid>EPSG:4326</authid>
+          <description>WGS 84</description>
+          <projectionacronym>longlat</projectionacronym>
+          <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+          <geographicflag>true</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">ogr</provider>
+      <resourceMetadata>
+        <identifier>BTM-2026-PLACES</identifier>
+        <language>eng</language>
+        <type>dataset</type>
+        <title>Places | Identify a point for its sources</title>
+        <abstract>Landmarks associated with three 1851 events and a modern archive contact. Read each record’s evidence, method, precision and limit before interpreting a point. Contains public sector information licensed under the Open Government Licence v3.0 from Historic England. Plaque location from David Hawgood, Geograph Britain and Ireland, CC BY-SA 2.0. Archive building © OpenStreetMap contributors, ODbL 1.0.</abstract>
+        <links>
+          <link name="OpenFreeMap" url="https://openfreemap.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenMapTiles" url="https://openmaptiles.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenStreetMap copyright" url="https://www.openstreetmap.org/copyright" type="WWW:LINK" format="text/html" />
+          <link name="Historic England | OS data licence" url="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" type="WWW:LINK" format="text/html" />
+          <link name="David Hawgood | Geograph 2920156" url="https://www.geograph.org.uk/photo/2920156" type="WWW:LINK" format="text/html" />
+          <link name="Creative Commons Attribution-ShareAlike 2.0" url="https://creativecommons.org/licenses/by-sa/2.0/" type="WWW:LINK" format="text/html" />
+        </links>
+        <rights>Contains public sector information licensed under the Open Government Licence v3.0 from Historic England. Plaque location from David Hawgood, Geograph Britain and Ireland, CC BY-SA 2.0. Archive building © OpenStreetMap contributors, ODbL 1.0.</rights>
+      </resourceMetadata>
+      <renderer-v2 type="categorizedSymbol" attr="period" symbollevels="0" enableorderby="0" forceraster="0" referencescale="-1">
+        <categories>
+          <category value="1851" symbol="0" label="1851 | Event landmark" render="true" type="string" uuid="{f93d43d9-cea7-5edd-ba26-119c9fcbe231}" />
+          <category value="today" symbol="1" label="Today | Archive contact" render="true" type="string" uuid="{bb21126d-45a7-553e-a349-8e46b80f76d6}" />
+        </categories>
+        <symbols>
+          <symbol type="marker" name="0" alpha="1" clip_to_extent="1" force_rhr="0" is_animated="0" frame_rate="10">
+            <layer class="SimpleMarker" enabled="1" locked="0" pass="0" id="{810c7799-11c2-5d3a-ab73-6f291b0dee50}">
+              <Option type="Map">
+                <Option name="name" value="circle" type="QString" />
+                <Option name="color" value="172,53,34,255" type="QString" />
+                <Option name="angle" value="0" type="QString" />
+                <Option name="scale_method" value="diameter" type="QString" />
+                <Option name="size" value="4.3" type="QString" />
+                <Option name="size_unit" value="MM" type="QString" />
+                <Option name="offset" value="0,0" type="QString" />
+                <Option name="offset_unit" value="MM" type="QString" />
+                <Option name="outline_color" value="255,253,241,255" type="QString" />
+                <Option name="outline_width" value="0.52" type="QString" />
+                <Option name="outline_width_unit" value="MM" type="QString" />
+                <Option name="outline_style" value="solid" type="QString" />
+                <Option name="horizontal_anchor_point" value="1" type="QString" />
+                <Option name="vertical_anchor_point" value="1" type="QString" />
+                <Option name="joinstyle" value="bevel" type="QString" />
+                <Option name="cap_style" value="square" type="QString" />
+              </Option>
+            </layer>
+          </symbol>
+          <symbol type="marker" name="1" alpha="1" clip_to_extent="1" force_rhr="0" is_animated="0" frame_rate="10">
+            <layer class="SimpleMarker" enabled="1" locked="0" pass="0" id="{d77ee311-2ffe-5c5f-af63-a513abca777e}">
+              <Option type="Map">
+                <Option name="name" value="square" type="QString" />
+                <Option name="color" value="12,93,76,255" type="QString" />
+                <Option name="angle" value="0" type="QString" />
+                <Option name="scale_method" value="diameter" type="QString" />
+                <Option name="size" value="4.3" type="QString" />
+                <Option name="size_unit" value="MM" type="QString" />
+                <Option name="offset" value="0,0" type="QString" />
+                <Option name="offset_unit" value="MM" type="QString" />
+                <Option name="outline_color" value="255,253,241,255" type="QString" />
+                <Option name="outline_width" value="0.52" type="QString" />
+                <Option name="outline_width_unit" value="MM" type="QString" />
+                <Option name="outline_style" value="solid" type="QString" />
+                <Option name="horizontal_anchor_point" value="1" type="QString" />
+                <Option name="vertical_anchor_point" value="1" type="QString" />
+                <Option name="joinstyle" value="bevel" type="QString" />
+                <Option name="cap_style" value="square" type="QString" />
+              </Option>
+            </layer>
+          </symbol>
+        </symbols>
+        <rotation />
+        <sizescale />
+      </renderer-v2>
+      <labeling type="simple">
+        <settings>
+          <text-style fieldName="title" isExpression="0" fontFamily="Arial" fontSize="10" fontSizeUnit="Point" fontWeight="75" namedStyle="Bold" textColor="39,45,43,255" textOpacity="1">
+            <text-buffer bufferDraw="1" bufferSize="1.1" bufferSizeUnits="MM" bufferColor="255,253,241,255" bufferOpacity="0.96" bufferNoFill="1" bufferJoinStyle="128" />
+          </text-style>
+          <text-format multilineAlign="3" wrapChar="" autoWrapLength="20" useMaxLineLengthForAutoWrap="1" />
+          <placement placement="0" dist="3.3" distUnits="MM" priority="8" quadOffset="4" />
+          <rendering drawLabels="1" displayAll="0" scaleVisibility="0" obstacle="1" obstacleFactor="1" />
+        </settings>
+      </labeling>
+      <blendMode>0</blendMode>
+      <featureBlendMode>0</featureBlendMode>
+      <layerOpacity>1</layerOpacity>
+      <mapTip enabled="1">&lt;b&gt;[% "title" %]&lt;/b&gt;&lt;br&gt;[% "precision" %]&lt;br&gt;[% "limit" %]&lt;br&gt;[% "evidence" %]</mapTip>
+      <previewExpression>"title"</previewExpression>
+    </maplayer>
+    <maplayer type="vector" hasScaleBasedVisibilityFlag="0" autoRefreshEnabled="0" styleCategories="AllStyleCategories" readOnly="1" minScale="1e+08" maxScale="0" geometry="No geometry" wkbType="NoGeometry" labelsEnabled="0">
+      <id>unlocated_db973f79_f869_50bf_957e_77afe441c343</id>
+      <datasource>./unlocated.csv</datasource>
+      <layername>Unlocated records | Open attribute table</layername>
+      <shortname>unlocated</shortname>
+      <provider encoding="UTF-8">ogr</provider>
+      <resourceMetadata>
+        <identifier>BTM-2026-UNLOCATED</identifier>
+        <language>eng</language>
+        <type>dataset</type>
+        <title>Unlocated records | Open attribute table</title>
+        <abstract>The second trial and a later harvest photograph lack sufficiently precise coordinates. Read the reason and evidence fields.</abstract>
+        <links />
+      </resourceMetadata>
+      <previewExpression>"record"</previewExpression>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshEnabled="0" styleCategories="AllStyleCategories" readOnly="1" minScale="1e+08" maxScale="0">
+      <extent>
+        <xmin>-21039.38375992639</xmin>
+        <ymin>6709142.044979445</ymin>
+        <xmax>-17254.521072956988</xmax>
+        <ymax>6711564.357099106</ymax>
+      </extent>
+      <id>london_d37e6772_f964_5e53_b55c_9344bb4db8ec</id>
+      <datasource>./london.png</datasource>
+      <layername>London | Palace and archive</layername>
+      <shortname>london</shortname>
+      <attribution href="https://www.openstreetmap.org/copyright">OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</attribution>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+          <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+          <srsid>3857</srsid>
+          <srid>3857</srid>
+          <authid>EPSG:3857</authid>
+          <description>WGS 84 / Pseudo-Mercator</description>
+          <projectionacronym>merc</projectionacronym>
+          <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">gdal</provider>
+      <resourceMetadata>
+        <identifier>BTM-2026-LONDON</identifier>
+        <language>eng</language>
+        <type>dataset</type>
+        <title>London | Palace and archive</title>
+        <abstract>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt. See tiles.csv for tile URLs and checksums.</abstract>
+        <links>
+          <link name="OpenFreeMap" url="https://openfreemap.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenMapTiles" url="https://openmaptiles.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenStreetMap copyright" url="https://www.openstreetmap.org/copyright" type="WWW:LINK" format="text/html" />
+        </links>
+        <rights>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</rights>
+      </resourceMetadata>
+      <pipe>
+        <rasterrenderer type="multibandcolor" redBand="1" greenBand="2" blueBand="3" alphaBand="-1" opacity="1" nodataColor="">
+          <rasterTransparency />
+          <redContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </redContrastEnhancement>
+          <greenContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </greenContrastEnhancement>
+          <blueContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </blueContrastEnhancement>
+        </rasterrenderer>
+        <brightnesscontrast brightness="0" contrast="0" gamma="1" />
+        <huesaturation saturation="0" grayscaleMode="0" colorizeOn="0" />
+        <rasterresampler maxOversampling="2" zoomedInResampler="bilinear" zoomedOutResampler="bilinear" />
+      </pipe>
+      <blendMode>0</blendMode>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshEnabled="0" styleCategories="AllStyleCategories" readOnly="1" minScale="1e+08" maxScale="0">
+      <extent>
+        <xmin>76365.17068418764</xmin>
+        <ymin>6760991.311138566</ymin>
+        <xmax>89278.23161620299</xmax>
+        <ymax>6769255.670135054</ymax>
+      </extent>
+      <id>essex_c480251b_266c_56c6_a7ad_90d9fc9f726d</id>
+      <datasource>./essex.png</datasource>
+      <layername>Essex | Tiptree Hall</layername>
+      <shortname>essex</shortname>
+      <attribution href="https://www.openstreetmap.org/copyright">OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</attribution>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+          <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+          <srsid>3857</srsid>
+          <srid>3857</srid>
+          <authid>EPSG:3857</authid>
+          <description>WGS 84 / Pseudo-Mercator</description>
+          <projectionacronym>merc</projectionacronym>
+          <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">gdal</provider>
+      <resourceMetadata>
+        <identifier>BTM-2026-ESSEX</identifier>
+        <language>eng</language>
+        <type>dataset</type>
+        <title>Essex | Tiptree Hall</title>
+        <abstract>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt. See tiles.csv for tile URLs and checksums.</abstract>
+        <links>
+          <link name="OpenFreeMap" url="https://openfreemap.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenMapTiles" url="https://openmaptiles.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenStreetMap copyright" url="https://www.openstreetmap.org/copyright" type="WWW:LINK" format="text/html" />
+        </links>
+        <rights>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</rights>
+      </resourceMetadata>
+      <pipe>
+        <rasterrenderer type="multibandcolor" redBand="1" greenBand="2" blueBand="3" alphaBand="-1" opacity="1" nodataColor="">
+          <rasterTransparency />
+          <redContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </redContrastEnhancement>
+          <greenContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </greenContrastEnhancement>
+          <blueContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </blueContrastEnhancement>
+        </rasterrenderer>
+        <brightnesscontrast brightness="0" contrast="0" gamma="1" />
+        <huesaturation saturation="0" grayscaleMode="0" colorizeOn="0" />
+        <rasterresampler maxOversampling="2" zoomedInResampler="bilinear" zoomedOutResampler="bilinear" />
+      </pipe>
+      <blendMode>0</blendMode>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshEnabled="0" styleCategories="AllStyleCategories" readOnly="1" minScale="1e+08" maxScale="0">
+      <extent>
+        <xmin>-72302.00927023323</xmin>
+        <ymin>6698218.8431429025</ymin>
+        <xmax>-63285.130515976845</xmax>
+        <ymax>6703989.645545632</ymax>
+      </extent>
+      <id>windsor_c3d135ff_eed1_564a_a818_7e645ab03609</id>
+      <datasource>./windsor.png</datasource>
+      <layername>Windsor | George III statue</layername>
+      <shortname>windsor</shortname>
+      <attribution href="https://www.openstreetmap.org/copyright">OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</attribution>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+          <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+          <srsid>3857</srsid>
+          <srid>3857</srid>
+          <authid>EPSG:3857</authid>
+          <description>WGS 84 / Pseudo-Mercator</description>
+          <projectionacronym>merc</projectionacronym>
+          <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">gdal</provider>
+      <resourceMetadata>
+        <identifier>BTM-2026-WINDSOR</identifier>
+        <language>eng</language>
+        <type>dataset</type>
+        <title>Windsor | George III statue</title>
+        <abstract>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt. See tiles.csv for tile URLs and checksums.</abstract>
+        <links>
+          <link name="OpenFreeMap" url="https://openfreemap.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenMapTiles" url="https://openmaptiles.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenStreetMap copyright" url="https://www.openstreetmap.org/copyright" type="WWW:LINK" format="text/html" />
+        </links>
+        <rights>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</rights>
+      </resourceMetadata>
+      <pipe>
+        <rasterrenderer type="multibandcolor" redBand="1" greenBand="2" blueBand="3" alphaBand="-1" opacity="1" nodataColor="">
+          <rasterTransparency />
+          <redContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </redContrastEnhancement>
+          <greenContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </greenContrastEnhancement>
+          <blueContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </blueContrastEnhancement>
+        </rasterrenderer>
+        <brightnesscontrast brightness="0" contrast="0" gamma="1" />
+        <huesaturation saturation="0" grayscaleMode="0" colorizeOn="0" />
+        <rasterresampler maxOversampling="2" zoomedInResampler="bilinear" zoomedOutResampler="bilinear" />
+      </pipe>
+      <blendMode>0</blendMode>
+    </maplayer>
+    <maplayer type="raster" hasScaleBasedVisibilityFlag="0" autoRefreshEnabled="0" styleCategories="AllStyleCategories" readOnly="1" minScale="1e+08" maxScale="0">
+      <extent>
+        <xmin>-87942.3977266883</xmin>
+        <ymin>6670794.423257212</ymin>
+        <xmax>103527.12643774191</xmax>
+        <ymax>6793334.91872245</ymax>
+      </extent>
+      <id>region_dace3427_4a69_54ba_aa9f_f424bf404716</id>
+      <datasource>./region.png</datasource>
+      <layername>Regional overview | Southern England</layername>
+      <shortname>region</shortname>
+      <attribution href="https://www.openstreetmap.org/copyright">OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</attribution>
+      <srs>
+        <spatialrefsys nativeFormat="Wkt">
+          <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+          <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+          <srsid>3857</srsid>
+          <srid>3857</srid>
+          <authid>EPSG:3857</authid>
+          <description>WGS 84 / Pseudo-Mercator</description>
+          <projectionacronym>merc</projectionacronym>
+          <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+          <geographicflag>false</geographicflag>
+        </spatialrefsys>
+      </srs>
+      <provider encoding="UTF-8">gdal</provider>
+      <resourceMetadata>
+        <identifier>BTM-2026-REGION</identifier>
+        <language>eng</language>
+        <type>dataset</type>
+        <title>Regional overview | Southern England</title>
+        <abstract>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt. See tiles.csv for tile URLs and checksums.</abstract>
+        <links>
+          <link name="OpenFreeMap" url="https://openfreemap.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenMapTiles" url="https://openmaptiles.org/" type="WWW:LINK" format="text/html" />
+          <link name="OpenStreetMap copyright" url="https://www.openstreetmap.org/copyright" type="WWW:LINK" format="text/html" />
+        </links>
+        <rights>OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</rights>
+      </resourceMetadata>
+      <pipe>
+        <rasterrenderer type="multibandcolor" redBand="1" greenBand="2" blueBand="3" alphaBand="-1" opacity="1" nodataColor="">
+          <rasterTransparency />
+          <redContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </redContrastEnhancement>
+          <greenContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </greenContrastEnhancement>
+          <blueContrastEnhancement>
+            <minValue>0</minValue>
+            <maxValue>255</maxValue>
+            <algorithm>NoEnhancement</algorithm>
+          </blueContrastEnhancement>
+        </rasterrenderer>
+        <brightnesscontrast brightness="0" contrast="0" gamma="1" />
+        <huesaturation saturation="0" grayscaleMode="0" colorizeOn="0" />
+        <rasterresampler maxOversampling="2" zoomedInResampler="bilinear" zoomedOutResampler="bilinear" />
+      </pipe>
+      <blendMode>0</blendMode>
+    </maplayer>
+  </projectlayers>
+  <layerorder>
+    <layer id="places_58939b2d_a46e_5491_874d_2ded46407a2e" />
+    <layer id="unlocated_db973f79_f869_50bf_957e_77afe441c343" />
+    <layer id="london_d37e6772_f964_5e53_b55c_9344bb4db8ec" />
+    <layer id="essex_c480251b_266c_56c6_a7ad_90d9fc9f726d" />
+    <layer id="windsor_c3d135ff_eed1_564a_a818_7e645ab03609" />
+    <layer id="region_dace3427_4a69_54ba_aa9f_f424bf404716" />
+  </layerorder>
+  <properties>
+    <Paths>
+      <Absolute type="bool">false</Absolute>
+    </Paths>
+  </properties>
+  <transformContext />
+  <projectMetadata>
+    <identifier>BTM-2026-PROJECT</identifier>
+    <language>eng</language>
+    <type>project</type>
+    <title>Beyond the Medal | Places of evidence</title>
+    <abstract>Landmarks associated with three 1851 events and a modern archive contact. Read each record’s evidence, method, precision and limit before interpreting a point. Contains public sector information licensed under the Open Government Licence v3.0 from Historic England. Plaque location from David Hawgood, Geograph Britain and Ireland, CC BY-SA 2.0. Archive building © OpenStreetMap contributors, ODbL 1.0. Two further records have no geometry. OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors, ODbL 1.0. Cartography by Beyond the Medal. Modern geography, release 20261214_190122_pt.</abstract>
+    <links>
+      <link name="OpenFreeMap" url="https://openfreemap.org/" type="WWW:LINK" format="text/html" />
+      <link name="OpenMapTiles" url="https://openmaptiles.org/" type="WWW:LINK" format="text/html" />
+      <link name="OpenStreetMap copyright" url="https://www.openstreetmap.org/copyright" type="WWW:LINK" format="text/html" />
+      <link name="Historic England | OS data licence" url="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" type="WWW:LINK" format="text/html" />
+      <link name="David Hawgood | Geograph 2920156" url="https://www.geograph.org.uk/photo/2920156" type="WWW:LINK" format="text/html" />
+      <link name="Creative Commons Attribution-ShareAlike 2.0" url="https://creativecommons.org/licenses/by-sa/2.0/" type="WWW:LINK" format="text/html" />
+    </links>
+    <author>Beyond the Medal</author>
+  </projectMetadata>
+  <ProjectViewSettings rotation="0" UseProjectScales="0">
+    <Scales />
+    <DefaultViewExtent xmin="-87942.3977266883" ymin="6670794.423257212" xmax="103527.12643774191" ymax="6793334.91872245">
+      <spatialrefsys nativeFormat="Wkt">
+        <wkt>PROJCRS["WGS 84 / Pseudo-Mercator",BASEGEOGCRS["WGS 84",ENSEMBLE["World Geodetic System 1984 ensemble",MEMBER["World Geodetic System 1984 (Transit)"],MEMBER["World Geodetic System 1984 (G730)"],MEMBER["World Geodetic System 1984 (G873)"],MEMBER["World Geodetic System 1984 (G1150)"],MEMBER["World Geodetic System 1984 (G1674)"],MEMBER["World Geodetic System 1984 (G1762)"],MEMBER["World Geodetic System 1984 (G2139)"],ELLIPSOID["WGS 84",6378137,298.257223563,LENGTHUNIT["metre",1]],ENSEMBLEACCURACY[2.0]],PRIMEM["Greenwich",0,ANGLEUNIT["degree",0.0174532925199433]],ID["EPSG",4326]],CONVERSION["Popular Visualisation Pseudo-Mercator",METHOD["Popular Visualisation Pseudo Mercator",ID["EPSG",1024]],PARAMETER["Latitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8801]],PARAMETER["Longitude of natural origin",0,ANGLEUNIT["degree",0.0174532925199433],ID["EPSG",8802]],PARAMETER["False easting",0,LENGTHUNIT["metre",1],ID["EPSG",8806]],PARAMETER["False northing",0,LENGTHUNIT["metre",1],ID["EPSG",8807]]],CS[Cartesian,2],AXIS["easting (X)",east,ORDER[1],LENGTHUNIT["metre",1]],AXIS["northing (Y)",north,ORDER[2],LENGTHUNIT["metre",1]],USAGE[SCOPE["Web mapping and visualisation."],AREA["World between 85.06°S and 85.06°N."],BBOX[-85.06,-180,85.06,180]],ID["EPSG",3857]]</wkt>
+        <proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4>
+        <srsid>3857</srsid>
+        <srid>3857</srid>
+        <authid>EPSG:3857</authid>
+        <description>WGS 84 / Pseudo-Mercator</description>
+        <projectionacronym>merc</projectionacronym>
+        <ellipsoidacronym>EPSG:7030</ellipsoidacronym>
+        <geographicflag>false</geographicflag>
+      </spatialrefsys>
+    </DefaultViewExtent>
+  </ProjectViewSettings>
+</qgis>

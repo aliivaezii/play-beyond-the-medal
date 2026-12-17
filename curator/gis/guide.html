@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QGIS field guide • Beyond the Medal</title>
+<link rel="stylesheet" href="../reference.css"><link rel="stylesheet" href="../notes.css">
+<style>
+.doc header{gap:14px;flex-wrap:wrap}
+.doc section>div{min-width:0}
+.doc section h2{font-size:clamp(25px,2.1vw,30px)}
+.doc .section h1{max-width:23ch;margin:15px 0}
+.doc .small{font-size:14px;line-height:1.55}
+.doc figcaption{line-height:1.5;margin:8px 0 0}
+.doc .actions{gap:12px}
+.doc .foot{gap:16px}
+.doc pre{font-size:15px;overflow-wrap:anywhere}
+.doc .point{display:inline-block;width:11px;height:11px;background:#0c5d4c;margin-inline:4px}
+.doc .event{background:#ac3522;border-radius:50%}
+.doc summary{font-weight:650;cursor:pointer;margin:14px 0}
+.doc .mapsheet{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:4%}
+.doc .mapsheet img{margin:0}
+@media(max-width:850px){.doc .mapsheet{grid-template-columns:1fr;gap:20px}}
+@media(max-width:565px){.doc header .primary{padding:10px 14px}.doc .actions .outline,.doc .actions .primary{padding:10px 13px}.doc .section h1{font-size:36px}.doc section{padding-block:22px}}
+</style></head>
+<body class="doc wrap"><header><strong>Beyond the Medal</strong><a class="primary" href="../index.html#map">Open map →</a></header>
+<main><div class="section mapsheet">
+<div>
+<span class="eyebrow">Field guide · 17 December 2026</span><h1>Which records belong on this map?</h1>
+<p>The Places layer contains three points for 1851. A fourth 1851 record has no point. Use QGIS to find out why.</p>
+<div class="actions"><a href="../index.html#map" class="primary">Field trials →</a><a href="../index.html#qgis" class="outline">Free practice</a><a href="#desktop" class="outline">Optional desktop project</a></div>
+<p class="small">Use a recent desktop Chrome or Edge. Check the engine badge in the lab.</p>
+</div>
+<figure><a href="region.png"><img src="region.png" alt="The modern region from Windsor in the west through London to Essex in the east."></a><figcaption>Modern reference map · North up · <a href="https://openfreemap.org/">OpenFreeMap</a> <a href="https://openmaptiles.org/">© OpenMapTiles</a> · Data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption></figure>
+</div>
+<section><div><span class="caps">01 · Open</span><h2>Which map are you using?</h2></div><div>
+<p><b>Live QGIS lab.</b> On the <a href="../index.html#map">Field trials map</a>, choose <b>Start guided QGIS</b> or <b>Resume guided QGIS</b>. Check the header for <b>QGIS Core 4.4.0</b>. This engine runs on your device through the public beta of qgis-js 4.4.0. It reads six layers, evaluates the four preset expressions and draws the results. The lab requests files from this exhibition.</p>
+<p><b>Browser preview.</b> The live engine requires a supported browser and cross-origin isolation. The WebKit 26 test browser also lacked WebAssembly JavaScript Promise Integration (JSPI). If the header reads <b>Browser preview</b>, JavaScript filters the same places without running QGIS Core. Mobile browsers are unsupported for the live lab.</p>
+<h3>Investigate two gaps</h3>
+<ol>
+<li>Check the four rows in <b>All places</b>. Choose <b>Show 1851 events</b>.</li>
+<li>Compare the <b>All</b> and <b>1851</b> columns. Open the place missing from 1851. Check its period and explain why it disappears.</li>
+<li>Choose <b>Open Unlocated</b>. Select the entry dated 1851. Why does it have no point even under <b>All places</b>?</li>
+</ol>
+<p>Use the hints and feedback as needed. Review both reasons and choose <b>Read Johnson’s letter</b>. Find the visit on 24 July and select Tiptree Hall on the map.</p>
+<details><summary>Check your reasoning</summary>
+<p><b>P4 · Royal Commission Archive.</b> This point has coordinates. The <a href="../metadata/index.html#G5">Commission’s contact address</a> belongs to the present. The period filter removes it from the 1851 result. The <a href="../metadata/index.html#G7">building location</a> stays in Places.</p>
+<p><b>U1 · Second jury trial.</b> This record belongs to 1851 and has no geometry. <a href="../metadata/index.html#J2">The correspondent</a> names a farm owner. <a href="../metadata/index.html#S3">Pusey</a> gives no second landmark on p. 232. Removing a filter cannot add a point that was never in Places.</p>
+</details>
+<p>The Field trials map uses Leaflet. On that map, open <b>Places</b> and choose <b>Export these points for QGIS</b>. Compare the exported IDs with the same period in the lab.</p>
+<p class="small">Read the <a href="../qgis/README.txt">lab setup and verification notes</a> and the <a href="https://github.com/qgis/qgis-js/blob/v4.4.0/docs/compatibility.md">qgis-js 4.4.0 browser requirements</a>.</p></div></section>
+<section><div><span class="caps">02 · Select</span><h2>Test four expressions</h2></div><div>
+<p>In the <a href="../index.html#qgis">free practice lab</a>, choose <b>All places</b>, <b>1851 events</b>, <b>Today</b> or <b>First trial</b>. Check the matching IDs. Use <b>Run</b> to repeat a query or <b>Export matches</b> to save points. Choose <b>Start Field Trials</b> for the guided map. The count covers the full Places layer. The map shows only matches inside the chosen area.</p>
+<pre>TRUE</pre><p>Expect P1, P2, P3 and P4. Compare the regional and London views. Why are two London points easier to distinguish at the larger scale?</p>
+<pre>"period" = '1851'</pre><p>Expect P1, P2 and P3. Each event has a named landmark.</p>
+<pre>"period" = 'today'</pre><p>Expect only P4. Why would this archive address mislead someone following the 1851 events?</p>
+<pre>"role" = 'first_trial'</pre><p>Expect only P2. In the Essex view, read its <code>precision</code> and <code>limit</code> fields. Could a museum draw a line along the exact strip of wheat?</p>
+<p class="small">The <a href="../qgis/qgis-worker.js">lab code</a> reads the matching records in <code>selectPlaces</code>. The <code>renderMap</code> function temporarily filters the layer for display. In desktop Chrome 159 on localhost, all four requests returned the expected IDs and all four map views rendered. See <a href="../qgis/README.txt">Checks and limits</a>.</p></div></section>
+<section><div><span class="caps">03 · Inspect</span><h2>What each point means</h2></div><div>
+<p><b>P1 · Hyde Park, London.</b> Use the south-east corner plaque at −0.16732, 51.50236. Compare <a href="../index.html#palace-map">London in 1851 and today</a>. The 10 m grid reference belongs to the plaque. It cannot locate a reaper inside the Palace. <a href="../index.html#source-G1">Royal Parks</a> · <a href="../index.html#source-G2">D. Hawgood, Geograph 2920156</a>.</p>
+<p><b>P2 · Tiptree Hall, Essex.</b> The listed hall at 0.740371, 51.799666 marks the farm associated with the first trial. Compare <a href="../index.html#object-V1">Brown’s view of the farm, 1850–1860</a>, with <a href="essex.png">the modern Essex map</a>. Brown painted a perspective view. It lacks a measured scale and gives no location for the trial strip. <a href="../index.html#source-J1">Johnson, p. 15</a> · <a href="../index.html#source-S3">Pusey, p. 232</a> · <a href="../index.html#source-G3">Historic England 1224973</a>.</p>
+<p><b>P3 · Windsor Great Park.</b> The statue at −0.609323, 51.445091 anchors a separate demonstration described as taking place behind it. <a href="../index.html#source-W1">Newspaper, p. 65</a> · <a href="../index.html#source-W2">Grey, p. 66</a> · <a href="../index.html#source-G4">Historic England 1323671</a>.</p>
+<p><b>P4 · Sherfield Building, London.</b> The point at −0.1776083, 51.4986669 gives a building-level research contact for the Royal Commission. <a href="../index.html#source-G5">Contact</a> · <a href="../index.html#source-G6">Holdings</a> · <a href="../index.html#source-G7">OpenStreetMap way 110085221</a>.</p>
+<p>Coordinates run from longitude to latitude. Their decimal places preserve the source values. Historical accuracy depends on the landmark and the evidence. On the Leaflet map, the combined London marker opens a closer view of P1 and P4.</p></div></section>
+<section><div><span class="caps">04 · Decide</span><h2>Leave two records open</h2></div><div>
+<p>Open <b>Unlocated</b> in the practice lab or read the <a href="unlocated.csv">two records in the CSV</a>. The lab reads these rows separately and excludes them from the point count. Compare U1 with <a href="../index.html#source-J2">the press account on p. 16</a> and <a href="../index.html#object-S3">Pusey’s report on p. 232</a>. Compare U2 with <a href="../index.html#source-S9">the Yorkshire Museum record</a>. Each row explains why no point appears.</p>
+<p>Our editorial rule requires a named reference feature and a traceable coordinate. A nearby building may represent a site if the label explains the relationship. Never fill a gap with zero coordinates or a museum address.</p>
+<p>Give each new point an identifier, a period and a role. Credit the source and record its reuse terms. Add the coordinate method, precision and limits. Date your interpretation and keep it separate from the original account.</p></div></section>
+<section id="desktop"><div><span class="caps">05 · Optional</span><h2>Check in QGIS Desktop</h2></div><div>
+<p>Download the repository and keep the curator/gis folder together. Open <code>Beyond_the_Medal.qgs</code> inside the <code>gis</code> folder. Keep the data files beside it. A copy of the project file alone cannot load the layers.</p>
+<div class="actions"><a href="QGIS_README.txt" class="primary">Desktop instructions</a><a href="Beyond_the_Medal.qgs" class="outline" download>Project file only ↓</a></div>
+<p>Look for <span class="point event" aria-hidden="true"></span> red circles for events and a <span class="point" aria-hidden="true"></span> green square for the modern archive.</p>
+<p>Open the Places attribute table and choose <b>Select by Expression</b>. Run the four expressions above, replacing the selection each time. Desktop selection highlights matching features and leaves the others visible. Compare the selected IDs with the lab.</p>
+<p class="small">Method · <a href="https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html#select-by-expression">QGIS 3.44, Vector selection, Select by expression</a>.</p>
+<p>Tick the London layer, right-click its name and choose <b>Zoom to Layer(s)</b>. The two London records should separate. Repeat with Essex and Windsor. For the overview, switch off the local layers and zoom to the regional layer.</p>
+<p class="note"><b>Desktop project for QGIS 3.44.</b> We checked the XML, data links, image bounds and point locations. Desktop rendering and label placement remain untested. The embedded runtime warns that the project targets version 3.44.</p>
+<details><summary>Build the project manually</summary>
+<p>In an empty project, add <code>region.png</code>. Put the three local images above it and <code>places.geojson</code> on top. Keep each PNG beside its matching <code>.pgw</code> world file and <code>.png.aux.xml</code> metadata file.</p>
+<p>Categorise points by <code>period</code> and label them with <code>title</code>. Load <code>unlocated.csv</code> as a table without geometry.</p>
+</details>
+<div class="actions"><a href="places.geojson" class="outline" download>Four points · GeoJSON</a><a href="unlocated.csv" class="outline" download>Two records · CSV</a></div>
+</div></section>
+<section><div><span class="caps">06 · Provenance</span><h2>How the maps were made</h2></div><div>
+<p>OpenFreeMap supplied modern OpenMapTiles vector tiles from release <code>20261214_190122_pt</code>. We drew water, parks and land cover first. Land use, buildings, transport and place labels add local context. The four images are 2000 × 1280 pixels. A <a href="tiles.csv">tile inventory</a> records each URL and checksum.</p>
+<p>The source tiles use zoom 10 for the region. Zoom 13 covers Essex and Windsor. Zoom 14 covers London. On the Field trials map, Leaflet places the points over the images. Its scale bar estimates ground distance at the centre latitude.</p>
+<p>The live lab opens a copy of the project in memory. It uses lossless GeoTIFF copies of the four maps because this build could not open the PNG datasets directly. The copies preserve the pixel values, bounds and coordinate systems. See <a href="../qgis/README.txt">Map sources and reproducibility</a>.</p>
+<p>The maps use Web Mercator (EPSG:3857). The points use World Geodetic System 1984 (WGS 84, EPSG:4326). GeoJSON stores longitude first. In QGIS Desktop, check each coordinate reference system in Layer Properties. Keep the two source systems intact. QGIS transforms coordinates for display.</p>
+<p>The British National Grid places Tiptree Hall at (589052, 214776) metres and the Windsor statue at (496744, 172706) metres. The conversion used pyproj 3.6.1 and the OSGB36 to WGS 84 (6) operation from EPSG:27700. The two London positions came directly from their cited records.</p>
+<p class="small">Methods · <a href="https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html">QGIS 3.44, Working with Projections</a> and <a href="https://www.rfc-editor.org/rfc/rfc7946#section-4">RFC 7946 §§3.1.1 and 4</a>.</p>
+<p class="note">These layers supply present-day geography. Event dates belong to the records. There is no reconstruction of 1851 roads, property boundaries or travel between events.</p>
+<p class="small">Data © OpenStreetMap contributors under the <a href="https://www.openstreetmap.org/copyright">Open Database Licence 1.0</a>. Cartography by the project using <a href="https://openfreemap.org/">OpenFreeMap</a> and <a href="https://openmaptiles.org/">OpenMapTiles</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>, from Historic England. Plaque location from David Hawgood, Geograph Britain and Ireland, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. The exhibition includes <a href="../index.html#object-V4">Hawgood’s photograph, V4</a>, unchanged under the same licence. The GIS layer uses the published plaque position. No Historic England map is reproduced.</p></div></section>
+</main>
+<footer class="foot"><a href="../index.html#map">Play the field activity</a><a href="../index.html#source-M1">Map sources</a><a href="../production.html">Credits and methods</a></footer>
+</body></html>

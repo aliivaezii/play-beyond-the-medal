@@ -1,0 +1,541 @@
+{
+  "id": "A1",
+  "group": "Maps, methods and production",
+  "title": "Guide, music and films",
+  "creator_or_custodian": "Beyond the Medal · English curator edition",
+  "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+  "what_it_supports": "Mira is a fictional present-day guide. Her voice is synthetic (Kokoro bf_emma). The project created the illustrated guide and desk with ImageGen. The animated portrait uses a WebGL relief with Rhubarb speech cues.",
+  "limit": "The guide offers modern readings. The effects, music, stamps and highlighted words have no documentary status.",
+  "use_and_edits": "Production credits, fictional guide, sound, font licences and edits. The modern stamp records a comparison and never certifies historical accuracy. Guided labels carry a “2 views compared” stamp. Independent writing remains unstamped.",
+  "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+  "source": "production.html",
+  "related_records": "Closing film · sources by scene production.html#methods | Course references production.html#course | Voice model https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md | Rhubarb https://github.com/DanielSWolf/rhubarb-lip-sync | Samples https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e | DM Sans media/LICENSE-dm-sans.txt | Gloock media/LICENSE-gloock.txt | Guided visitor stamp reward.js",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "2026-12-17 edition of the exhibition.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Project team, contemporary interpretation and production. See the production notes for tool and music credits.",
+  "place": "No geographic feature. This record describes a teaching or production method.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "ImageGen supplied the fictional guide portrait. Kokoro generated the voice. Rhubarb supplied lip timings. The project combined graphics and audio into landscape and portrait films with FFmpeg. See production.html for credits and cue sources.",
+  "consent": "The guide is fictional and the voice is synthetic. Historical depictions have their own rights records.",
+  "file_format": "Package resources · GLB, MP3, MP4, VTT, WEBP, WOFF2",
+  "size_bytes": 236041094,
+  "resolution": "1280 × 853 px | 1440 × 810 px | 480 × 480 px | 810 × 1440 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "File size is the combined size of the listed local resources. See the item JSON for each file’s dimensions and checksum. Each asset has an ID, a suggested download name and a separate production record.",
+  "related_ids": "L1 L2 L3",
+  "id_copy": "See the individual file records at metadata/production.html. Each JSON filename carries a production ID.",
+  "record_file": "metadata/records/A1.json",
+  "register_page": "metadata/index.html#A1",
+  "associated_files": "art/archive-desk.webp | art/mira.glb | art/mira.webp | guide/brief.mp3 | guide/check.mp3 | guide/circle.mp3 | guide/dates.mp3 | guide/decision.mp3 | guide/exhibit.mp3 | guide/found.mp3 | guide/frame.mp3 | guide/geo.mp3 | guide/inspect.mp3 | guide/map.mp3 | guide/mapped.mp3 | guide/read.mp3 | guide/reward.mp3 | guide/ruled.mp3 | guide/savework.mp3 | guide/second.mp3 | guide/seen.mp3 | guide/timeline.mp3 | guide/tiptree.mp3 | media/cinema-mobile.mp4 | media/cinema.mp4 | media/cinema.vtt | media/dm-sans.woff2 | media/exploration.mp3 | media/gloock.woff2 | media/lesson1-mobile.mp4 | media/lesson1.mp4 | media/lesson1.vtt | media/lesson2-mobile.mp4 | media/lesson2.mp4 | media/lesson2.vtt | media/lesson3-mobile.mp4 | media/lesson3.mp4 | media/lesson3.vtt | media/lesson4-mobile.mp4 | media/lesson4.mp4 | media/lesson4.vtt | media/lesson5-mobile.mp4 | media/lesson5.mp4 | media/lesson5.vtt | media/prologue-mobile.mp4 | media/prologue.mp4 | media/prologue.vtt",
+  "links": [
+    {
+      "label": "Closing film · sources by scene",
+      "url": "production.html#methods"
+    },
+    {
+      "label": "Course references",
+      "url": "production.html#course"
+    },
+    {
+      "label": "Voice model",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md"
+    },
+    {
+      "label": "Rhubarb",
+      "url": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+    },
+    {
+      "label": "Samples",
+      "url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e"
+    },
+    {
+      "label": "DM Sans",
+      "url": "media/LICENSE-dm-sans.txt"
+    },
+    {
+      "label": "Gloock",
+      "url": "media/LICENSE-gloock.txt"
+    },
+    {
+      "label": "Guided visitor stamp",
+      "url": "reward.js"
+    }
+  ],
+  "asset_manifest": [
+    {
+      "path": "art/archive-desk.webp",
+      "format": "WEBP",
+      "bytes": 105540,
+      "resolution": "1280 × 853 px",
+      "sha256": "d2df9e3e78016ffb1a46c14f899191d23c15b864246393edc67f27f0db09302b",
+      "output_id": "A1-ARCHIVE-DESK-WEBP",
+      "metadata": "metadata/outputs/A1-ARCHIVE-DESK-WEBP.json",
+      "record": "metadata/production.html#A1-ARCHIVE-DESK-WEBP"
+    },
+    {
+      "path": "art/mira.glb",
+      "format": "GLB",
+      "bytes": 664932,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "f698f1c5df6aaac790e4abbc209ae7b8515147a5b7fc9f5c90f4720e9e414d74",
+      "output_id": "A1-MIRA-GLB",
+      "metadata": "metadata/outputs/A1-MIRA-GLB.json",
+      "record": "metadata/production.html#A1-MIRA-GLB"
+    },
+    {
+      "path": "art/mira.webp",
+      "format": "WEBP",
+      "bytes": 58630,
+      "resolution": "480 × 480 px",
+      "sha256": "ddd49150dad8bd45654dab4ecb5c5ad904c66c21d6b22e309886cdd8749e3ff8",
+      "output_id": "A1-MIRA-WEBP",
+      "metadata": "metadata/outputs/A1-MIRA-WEBP.json",
+      "record": "metadata/production.html#A1-MIRA-WEBP"
+    },
+    {
+      "path": "guide/brief.mp3",
+      "format": "MP3",
+      "bytes": 90000,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "782046bb758c73e89c26e2f10e2c20c2a17da84ded4c9d199b8d9366a58249be",
+      "output_id": "A1-VOICE-BRIEF-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-BRIEF-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-BRIEF-MP3"
+    },
+    {
+      "path": "guide/check.mp3",
+      "format": "MP3",
+      "bytes": 36912,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "031f06e4cc64032db9c7a0242200d55f11f22a8df16f24586d2d013117ea63de",
+      "output_id": "A1-VOICE-CHECK-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-CHECK-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-CHECK-MP3"
+    },
+    {
+      "path": "guide/circle.mp3",
+      "format": "MP3",
+      "bytes": 45504,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "0616ba8fd3d69b0d9ac71e5531fd85e6ba8147f163bff18e19130c13dd46c9c5",
+      "output_id": "A1-VOICE-CIRCLE-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-CIRCLE-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-CIRCLE-MP3"
+    },
+    {
+      "path": "guide/dates.mp3",
+      "format": "MP3",
+      "bytes": 56688,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "c4a81e69b86669cec792b1f519e3f7f5712640099e681f4fb61e0437fe8f7805",
+      "output_id": "A1-VOICE-DATES-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-DATES-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-DATES-MP3"
+    },
+    {
+      "path": "guide/decision.mp3",
+      "format": "MP3",
+      "bytes": 54432,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "90c2c4c0f12dfa2b9cc7b66d8d05909217cde04d35a760b3a37c5b18c4082c88",
+      "output_id": "A1-VOICE-DECISION-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-DECISION-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-DECISION-MP3"
+    },
+    {
+      "path": "guide/exhibit.mp3",
+      "format": "MP3",
+      "bytes": 59928,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "c48a8d835f3a6baa67d6aa2941100eccc366e6568f274b0cf24bfe1c31b1d978",
+      "output_id": "A1-VOICE-EXHIBIT-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-EXHIBIT-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-EXHIBIT-MP3"
+    },
+    {
+      "path": "guide/found.mp3",
+      "format": "MP3",
+      "bytes": 42048,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "52363e71c7b24be5f294cc6feb941ebc03013f71e666584b72fc32efb9d9f6c2",
+      "output_id": "A1-VOICE-FOUND-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-FOUND-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-FOUND-MP3"
+    },
+    {
+      "path": "guide/frame.mp3",
+      "format": "MP3",
+      "bytes": 46752,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "fcbc20f08abbf58a24da74f2f33ef6333a7639f9eea3119d268a34345986d6f6",
+      "output_id": "A1-VOICE-FRAME-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-FRAME-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-FRAME-MP3"
+    },
+    {
+      "path": "guide/geo.mp3",
+      "format": "MP3",
+      "bytes": 74400,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "13ebbdf728130eaf9c5a12082736ffecdece39df11d09bf5c68a81e575f272c0",
+      "output_id": "A1-VOICE-GEO-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-GEO-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-GEO-MP3"
+    },
+    {
+      "path": "guide/inspect.mp3",
+      "format": "MP3",
+      "bytes": 49008,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "8a4f6c03d2e941e51fe0cedfe014e40440e33eaa52a4d78c069d8db36aa20fee",
+      "output_id": "A1-VOICE-INSPECT-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-INSPECT-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-INSPECT-MP3"
+    },
+    {
+      "path": "guide/map.mp3",
+      "format": "MP3",
+      "bytes": 54120,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "ad3fe77a4f258823e628f6669ad224efbade76019f3672f445a60e26156900ad",
+      "output_id": "A1-VOICE-MAP-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-MAP-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-MAP-MP3"
+    },
+    {
+      "path": "guide/mapped.mp3",
+      "format": "MP3",
+      "bytes": 42432,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "4e6a7b47aa353a56337b88aa614b3262a7377bd2c918b004e18a5c615c6758f8",
+      "output_id": "A1-VOICE-MAPPED-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-MAPPED-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-MAPPED-MP3"
+    },
+    {
+      "path": "guide/read.mp3",
+      "format": "MP3",
+      "bytes": 55176,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "268e7d8e12aa8570edac192d9f819da67833932151509c8151f664ee1a834be8",
+      "output_id": "A1-VOICE-READ-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-READ-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-READ-MP3"
+    },
+    {
+      "path": "guide/reward.mp3",
+      "format": "MP3",
+      "bytes": 54360,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "d46c917deba21c4576a157f5ab09f333882d66d5eec2f1331bf202ec383b1a43",
+      "output_id": "A1-VOICE-REWARD-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-REWARD-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-REWARD-MP3"
+    },
+    {
+      "path": "guide/ruled.mp3",
+      "format": "MP3",
+      "bytes": 48360,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "3b98b3d6f5723ff03ca34f935218b3e37689126e01689f32b9f7324a8091f75f",
+      "output_id": "A1-VOICE-RULED-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-RULED-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-RULED-MP3"
+    },
+    {
+      "path": "guide/savework.mp3",
+      "format": "MP3",
+      "bytes": 63048,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "777f4fdd656fd437bb537ab57b2ccaefad9fcc7b4ab751add07ae7b578ba3930",
+      "output_id": "A1-VOICE-SAVEWORK-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-SAVEWORK-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-SAVEWORK-MP3"
+    },
+    {
+      "path": "guide/second.mp3",
+      "format": "MP3",
+      "bytes": 49464,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "3a3df210cc88f2b418f6b10bc80b62f70d84cdcb2bdd00d712715401928ab3c4",
+      "output_id": "A1-VOICE-SECOND-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-SECOND-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-SECOND-MP3"
+    },
+    {
+      "path": "guide/seen.mp3",
+      "format": "MP3",
+      "bytes": 37824,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "78a6b08aa14e2793d900e30ba5f40c3a253e58cde4c34d1628c444c9a003ce5b",
+      "output_id": "A1-VOICE-SEEN-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-SEEN-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-SEEN-MP3"
+    },
+    {
+      "path": "guide/timeline.mp3",
+      "format": "MP3",
+      "bytes": 50136,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "f46e7bc694d827c27a631b762157e501d7ef1104c3f9af4161804b47a0a0bf43",
+      "output_id": "A1-VOICE-TIMELINE-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-TIMELINE-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-TIMELINE-MP3"
+    },
+    {
+      "path": "guide/tiptree.mp3",
+      "format": "MP3",
+      "bytes": 38184,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "2aa1aa3c3a5e449fb978c74739b2eef9a4962d613d2db589fd5f2121a61a3e8d",
+      "output_id": "A1-VOICE-TIPTREE-MP3",
+      "metadata": "metadata/outputs/A1-VOICE-TIPTREE-MP3.json",
+      "record": "metadata/production.html#A1-VOICE-TIPTREE-MP3"
+    },
+    {
+      "path": "media/cinema-mobile.mp4",
+      "format": "MP4",
+      "bytes": 30122914,
+      "resolution": "810 × 1440 px",
+      "sha256": "9e3ccc6d9f2c84748b2b65fd61d1ee392e82bb5c926569db6bf6d816a28b7daa",
+      "output_id": "A1-CINEMA-PORTRAIT",
+      "metadata": "metadata/outputs/A1-CINEMA-PORTRAIT.json",
+      "record": "metadata/production.html#A1-CINEMA-PORTRAIT"
+    },
+    {
+      "path": "media/cinema.mp4",
+      "format": "MP4",
+      "bytes": 29760891,
+      "resolution": "1440 × 810 px",
+      "sha256": "da0d0c3f9ec72d4e2ce55e86b453921a98f28562c93bf7785a0b7ff8b89ad6fe",
+      "output_id": "A1-CINEMA-WIDE",
+      "metadata": "metadata/outputs/A1-CINEMA-WIDE.json",
+      "record": "metadata/production.html#A1-CINEMA-WIDE"
+    },
+    {
+      "path": "media/cinema.vtt",
+      "format": "VTT",
+      "bytes": 2290,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "7cbc40a513c504244b1f86433eb650375e14208662166bbd7bd4972ffb898019",
+      "output_id": "A1-CINEMA-VTT",
+      "metadata": "metadata/outputs/A1-CINEMA-VTT.json",
+      "record": "metadata/production.html#A1-CINEMA-VTT"
+    },
+    {
+      "path": "media/dm-sans.woff2",
+      "format": "WOFF2",
+      "bytes": 36980,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "468d56b6b25b05b70190b6c233d773f6f1770e8579827ce022a57f03fa8002fb",
+      "output_id": "A1-DM-SANS-WOFF2",
+      "metadata": "metadata/outputs/A1-DM-SANS-WOFF2.json",
+      "record": "metadata/production.html#A1-DM-SANS-WOFF2"
+    },
+    {
+      "path": "media/exploration.mp3",
+      "format": "MP3",
+      "bytes": 771556,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "8e81f17112ca906eaa9214fbb4e2173983f5e059cf0a51afab0b1a9abe4a50da",
+      "output_id": "A1-EXPLORATION-MP3",
+      "metadata": "metadata/outputs/A1-EXPLORATION-MP3.json",
+      "record": "metadata/production.html#A1-EXPLORATION-MP3"
+    },
+    {
+      "path": "media/gloock.woff2",
+      "format": "WOFF2",
+      "bytes": 17576,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "b862aac1a16f7dafbf1d2f0115a78f3d216c8a8a83ecd154eb4afb54ade82245",
+      "output_id": "A1-GLOOCK-WOFF2",
+      "metadata": "metadata/outputs/A1-GLOOCK-WOFF2.json",
+      "record": "metadata/production.html#A1-GLOOCK-WOFF2"
+    },
+    {
+      "path": "media/lesson1-mobile.mp4",
+      "format": "MP4",
+      "bytes": 2093116,
+      "resolution": "810 × 1440 px",
+      "sha256": "20a45bebcab0be851e93d1c291b737a13a40de4cbd671fc3d4480a0cae7a4059",
+      "output_id": "A1-LESSON1-PORTRAIT",
+      "metadata": "metadata/outputs/A1-LESSON1-PORTRAIT.json",
+      "record": "metadata/production.html#A1-LESSON1-PORTRAIT"
+    },
+    {
+      "path": "media/lesson1.mp4",
+      "format": "MP4",
+      "bytes": 2130682,
+      "resolution": "1440 × 810 px",
+      "sha256": "08dd6faa9efe6758ce60010817dfc5488833e4c6dc1f9b2c2cce52f26f4de529",
+      "output_id": "A1-LESSON1-WIDE",
+      "metadata": "metadata/outputs/A1-LESSON1-WIDE.json",
+      "record": "metadata/production.html#A1-LESSON1-WIDE"
+    },
+    {
+      "path": "media/lesson1.vtt",
+      "format": "VTT",
+      "bytes": 409,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "74826e42be90da0561c8b6cdb4d1cf87067cb8b1decfbe618f9aaa71767056e2",
+      "output_id": "A1-LESSON1-VTT",
+      "metadata": "metadata/outputs/A1-LESSON1-VTT.json",
+      "record": "metadata/production.html#A1-LESSON1-VTT"
+    },
+    {
+      "path": "media/lesson2-mobile.mp4",
+      "format": "MP4",
+      "bytes": 6151121,
+      "resolution": "810 × 1440 px",
+      "sha256": "44bb926b9b0cdc4c37ab0fa471de7e93619ecee2ae3a50043b8dd0a7b9ee67ab",
+      "output_id": "A1-LESSON2-PORTRAIT",
+      "metadata": "metadata/outputs/A1-LESSON2-PORTRAIT.json",
+      "record": "metadata/production.html#A1-LESSON2-PORTRAIT"
+    },
+    {
+      "path": "media/lesson2.mp4",
+      "format": "MP4",
+      "bytes": 6845585,
+      "resolution": "1440 × 810 px",
+      "sha256": "1f5a70e4b42f861cf5050fb6484881ef47c2eafc72d07b898350eb417c3b1272",
+      "output_id": "A1-LESSON2-WIDE",
+      "metadata": "metadata/outputs/A1-LESSON2-WIDE.json",
+      "record": "metadata/production.html#A1-LESSON2-WIDE"
+    },
+    {
+      "path": "media/lesson2.vtt",
+      "format": "VTT",
+      "bytes": 435,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "cd1c113eb42a5fd8aaa034b800bccd8b09cdabdfc6f832e2900ea391a99363e7",
+      "output_id": "A1-LESSON2-VTT",
+      "metadata": "metadata/outputs/A1-LESSON2-VTT.json",
+      "record": "metadata/production.html#A1-LESSON2-VTT"
+    },
+    {
+      "path": "media/lesson3-mobile.mp4",
+      "format": "MP4",
+      "bytes": 3564115,
+      "resolution": "810 × 1440 px",
+      "sha256": "5921461369b26a3cbd1e2ceab53ee7b9a847638334b7d363eb1c0394d4938c52",
+      "output_id": "A1-LESSON3-PORTRAIT",
+      "metadata": "metadata/outputs/A1-LESSON3-PORTRAIT.json",
+      "record": "metadata/production.html#A1-LESSON3-PORTRAIT"
+    },
+    {
+      "path": "media/lesson3.mp4",
+      "format": "MP4",
+      "bytes": 2828318,
+      "resolution": "1440 × 810 px",
+      "sha256": "664b4c324e06a2ecf74dd7560e418527ae6911b5cbf633ecc65d021273552213",
+      "output_id": "A1-LESSON3-WIDE",
+      "metadata": "metadata/outputs/A1-LESSON3-WIDE.json",
+      "record": "metadata/production.html#A1-LESSON3-WIDE"
+    },
+    {
+      "path": "media/lesson3.vtt",
+      "format": "VTT",
+      "bytes": 417,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "43b17c8386020fb813486cedbe9469c6860da4b94545d9134700b13fd333acc2",
+      "output_id": "A1-LESSON3-VTT",
+      "metadata": "metadata/outputs/A1-LESSON3-VTT.json",
+      "record": "metadata/production.html#A1-LESSON3-VTT"
+    },
+    {
+      "path": "media/lesson4-mobile.mp4",
+      "format": "MP4",
+      "bytes": 3634046,
+      "resolution": "810 × 1440 px",
+      "sha256": "53626885a0c0ca6ebe9ab4b3faaf5734f3643652151d25d10634dffaf533a7d9",
+      "output_id": "A1-LESSON4-PORTRAIT",
+      "metadata": "metadata/outputs/A1-LESSON4-PORTRAIT.json",
+      "record": "metadata/production.html#A1-LESSON4-PORTRAIT"
+    },
+    {
+      "path": "media/lesson4.mp4",
+      "format": "MP4",
+      "bytes": 3094408,
+      "resolution": "1440 × 810 px",
+      "sha256": "f51f3de46da188caa1d4ab5aba96efe89f44539dd5f676a620c2e9ed7a7b667f",
+      "output_id": "A1-LESSON4-WIDE",
+      "metadata": "metadata/outputs/A1-LESSON4-WIDE.json",
+      "record": "metadata/production.html#A1-LESSON4-WIDE"
+    },
+    {
+      "path": "media/lesson4.vtt",
+      "format": "VTT",
+      "bytes": 407,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "2d64f679ccca1193cd4a1a6f740948769eafd05309348bb8f55288e4a3b10da3",
+      "output_id": "A1-LESSON4-VTT",
+      "metadata": "metadata/outputs/A1-LESSON4-VTT.json",
+      "record": "metadata/production.html#A1-LESSON4-VTT"
+    },
+    {
+      "path": "media/lesson5-mobile.mp4",
+      "format": "MP4",
+      "bytes": 19542357,
+      "resolution": "810 × 1440 px",
+      "sha256": "3fa69c36b952cf1cd825a7b1270668722d755165eb4c1eb62dd4e87e988b6f31",
+      "output_id": "A1-LESSON5-PORTRAIT",
+      "metadata": "metadata/outputs/A1-LESSON5-PORTRAIT.json",
+      "record": "metadata/production.html#A1-LESSON5-PORTRAIT"
+    },
+    {
+      "path": "media/lesson5.mp4",
+      "format": "MP4",
+      "bytes": 21627879,
+      "resolution": "1440 × 810 px",
+      "sha256": "3dffc1a1e0f1027fd0e8c69138adc0281756082559cff44a2a718064013b2912",
+      "output_id": "A1-LESSON5-WIDE",
+      "metadata": "metadata/outputs/A1-LESSON5-WIDE.json",
+      "record": "metadata/production.html#A1-LESSON5-WIDE"
+    },
+    {
+      "path": "media/lesson5.vtt",
+      "format": "VTT",
+      "bytes": 403,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "dd39b76b47ddb92c0fbf5ba822ca1d4079e597ec4380300615d65694874619a8",
+      "output_id": "A1-LESSON5-VTT",
+      "metadata": "metadata/outputs/A1-LESSON5-VTT.json",
+      "record": "metadata/production.html#A1-LESSON5-VTT"
+    },
+    {
+      "path": "media/prologue-mobile.mp4",
+      "format": "MP4",
+      "bytes": 43595880,
+      "resolution": "810 × 1440 px",
+      "sha256": "9bcd8c981604c823cae4c6d5442d8f5200f22f031e525fbfcff04d7a3cbb5674",
+      "output_id": "A1-PROLOGUE-PORTRAIT",
+      "metadata": "metadata/outputs/A1-PROLOGUE-PORTRAIT.json",
+      "record": "metadata/production.html#A1-PROLOGUE-PORTRAIT"
+    },
+    {
+      "path": "media/prologue.mp4",
+      "format": "MP4",
+      "bytes": 58339509,
+      "resolution": "1440 × 810 px",
+      "sha256": "ffca71cb3ca0fe190e9992019b30327fcd6ffa1d7759f962fc04d83b2a358506",
+      "output_id": "A1-PROLOGUE-WIDE",
+      "metadata": "metadata/outputs/A1-PROLOGUE-WIDE.json",
+      "record": "metadata/production.html#A1-PROLOGUE-WIDE"
+    },
+    {
+      "path": "media/prologue.vtt",
+      "format": "VTT",
+      "bytes": 1922,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "7e0165fd5735e8607a4c96d978b5d218921466962f704da69821c49abde77dd8",
+      "output_id": "A1-PROLOGUE-VTT",
+      "metadata": "metadata/outputs/A1-PROLOGUE-VTT.json",
+      "record": "metadata/production.html#A1-PROLOGUE-VTT"
+    }
+  ],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

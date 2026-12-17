@@ -1,0 +1,42 @@
+{
+  "id": "V8",
+  "group": "Images and collections",
+  "title": "Hussey’s 1833 patent",
+  "creator_or_custodian": "Obed Hussey, 31 December 1833",
+  "locator": "United States Patent Office, patent 7928X. PDF p. 1, drawing sheet. Specification begins on p. 2.",
+  "what_it_supports": "The drawings show the cutting teeth, gears and wheel of an early reaper.",
+  "limit": "The patent predates the Great Exhibition by eighteen calendar years. It cannot identify the precise machine in the 1851 trials.",
+  "use_and_edits": "Evidence gallery. Compare the 1833 drawing with V7.",
+  "rights": "Public domain in the US · United States Patent Office via Google Patents · Full sheet rendered in greyscale",
+  "source": "https://patentimages.storage.googleapis.com/54/76/d0/c1713b6c04152d/USX7928.pdf",
+  "related_records": "Patent record https://patents.google.com/patent/USX7928I1/en",
+  "local_image": "media/hussey-1833.png",
+  "sha256_local_image": "c7cce6853b3528846d237481608185b2a949b9798c9c7bfc265b3e816264921c",
+  "object_date": "1833-12-31",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Named inventor. The United States Patent Office issued the patent.",
+  "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "PyMuPDF rendered PDF page 1 at 240 dpi with the greyscale setting. The PNG preserves the whole sheet to support direct comparison. The specification begins on PDF page 2.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "PNG",
+  "size_bytes": 115199,
+  "resolution": "1856 × 2727 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file.",
+  "related_ids": "V7 X5 H2",
+  "id_copy": "metadata/files/V8-hussey-1833.png",
+  "record_file": "metadata/records/V8.json",
+  "register_page": "metadata/index.html#V8",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Patent record",
+      "url": "https://patents.google.com/patent/USX7928I1/en"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

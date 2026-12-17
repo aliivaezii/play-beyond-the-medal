@@ -1,0 +1,46 @@
+{
+  "id": "V5",
+  "group": "Images and collections",
+  "title": "McCormick Reaper, 1845",
+  "creator_or_custodian": "Cyrus Hall McCormick, patent drawing reproduced by George Iles",
+  "locator": "Leading American Inventors (1912), p. 300, as identified in the Commons summary.",
+  "what_it_supports": "The drawing shows the reel, cutting teeth and platform of McCormick’s 1845 design.",
+  "limit": "The patent predates the Great Exhibition. This illustration cannot confirm the exact configuration of the machine tested in 1851.",
+  "use_and_edits": "Evidence gallery. Opening assignment. Later reproduction of a pre-trial design.",
+  "rights": "Wikimedia Commons · Public domain in the US",
+  "source": "https://commons.wikimedia.org/wiki/File:McCormick_Reaper,_1845.jpg",
+  "related_records": "Iles, p. 300 https://books.google.com/books?id=UV0oAAAAYAAJ&pg=PA300 | Source image https://upload.wikimedia.org/wikipedia/commons/0/0e/McCormick_Reaper%2C_1845.jpg",
+  "local_image": "media/mccormick-reaper.jpg",
+  "sha256_local_image": "9442cdba5a05e775686aea90297e866c14a33c2cd6cf5f2562be68aae77c1757",
+  "object_date": "1845 design reproduced in 1912.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Inventor and later reproducing author.",
+  "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "The Commons download preserves a later reproduction. The opening uses the drawing to introduce a reaper. Compare it with the patent sheet in V7.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "JPEG",
+  "size_bytes": 353673,
+  "resolution": "1778 × 898 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "V7 X5 H1",
+  "id_copy": "metadata/files/V5-mccormick-reaper.jpg",
+  "record_file": "metadata/records/V5.json",
+  "register_page": "metadata/index.html#V5",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Iles, p. 300",
+      "url": "https://books.google.com/books?id=UV0oAAAAYAAJ&pg=PA300"
+    },
+    {
+      "label": "Source image",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/McCormick_Reaper%2C_1845.jpg"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

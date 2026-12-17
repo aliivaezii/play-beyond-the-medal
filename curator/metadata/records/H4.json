@@ -1,0 +1,54 @@
+{
+  "id": "H4",
+  "group": "Images and collections",
+  "title": "John Joseph Mechi",
+  "creator_or_custodian": "Cundall, Downes & Co., London · Rijksmuseum",
+  "locator": "RP-F-F25419-B, albumen print opposite p. 9 in A Walk from London to John O’Groat’s, circa 1859 to 1864.",
+  "what_it_supports": "The museum identifies Mechi in the photograph. The facing page links him to Tiptree, where Johnson describes the farm trial.",
+  "limit": "The photograph postdates the trial. The detail shows Mechi seated and omits the facing page.",
+  "use_and_edits": "People gallery. Historical portrait. The photograph postdates the trial. The detail shows Mechi seated and omits the facing page.",
+  "rights": "Rijksmuseum · Public Domain Mark 1.0",
+  "source": "https://id.rijksmuseum.nl/200348912",
+  "related_records": "Portrait and facing page https://iiif.micr.io/EIWAb/full/2200,/0/default.jpg | Museum catalogue https://www.rijksmuseum.nl/nl/collectie/object/Portret-van-de-zilversmid-uitvinder-en-bankier-John-Joseph-Mechi--e7495e3e5b97cfd61e679eb7fca3d6c6 | Farm, Historic England https://historicengland.org.uk/listing/the-list/list-entry/1224973 | IIIF portrait crop https://iiif.micr.io/EIWAb/1465,1550,810,925/648,/0/default.jpg",
+  "local_image": "media/mechi.jpg",
+  "sha256_local_image": "4a7c0ba7272e533d59840dff59753fced2cc741f2cb64981fa944d164f5db120",
+  "object_date": "Circa 1859–1864, per the catalogue.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Photographic studio and museum custodian.",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "The Rijksmuseum IIIF service supplied region 1465,1550,810,925 at requested width 648 pixels and rotation 0°. The book opening links Mechi to the farm.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "JPEG",
+  "size_bytes": 91696,
+  "resolution": "648 × 740 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest.",
+  "related_ids": "J1 V1 G3",
+  "id_copy": "metadata/files/H4-mechi.jpg",
+  "record_file": "metadata/records/H4.json",
+  "register_page": "metadata/index.html#H4",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Portrait and facing page",
+      "url": "https://iiif.micr.io/EIWAb/full/2200,/0/default.jpg"
+    },
+    {
+      "label": "Museum catalogue",
+      "url": "https://www.rijksmuseum.nl/nl/collectie/object/Portret-van-de-zilversmid-uitvinder-en-bankier-John-Joseph-Mechi--e7495e3e5b97cfd61e679eb7fca3d6c6"
+    },
+    {
+      "label": "Farm, Historic England",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1224973"
+    },
+    {
+      "label": "IIIF portrait crop",
+      "url": "https://iiif.micr.io/EIWAb/1465,1550,810,925/648,/0/default.jpg"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "J2",
+  "group": "Printed evidence",
+  "title": "A correspondent ranks the machines",
+  "creator_or_custodian": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+  "locator": "Printed p. 16, section introduced by the 21 August date, final paragraph above India Rubber Fabrics. PDF p. 22.",
+  "what_it_supports": "The correspondent describes another trial on Pusey’s farm and calls McCormick’s machine the best.",
+  "limit": "This is a press interpretation. The passage gives no precise site. It differs from Pusey’s stated test.",
+  "use_and_edits": "The jury room aligns the selectable “best” with the report wording. The map and film use the press account. A field label citing J2 illustrates the correspondent’s account of the later trial. Guided labels carry a “2 views compared” stamp. Independent writing remains unstamped.",
+  "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+  "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+  "related_records": "Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Unlocated records gis/unlocated.csv | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js | Guided QGIS comparison lab.js",
+  "local_image": "media/rodgers16.jpg",
+  "sha256_local_image": "83e466a7b5f58e25589ba440a70031cc1ad5614c16321ffd6e02fd77f2ff00be",
+  "object_date": "Account under 21 August 1851, reprinted in 1852.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Newspaper correspondent, individual name unknown in the cited passage. Rodgers reproduced the text.",
+  "place": "Pusey’s farm. Exact site unknown. The account gives no precise field (U1).",
+  "coordinates": "Unknown. See the unlocated records table.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "The press view in plays.js isolates x 75, y 1210, width 1110 and height 222 pixels. The selectable word “best” aligns with S3 as the view changes. The final comparison uses the ranking (x 74, y 1310, 1105 × 105) or the later farm (x 71, y 1209, 1109 × 112). A field label citing J2 uses x 68, y 1223, 1128 × 297 in the original JPEG. Open the full page for context.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "JPEG",
+  "size_bytes": 776833,
+  "resolution": "1243 × 2100 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "S3 J1 H3",
+  "id_copy": "metadata/files/J2-rodgers16.jpg",
+  "record_file": "metadata/records/J2.json",
+  "register_page": "metadata/index.html#J2",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Edition and rights",
+      "url": "https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf"
+    },
+    {
+      "label": "Unlocated records",
+      "url": "gis/unlocated.csv"
+    },
+    {
+      "label": "Activity implementation",
+      "url": "plays.js"
+    },
+    {
+      "label": "Curatorial decisions",
+      "url": "curator.js"
+    },
+    {
+      "label": "Final reading and independent writing",
+      "url": "defence.js"
+    },
+    {
+      "label": "Guided label choices",
+      "url": "studio.js"
+    },
+    {
+      "label": "Guided QGIS comparison",
+      "url": "lab.js"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

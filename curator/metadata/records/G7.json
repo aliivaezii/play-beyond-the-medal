@@ -1,0 +1,58 @@
+{
+  "id": "G7",
+  "group": "Places and coordinates",
+  "title": "Sherfield Building",
+  "creator_or_custodian": "OpenStreetMap contributors",
+  "locator": "Way 110085221, matched by building name and postcode via Nominatim.",
+  "what_it_supports": "The building provides a map point for the Commission’s address.",
+  "limit": "Building level only. We do not locate the archive room.",
+  "use_and_edits": "P4 building geometry.",
+  "rights": "© OpenStreetMap contributors · Open Database Licence 1.0",
+  "source": "https://www.openstreetmap.org/way/110085221",
+  "related_records": "Licence https://www.openstreetmap.org/copyright | Lookup https://nominatim.openstreetmap.org/search?q=Sherfield%20Building%2C%20London&format=jsonv2 | Coordinates gis/places.geojson | Map methods gis/guide.html | Guided QGIS comparison lab.js",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "Revision date unknown. The source notes identify a live way without a version timestamp.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Community mapping contributors.",
+  "place": "Sherfield Building, London, England. This is the present contact building. The room is unknown.",
+  "coordinates": "P4 · Royal Commission Archive · [-0.1776083, 51.4986669] · Sherfield Building, contact address",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "Nominatim supplied a building reference for the Commission address. We use a single point and retain the OpenStreetMap way identifier. Match the Commission address at Imperial College London to the building via Nominatim.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "G5 V2",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/G7.json",
+  "register_page": "metadata/index.html#G7",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Licence",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "label": "Lookup",
+      "url": "https://nominatim.openstreetmap.org/search?q=Sherfield%20Building%2C%20London&format=jsonv2"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    },
+    {
+      "label": "Guided QGIS comparison",
+      "url": "lab.js"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

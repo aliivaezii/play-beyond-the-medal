@@ -1,0 +1,39 @@
+{
+  "id": "A1-LICENSE-DM-SANS-TXT",
+  "group": "Type and supporting software",
+  "title": "DM Sans · licence",
+  "description": "Local type for the exhibition and its supporting pages.",
+  "creator_roles": "The DM Sans Project Authors · typeface. Copyright 2014 per the bundled licence.",
+  "object_date": "Original release date unknown from the supplied package. Included in the 2026-12-17 edition.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1",
+  "sources": "https://github.com/googlefonts/dm-fonts",
+  "paradata": "The team packaged the WOFF2 font and its licence for offline access. Original font build settings are unknown from the licence file.",
+  "rights": "SIL Open Font License 1.1. Consult the supplied text for redistribution conditions.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "Plain text",
+  "size_bytes": 4482,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "media/LICENSE-dm-sans.txt",
+  "download_filename": "A1-LICENSE-DM-SANS-TXT-LICENSE-dm-sans.txt",
+  "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+  "record_file": "metadata/outputs/A1-LICENSE-DM-SANS-TXT.json",
+  "register_page": "metadata/production.html#A1-LICENSE-DM-SANS-TXT",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

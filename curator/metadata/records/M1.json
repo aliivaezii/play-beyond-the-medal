@@ -1,0 +1,233 @@
+{
+  "id": "M1",
+  "group": "Maps, methods and production",
+  "title": "Modern basemaps",
+  "creator_or_custodian": "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors",
+  "locator": "Planet release 20261214_190122_pt, zooms 10, 13 and 14. See the GIS notes for extents and methods.",
+  "what_it_supports": "Four north-up views use the same Web Mercator projection. We selected features, styled the cartography and added place labels.",
+  "limit": "These roads, buildings and green spaces give modern context. They supply no evidence of an 1851 route.",
+  "use_and_edits": "Modern region and detail images. See gis/tiles.csv for the sources and hashes.",
+  "rights": "OpenStreetMap data under ODbL 1.0 · OpenMapTiles schema · Original display styling",
+  "source": "https://www.openstreetmap.org/copyright",
+  "related_records": "OpenFreeMap https://openfreemap.org/ | OpenMapTiles https://openmaptiles.org/ | Tile metadata https://tiles.openfreemap.org/planet | Coordinates gis/places.geojson | Map methods gis/guide.html | Tile inventory gis/tiles.csv",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "2026-12-14 release 20261214_190122_pt.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Data contributors, vector schema authors and tile provider. Beyond the Medal styled the maps.",
+  "place": "Regional view and three local views for London, Essex and Windsor. Web Mercator, EPSG:3857.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference | P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark | P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark | P4 · Royal Commission Archive · [-0.1776083, 51.4986669] · Sherfield Building, contact address",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees. Map images use EPSG:3857 in metres.",
+  "paradata": "The project styled modern vector tiles in Python at zooms 10, 13 and 14. Four PNGs retain their world files and projection metadata. Leaflet displays them offline. Rasterio created lossless tiled GeoTIFF copies in EPSG:3857 for the browser engine. See gis/tiles.csv for the source checksums.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Package resources · CSV, PGW, PNG, TIFF, XML",
+  "size_bytes": 11951482,
+  "resolution": "2000 × 1280 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "File size is the combined size of the listed local resources. See the item JSON for each file’s dimensions and checksum. Each asset has an ID, a suggested download name and a separate production record.",
+  "related_ids": "M2 G2 G3 G4 G7",
+  "id_copy": "See the individual file records at metadata/production.html. Each JSON filename carries a production ID.",
+  "record_file": "metadata/records/M1.json",
+  "register_page": "metadata/index.html#M1",
+  "associated_files": "gis/region.png | gis/region.pgw | gis/region.png.aux.xml | gis/london.png | gis/london.pgw | gis/london.png.aux.xml | gis/essex.png | gis/essex.pgw | gis/essex.png.aux.xml | gis/windsor.png | gis/windsor.pgw | gis/windsor.png.aux.xml | gis/tiles.csv | qgis/raster/region.tif | qgis/raster/london.tif | qgis/raster/essex.tif | qgis/raster/windsor.tif",
+  "links": [
+    {
+      "label": "OpenFreeMap",
+      "url": "https://openfreemap.org/"
+    },
+    {
+      "label": "OpenMapTiles",
+      "url": "https://openmaptiles.org/"
+    },
+    {
+      "label": "Tile metadata",
+      "url": "https://tiles.openfreemap.org/planet"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    },
+    {
+      "label": "Tile inventory",
+      "url": "gis/tiles.csv"
+    }
+  ],
+  "asset_manifest": [
+    {
+      "path": "gis/region.png",
+      "format": "PNG",
+      "bytes": 2951137,
+      "resolution": "2000 × 1280 px",
+      "sha256": "e8d6fc90e0d0d4ed040f1f59d55450299554b15cac27709517c7b5f20fe657fc",
+      "output_id": "M1-REGION-PNG",
+      "metadata": "metadata/outputs/M1-REGION-PNG.json",
+      "record": "metadata/production.html#M1-REGION-PNG"
+    },
+    {
+      "path": "gis/region.pgw",
+      "format": "PGW",
+      "bytes": 78,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "9d831a803d307e695f44340b6a744c4f27e169c3775807a17f4f28bb80f69c4b",
+      "output_id": "M1-REGION-PGW",
+      "metadata": "metadata/outputs/M1-REGION-PGW.json",
+      "record": "metadata/production.html#M1-REGION-PGW"
+    },
+    {
+      "path": "gis/region.png.aux.xml",
+      "format": "XML",
+      "bytes": 1321,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "9a9c6f48347e08a16a72385a9d149d16d3d1f038d2d0a9a3d9c8a7175534503e",
+      "output_id": "M1-REGION-PAM",
+      "metadata": "metadata/outputs/M1-REGION-PAM.json",
+      "record": "metadata/production.html#M1-REGION-PAM"
+    },
+    {
+      "path": "gis/london.png",
+      "format": "PNG",
+      "bytes": 1495428,
+      "resolution": "2000 × 1280 px",
+      "sha256": "5d26a6201b455dc771a05e0edf5afcb5ef34832a9ee59623192c55a8c9d3970f",
+      "output_id": "M1-LONDON-PNG",
+      "metadata": "metadata/outputs/M1-LONDON-PNG.json",
+      "record": "metadata/production.html#M1-LONDON-PNG"
+    },
+    {
+      "path": "gis/london.pgw",
+      "format": "PGW",
+      "bytes": 81,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "da9a4861622556637809119b008c8235bdbcdf07fdc4b768327b53312efefd59",
+      "output_id": "M1-LONDON-PGW",
+      "metadata": "metadata/outputs/M1-LONDON-PGW.json",
+      "record": "metadata/production.html#M1-LONDON-PGW"
+    },
+    {
+      "path": "gis/london.png.aux.xml",
+      "format": "XML",
+      "bytes": 1325,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "54fae5222833b7ae6e167203579ec6f991f9defb841c48f469eb26c644deeefc",
+      "output_id": "M1-LONDON-PAM",
+      "metadata": "metadata/outputs/M1-LONDON-PAM.json",
+      "record": "metadata/production.html#M1-LONDON-PAM"
+    },
+    {
+      "path": "gis/essex.png",
+      "format": "PNG",
+      "bytes": 763083,
+      "resolution": "2000 × 1280 px",
+      "sha256": "72bf432a31c98b470da0be56f6b020aa74ea6db840ebae57023498373e250ec2",
+      "output_id": "M1-ESSEX-PNG",
+      "metadata": "metadata/outputs/M1-ESSEX-PNG.json",
+      "record": "metadata/production.html#M1-ESSEX-PNG"
+    },
+    {
+      "path": "gis/essex.pgw",
+      "format": "PGW",
+      "bytes": 77,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "74a007a69d7d7873e47b419f09d14afc024887a0090aaa6b5ecce71df6709795",
+      "output_id": "M1-ESSEX-PGW",
+      "metadata": "metadata/outputs/M1-ESSEX-PGW.json",
+      "record": "metadata/production.html#M1-ESSEX-PGW"
+    },
+    {
+      "path": "gis/essex.png.aux.xml",
+      "format": "XML",
+      "bytes": 1321,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "3ee9c1e2052959a8f67502a51e1d3c6c34cdfb374816561a440f1a6c1e281e47",
+      "output_id": "M1-ESSEX-PAM",
+      "metadata": "metadata/outputs/M1-ESSEX-PAM.json",
+      "record": "metadata/production.html#M1-ESSEX-PAM"
+    },
+    {
+      "path": "gis/windsor.png",
+      "format": "PNG",
+      "bytes": 796398,
+      "resolution": "2000 × 1280 px",
+      "sha256": "b9cdeee613d27d90b24f4aa99cd0fb40205dd8cef4453c8d1a9ad78685e3e512",
+      "output_id": "M1-WINDSOR-PNG",
+      "metadata": "metadata/outputs/M1-WINDSOR-PNG.json",
+      "record": "metadata/production.html#M1-WINDSOR-PNG"
+    },
+    {
+      "path": "gis/windsor.pgw",
+      "format": "PGW",
+      "bytes": 78,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "c0b94bd3fa06b3ea05f9324d49b0c58676f03c2f463d6228dd8ae67e5f1fde5b",
+      "output_id": "M1-WINDSOR-PGW",
+      "metadata": "metadata/outputs/M1-WINDSOR-PGW.json",
+      "record": "metadata/production.html#M1-WINDSOR-PGW"
+    },
+    {
+      "path": "gis/windsor.png.aux.xml",
+      "format": "XML",
+      "bytes": 1323,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "b17f60e89c97b7e94f9766db3a2da69628de2e87ec927c37bcf6f85c0c33e35e",
+      "output_id": "M1-WINDSOR-PAM",
+      "metadata": "metadata/outputs/M1-WINDSOR-PAM.json",
+      "record": "metadata/production.html#M1-WINDSOR-PAM"
+    },
+    {
+      "path": "gis/tiles.csv",
+      "format": "CSV",
+      "bytes": 11552,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "43ff61ad3cd205220b5e0f857ab52caf814d608286fe3923e0385b8bd6af874d",
+      "output_id": "M1-TILES-CSV",
+      "metadata": "metadata/outputs/M1-TILES-CSV.json",
+      "record": "metadata/production.html#M1-TILES-CSV"
+    },
+    {
+      "path": "qgis/raster/region.tif",
+      "format": "TIFF",
+      "bytes": 2886805,
+      "resolution": "2000 × 1280 px",
+      "sha256": "e7b44bb8f6b84dfd0c08750895d9818ebac220ca392142dc3a179fddfecaf3e2",
+      "output_id": "M1-REGION-TIF",
+      "metadata": "metadata/outputs/M1-REGION-TIF.json",
+      "record": "metadata/production.html#M1-REGION-TIF"
+    },
+    {
+      "path": "qgis/raster/london.tif",
+      "format": "TIFF",
+      "bytes": 1499301,
+      "resolution": "2000 × 1280 px",
+      "sha256": "a114dae8273206cbdb3200d2b96521316e5c21635515b8fec0b169a966526f96",
+      "output_id": "M1-LONDON-TIF",
+      "metadata": "metadata/outputs/M1-LONDON-TIF.json",
+      "record": "metadata/production.html#M1-LONDON-TIF"
+    },
+    {
+      "path": "qgis/raster/essex.tif",
+      "format": "TIFF",
+      "bytes": 734373,
+      "resolution": "2000 × 1280 px",
+      "sha256": "0597ca526a089885af3a0b3f58eb944fe6d74a73d072a3948ae637995de04812",
+      "output_id": "M1-ESSEX-TIF",
+      "metadata": "metadata/outputs/M1-ESSEX-TIF.json",
+      "record": "metadata/production.html#M1-ESSEX-TIF"
+    },
+    {
+      "path": "qgis/raster/windsor.tif",
+      "format": "TIFF",
+      "bytes": 807801,
+      "resolution": "2000 × 1280 px",
+      "sha256": "feaa13694d715640546acf91e1d0b4be011cec8e12f16eb5b64c938347a2aecf",
+      "output_id": "M1-WINDSOR-TIF",
+      "metadata": "metadata/outputs/M1-WINDSOR-TIF.json",
+      "record": "metadata/production.html#M1-WINDSOR-TIF"
+    }
+  ],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "A1-LESSON5-PORTRAIT",
+  "group": "Films and captions",
+  "title": "A visitor asks for evidence · portrait",
+  "description": "A photograph illustrates the difference between observation and identification.",
+  "creator_roles": "Beyond the Medal exhibition team · script and voice direction. Kokoro generated the voice. Individual script credits unknown. The team edited the pictures and soundtrack.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 S9 L3",
+  "sources": "production.html | voices.js | media/lesson5.vtt | https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md | https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "paradata": "Kokoro, English voice bf_emma, speed 0.96. Canvas frames encoded with FFmpeg using libx264 at 24 fps, preset veryfast, YUV 4:2:0 and AAC at a target 144 kb/s. Video quality setting CRF 19. Text and source details were positioned for this screen orientation.",
+  "rights": "VSCO 2 Community Edition samples are CC0. The sample licence does not establish a licence for the mixed score. The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "Mira is a fictional guide with a synthetic voice. No live performance was recorded. Consent of people shown in historical material is unknown from the production notes. See individual source records.",
+  "file_format": "MP4 · H.264 video, AAC audio",
+  "size_bytes": 19542357,
+  "resolution": "810 × 1440 px · 464 frames at 24 fps · 19.333 s of video",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "media/lesson5-mobile.mp4",
+  "download_filename": "A1-LESSON5-PORTRAIT-lesson5-mobile.mp4",
+  "sha256": "3fa69c36b952cf1cd825a7b1270668722d755165eb4c1eb62dd4e87e988b6f31",
+  "record_file": "metadata/outputs/A1-LESSON5-PORTRAIT.json",
+  "register_page": "metadata/production.html#A1-LESSON5-PORTRAIT",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "S9",
+      "title": "Following the reaper",
+      "url": "https://commons.wikimedia.org/wiki/File:Following_the_reaper_YORYM-S79.jpg",
+      "credit": "Sydney Harold Smith or collaborators, 1900–1912",
+      "locator": "Yorkshire Museum, YORYM S79. York Museums Trust contribution, Description, Date, Accession number and Permission.",
+      "rights": "York Museums Trust · Public Domain Mark 1.0",
+      "metadata": "metadata/records/S9.json"
+    },
+    {
+      "id": "L3",
+      "title": "Editing and evidence activities",
+      "url": "https://blogs.loc.gov/teachers/2022/05/using-claim-evidence-and-reasoning-cer-with-primary-source-analysis/",
+      "credit": "Library of Congress, Mission US, Columbia University and Adobe",
+      "locator": "Claim, evidence and reasoning. TimeSnap, About. Film Language Glossary, Wipe. Adobe guides to split edits and match cuts.",
+      "rights": "External teaching and design references only.",
+      "metadata": "metadata/records/L3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

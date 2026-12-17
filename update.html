@@ -6,9 +6,43 @@
   <meta name="theme-color" content="#103d3b">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,follow">
-  <link rel="canonical" href="./">
+  <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/curator/" />
+    <meta name="description" content="Did the medal mean “best”? Compare the 1851 accounts, explore a map and build an exhibition label from the evidence." />
+    <meta property="og:title" content="Beyond the Medal · English Curator Edition 3" />
+    <meta property="og:description" content="Did the medal mean “best”? Compare the 1851 accounts, explore a map and build an exhibition label from the evidence." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://aliivaezii.github.io/play-beyond-the-medal/curator/" />
+    <meta property="og:image" content="https://aliivaezii.github.io/play-beyond-the-medal/curator/media/palace-1851.jpg" />
+    <meta property="og:image:alt" content="The Crystal Palace at the Great Exhibition in London, 1851." />
+    <title>Beyond the Medal · English Curator Edition 3</title>
+    <script data-curator-route="3">
+(() => {
+  'use strict';
+  function curatorURL(url) {
+    const language = (url.searchParams.get('lang') || '').toLowerCase();
+    if ((url.searchParams.get('edition') || '').toLowerCase() === 'story' ||
+        ['it','fa','fr','de','es','nl','zh','tr'].includes(language)) return null;
+    const dest = new URL('./curator/', url);
+    dest.search = url.search;
+    dest.hash = url.hash;
+    // Remove only redundant English routing flags. Keep the remaining query
+    // intact, including duplicate keys and percent-encoded values.
+    if (language === 'en') {
+      dest.search = url.search.slice(1).split('&').filter(pair =>
+        (new URLSearchParams(pair).get('lang') || '').toLowerCase() !== 'en'
+      ).join('&');
+    }
+    return dest;
+  }
+  if (!/^https?:$/.test(location.protocol) || navigator.onLine === false) return;
+  const target = curatorURL(new URL(location.href));
+  if (!target) return;
+  window.btmOpeningCurator = true;
+  location.replace(target.href);
+})();
+    </script>
   <link rel="icon" href="exhibit/art/expedition-icon-192.png">
-  <title>Beyond the Medal</title>
   <style>
     @font-face { font-family: DM; src: url(exhibit/art/dm-sans.woff2); font-display: swap }
     @font-face { font-family: Gloock; src: url(exhibit/art/gloock.woff2); font-display: swap }
@@ -65,8 +99,12 @@
   <script>
     (() => {
       'use strict';
+      if (window.btmOpeningCurator) return;
       const $ = selector => document.querySelector(selector);
       const entry = new URL('./', location.href);
+      entry.search = location.search;
+      entry.hash = location.hash;
+      entry.searchParams.set('edition', 'story');
       let language = new URLSearchParams(location.search).get('lang');
       const supported = ['en','it','fa','fr','de','es','nl','zh','tr'];
       if (!supported.includes(language)) {
@@ -213,9 +251,11 @@
         if (!registration?.active || registration.scope !== scope.href) return finish('open');
         if (!navigator.onLine) return finish('offline');
         const response = await fetch('exhibit/expedition-pack.js', {cache: 'no-store'});
-        const version = response.ok && (await response.text()).match(/\bversion\s*:\s*"([0-9a-f]{20})"/)?.[1];
+        const manifest = response.ok ? await response.text() : '';
+        const version = manifest.match(/\bversion\s*:\s*"([0-9a-f]{20})"/)?.[1];
         if (!version || stopped) return finish('unavailable');
-        const cache = 'btm-expedition:' + scope.pathname + 'exhibit/:' + version;
+        const stored = manifest.match(/\bstoryCache\s*:\s*"([0-9a-f]{20})"/)?.[1] || version;
+        const cache = 'btm-expedition:' + scope.pathname + 'exhibit/:' + stored;
         const current = async () => registration.active?.state === 'activated' &&
           registration.active === sw.controller && await caches.has(cache) &&
           await ask(registration.active, version) === 'current';

@@ -1,0 +1,70 @@
+{
+  "id": "G3",
+  "group": "Places and coordinates",
+  "title": "Tiptree Hall",
+  "creator_or_custodian": "Historic England, National Heritage List for England",
+  "locator": "List entry 1224973, Location and Details. National Grid reference TL 89052 14776.",
+  "what_it_supports": "Historic England dates Mechi’s hall to 1843 and links it to his farming unit.",
+  "limit": "The location is for the listed hall. Johnson’s letter supplies the farm visit.",
+  "use_and_edits": "The listing locates the hall at P2. The illustration for a field label citing G3 comes from J1. Guided labels carry a “2 views compared” stamp. Independent writing remains unstamped.",
+  "rights": "Contains public sector information licensed under the Open Government Licence v3.0. No map tiles copied.",
+  "source": "https://historicengland.org.uk/listing/the-list/list-entry/1224973",
+  "related_records": "Open Government Licence https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ | Coordinates gis/places.geojson | Map methods gis/guide.html | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js | Guided QGIS comparison lab.js",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "Hall dated to 1843. Publication date unknown. The cited web record supplies no date in our source notes.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "National list custodian.",
+  "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown.",
+  "coordinates": "P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The location and description identify the hall. We linked the list entry to the name in J1 and S3. The listing cannot supply the route of the machine. Convert TL 89052 14776 from EPSG:27700. Johnson dates the visit to 24 July 1851.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "J1 S3 V1",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/G3.json",
+  "register_page": "metadata/index.html#G3",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Open Government Licence",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    },
+    {
+      "label": "Activity implementation",
+      "url": "plays.js"
+    },
+    {
+      "label": "Curatorial decisions",
+      "url": "curator.js"
+    },
+    {
+      "label": "Final reading and independent writing",
+      "url": "defence.js"
+    },
+    {
+      "label": "Guided label choices",
+      "url": "studio.js"
+    },
+    {
+      "label": "Guided QGIS comparison",
+      "url": "lab.js"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

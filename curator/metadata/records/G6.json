@@ -1,0 +1,46 @@
+{
+  "id": "G6",
+  "group": "Places and coordinates",
+  "title": "Bowring’s set of jury reports",
+  "creator_or_custodian": "Royal Collection Trust",
+  "locator": "Reports to Parliament and Reports of the Juries, opening and final paragraphs.",
+  "what_it_supports": "The selection from the Commission archive includes Edgar Bowring’s four presentation volumes of the 1852 jury reports.",
+  "limit": "The game uses the Smithsonian copy for the scan of page 232.",
+  "use_and_edits": "P4 collection context.",
+  "rights": "Institutional record linked only.",
+  "source": "https://www.rct.uk/group/381/content/collections/royal-commission-for-the-exhibition-of-1851/reports-to-parliament-and-reports-of-the-juries",
+  "related_records": "Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "Jury reports published in 1852. Publication date unknown. The cited web record supplies no date in our source notes.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Publisher of the collection account.",
+  "place": "Sherfield Building, London, England. This is the present contact building. The room is unknown.",
+  "coordinates": "P4 · Royal Commission Archive · [-0.1776083, 51.4986669] · Sherfield Building, contact address",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The collection description documents the presentation volumes. The associated point marks the Commission contact. The page scan in S3 comes from a different copy. Match the Commission address at Imperial College London to the building via Nominatim.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Reference only. External files are not bundled.",
+  "size_bytes": "Not applicable. No local source binary.",
+  "resolution": "Not applicable. No local source binary.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "Register entry and links. Source publication details appear in the locator.",
+  "related_ids": "G5 S3",
+  "id_copy": "Not applicable. This reference has no individual source image.",
+  "record_file": "metadata/records/G6.json",
+  "register_page": "metadata/index.html#G6",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

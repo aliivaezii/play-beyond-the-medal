@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor guide · Beyond the Medal</title>
+<link rel="stylesheet" href="reference.css">
+<link rel="stylesheet" href="notes.css">
+<style>
+.doc header,.doc .foot{flex-wrap:wrap;gap:14px}
+.doc .opening{display:grid;grid-template-columns:1.04fr 1fr;gap:5%;align-items:center}
+.opening h1{font-size:clamp(38px,4.4vw,63px);max-width:15ch;margin:16px 0}
+.doc .opening img{aspect-ratio:1.35;object-fit:cover;object-position:center 55%;margin:0}
+.doc figcaption{line-height:1.5;margin:7px 0 0;color:var(--text)}
+.doc .opening .actions{gap:10px;margin:12px 0 0}
+.doc .try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:17px 0 10px}
+.doc .try img{aspect-ratio:1.75;object-fit:cover;margin:0}
+.doc .try .plan{object-position:center 73%}
+.doc .try .plaque{object-position:center 48%}
+.doc .extras{display:flex;gap:12px 20px;flex-wrap:wrap;font-size:15px;margin-top:16px}
+.doc .trial{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.doc .trial a{min-height:44px}
+.doc .opening .outline,.doc .lesson-link{padding:10px 14px;font-size:14px;min-height:44px}
+.doc section,.doc .opening{scroll-margin:20px}
+.doc section>div,.doc figure{min-width:0}
+.doc section h2{font-size:clamp(25px,2.1vw,30px)}
+.doc .lesson-link{margin:6px 0;gap:9px}
+.doc .lesson-link:before{content:"";border-block:5px solid transparent;border-left:8px solid currentColor}
+.doc .route{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 30px;background:var(--ink);border-radius:4px}
+.doc .route li{margin:0}
+.doc main .route a{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--paper);font-size:15px;text-decoration:none;padding:17px 8px}
+.doc .route a:hover{background:#315750}
+.doc .route b{font-size:12px;color:#edce9e;letter-spacing:.06em}
+.doc .small,.doc .course-note{font-size:14px;line-height:1.55}
+.doc .course-note{margin:14px 0 0;color:#58635b}
+.doc details{background:#efeada;border-left:3px solid #aa723a;margin:15px 0}
+.doc summary{padding:12px 15px;cursor:pointer;line-height:1.45;font-weight:600}
+.doc summary::marker{color:#8e5828}
+.doc details p{padding:0 16px 14px;margin:0;font-size:15px}
+.doc .comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 10px}
+.comparison svg{width:100%;display:block;border-radius:3px}
+.doc .comparison a{display:block}
+.doc .reading-list p{margin:0;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
+.doc .reading-list p:first-child{border-top:none;padding-top:0}
+.doc .foot a{text-decoration:underline}
+.doc a:focus-visible,.doc summary:focus-visible{outline:3px solid #a65c29;outline-offset:3px}
+@media(max-width:850px){
+  .doc .opening{grid-template-columns:1fr;gap:22px}
+  .doc .opening img{aspect-ratio:2.4}
+  .opening h1{max-width:24ch}
+  .doc main .route a{font-size:14px;gap:6px}
+}
+@media(max-width:740px){
+  .doc section{padding-block:23px}
+  .doc section>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .doc section h2{margin:8px 0}
+  .doc .route{display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 22px;padding:6px 8px}
+  .doc main .route a{padding:12px 10px}
+}
+@media(max-width:550px){
+  .doc header .primary{padding:10px 12px;font-size:14px;min-height:44px}
+  .doc .opening img{aspect-ratio:1.7}
+  .doc .opening .outline{padding-inline:11px}
+  .doc .comparison,.doc .try{grid-template-columns:1fr;gap:13px}
+  .doc .eyebrow{letter-spacing:.13em}
+  .doc .eyebrow:before{width:22px}
+}
+@media print{
+  @page{margin:13mm}
+  .doc{width:100%;font-size:10pt}
+  .doc .opening{grid-template-columns:1.1fr 1fr;gap:4%;padding:14px 0}
+  .doc .opening h1{font-size:28pt}
+  .doc .opening img{aspect-ratio:1.6}
+  .doc header,.doc .route,.doc .lesson-link,.doc .actions,.doc .foot{display:none}
+  .doc section{grid-template-columns:24% 1fr;gap:4%;padding:12px 0;break-inside:avoid}
+  .doc section h2{font-size:16pt;margin:6px 0}
+  .doc p,.doc .course-note,.doc details{margin:6px 0}
+  .doc .course-note,.doc .small,.doc figcaption,.doc .reading-list p,.doc details p{font-size:9pt}
+  .doc details::details-content{content-visibility:visible;display:block}
+  .doc summary{padding:7px 10px;display:block}
+  .doc details p{padding:0 10px 7px}
+  .doc .reading-list p{padding:7px 0}
+  .doc .comparison{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body class="doc wrap">
+<header><strong>Beyond the Medal</strong><a class="primary" href="index.html">Open exhibition →</a></header>
+<main>
+<div class="section opening">
+  <div>
+    <span class="eyebrow">Digital Heritage · Visitor guide</span>
+    <h1>Does a medal mean “best”?</h1>
+    <p>Visitors to London’s Great Exhibition in 1851 saw reapers designed by Cyrus McCormick and Obed Hussey. Jurors watched these grain-cutting machines work in the field. <a href="index.html#source-S3">McCormick earned a Council Medal.</a></p>
+    <p>Imagine a museum label that calls his machine the best. Which words would you keep after reading the evidence?</p>
+    <div class="actions">
+      <a class="outline" href="index.html#visit">Interactive orientation →</a>
+      <a class="outline" href="index.html#gallery">Browse the collection</a>
+    </div>
+    <div class="extras"><a href="metadata/index.html">Evidence register</a><a href="production.html">How we made it</a></div>
+  </div>
+  <figure>
+    <a href="index.html#source-I1"><img src="media/interior.jpg" alt="Crowds and displays beneath the vaulted glass roof of the Crystal Palace in Hyde Park."></a>
+    <figcaption><a href="index.html#source-I1">I1 · General View of the Interior</a>, detail. John Absolon and William Telbin, 1851. The Met, 1976.664(3). Public domain.</figcaption>
+  </figure>
+</div>
+<ol class="route" aria-label="Five investigations">
+  <li><a href="#archive"><b>01</b> Archive</a></li>
+  <li><a href="#map"><b>02</b> Map</a></li>
+  <li><a href="#jury"><b>03</b> Jury</a></li>
+  <li><a href="#photo"><b>04</b> Photograph</a></li>
+  <li><a href="#exhibition"><b>05</b> Label</a></li>
+</ol>
+<section id="archive">
+  <div><div><span class="caps">01 · Archive</span><h2>Which year belongs to the event?</h2></div>
+  <a class="outline lesson-link" href="index.html#lesson-1">Practice film 1</a></div>
+  <div><p>Examine the date printed on each document. Whose account are you reading? Decide which passage to keep for your gallery.</p></div>
+</section>
+<section id="map">
+  <div><div><span class="caps">02 · Field trials</span><h2>What can a point locate?</h2></div>
+  <a class="outline lesson-link" href="index.html#lesson-2">Practice film 2</a></div>
+  <div><p>Choose <b>Start guided QGIS</b> on the <a href="index.html#map">field map</a>. Compare the four places with the 1851 results and inspect the Unlocated table. Read Johnson’s letter before choosing a landmark. Try the <a href="gis/guide.html">field guide</a> or compare <a href="index.html#palace-map">two maps of London</a>.</p></div>
+</section>
+<section id="jury">
+  <div><div><span class="caps">03 · Jury room</span><h2>Who said “best”?</h2></div>
+  <a class="outline lesson-link" href="index.html#lesson-3">Practice film 3</a></div>
+  <div><p>Read the press account alongside the official report. Look for the rule governing the award. Which details change when the author discusses different crops?</p></div>
+</section>
+<section id="photo">
+  <div><div><span class="caps">04 · Photograph</span><h2>Who enters the picture?</h2></div>
+  <a class="outline lesson-link" href="index.html#lesson-4">Practice film 4</a></div>
+  <div><p>Widen the photograph and mark three people. Inspect the date before comparing the second image. What would you ask a worker about the harvest?</p></div>
+</section>
+<section id="exhibition">
+  <div><div><span class="caps">05 · Exhibition</span><h2>What would you put on the label?</h2></div>
+  <a class="outline lesson-link" href="index.html#lesson-5">Practice film 5</a></div>
+  <div><p>Collect four findings to unlock the exhibition. Choose a story, compare two views and defend your caption. Choose museum wording or write your own draft. The guided stamp records a comparison. Independent writing needs a human reader.</p><p><a href="index.html?practice=label">Rehearse the label</a> in a separate visit. Rehearsal saves no progress and earns no credit. The fifth practice film covers free writing.</p></div>
+</section>
+<section id="visit">
+  <div><div><span class="caps">Your visit</span><h2>Keeping your work</h2></div></div>
+  <div><p>When your browser allows it, the exhibition saves progress and notes on this device. Avoid entering personal details on a shared device. Review your writing before sharing an export.</p>
+  <p>Mira is a fictional guide with a synthetic voice. AI assisted software development, editorial work and testing. See the <a href="production.html#course">credits</a> and <a href="metadata/production.html">production records</a>.</p></div>
+</section>
+<section id="references">
+  <div><div><span class="caps">Design references</span><h2>Why these choices?</h2></div></div>
+  <div class="reading-list">
+    <p><b>Explore one object.</b> Lesson 5, <i>Artificial intelligence in the context of Digital Heritage</i>, pp. 39–42, shows the <a href="https://museum.unesco.org/">UNESCO Virtual Museum of Stolen Cultural Objects</a>. Its <a href="https://museum.unesco.org/stolen-objects/VM-BG-24-007_Statue_of_the_goddess_AphroditeVenus_bathing/">object viewer for VM-BG-24-007</a> inspired the move from gallery to individual record. UNESCO’s <a href="https://museum.unesco.org/partners/f958a57f-9837-47b7-9f17-bcd722723bed/">account of reconstructing missing surfaces</a> prompted us to make uncertainties visible.</p>
+    <p><b>Collect and defend.</b> <a href="https://www.mission-us.org/timesnap/about/">Mission US, TimeSnap</a> asks learners to select evidence to carry back. Here the Notebook keeps their selections. Lesley Anderson’s <a href="https://blogs.loc.gov/teachers/2022/05/using-claim-evidence-and-reasoning-cer-with-primary-source-analysis/">Library of Congress teaching exercise</a> informed the closing discussion. State a claim, cite the record and explain why it supports the claim.</p>
+    <p><b>Follow the evidence on screen.</b> A <a href="https://www.adobe.com/uk/creativecloud/video/discover/match-cut.html">graphic match</a> aligns “best” across the two accounts. The lessons use a <a href="https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html">J-cut</a> so the next voice line begins before its image. A <a href="https://filmglossary.ccnmtl.columbia.edu/term/wipe/">wipe or circular iris</a> reveals a new view. A split screen keeps two pieces of evidence visible for comparison.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <a href="index.html#visit">Start the visit</a>
+  <a href="index.html#gallery">Explore the collection</a>
+  <a href="gis/guide.html">QGIS field guide</a>
+  <a href="production.html#methods">Film and methods</a>
+</footer>
+</body>
+</html>

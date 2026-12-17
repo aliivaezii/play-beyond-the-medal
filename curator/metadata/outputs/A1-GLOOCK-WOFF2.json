@@ -1,0 +1,39 @@
+{
+  "id": "A1-GLOOCK-WOFF2",
+  "group": "Type and supporting software",
+  "title": "Gloock · web font",
+  "description": "Local type for the exhibition and its supporting pages.",
+  "creator_roles": "The Gloock Project Authors · typeface. Copyright 2022 per the bundled licence.",
+  "object_date": "Original release date unknown from the supplied package. Included in the 2026-12-17 edition.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1",
+  "sources": "https://github.com/duartp/gloock | media/LICENSE-gloock.txt",
+  "paradata": "The team packaged the WOFF2 font and its licence for offline access. Original font build settings are unknown from the licence file.",
+  "rights": "SIL Open Font License 1.1. Consult the supplied text for redistribution conditions.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "WOFF2",
+  "size_bytes": 17576,
+  "resolution": "Scalable outline font. No fixed pixel size.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "media/gloock.woff2",
+  "download_filename": "A1-GLOOCK-WOFF2-gloock.woff2",
+  "sha256": "b862aac1a16f7dafbf1d2f0115a78f3d216c8a8a83ecd154eb4afb54ade82245",
+  "record_file": "metadata/outputs/A1-GLOOCK-WOFF2.json",
+  "register_page": "metadata/production.html#A1-GLOOCK-WOFF2",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal · English curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "W1",
+  "group": "Printed evidence",
+  "title": "A demonstration at Windsor",
+  "creator_or_custodian": "London Daily News account in A Brief Narrative, 1854 collection, reprinted in 1897",
+  "locator": "Printed pp. 64–66, especially p. 65, final paragraph. PDF p. 73.",
+  "what_it_supports": "The newspaper places a trial of Hussey’s machine behind the statue at the end of the Long Walk. It describes cutting fern.",
+  "limit": "A separate demonstration near a landmark supplies no coordinates for the jury’s second trial.",
+  "use_and_edits": "Windsor reference point P3. Reproduced page from the bound account.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "source": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=73",
+  "related_records": "Attribution, p. 64 https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=72 | Book record https://www.loc.gov/item/45052393/ | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "local_image": "media/windsor-073.jpg",
+  "sha256_local_image": "b5abf6419261ca40e4abe8b93e34db42acf7b41696c3d587289d52c6dd9cb24d",
+  "object_date": "1851 demonstration. Exact day unknown from this excerpt. Collection issued in 1854, reprinted in 1897.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Newspaper account. Individual author unknown in this extract.",
+  "place": "Windsor Great Park, England. The statue marks the vicinity of a separate demonstration.",
+  "coordinates": "P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "Page 65 gives a nearby landmark. Page 64 supplies the attribution. We keep the Windsor demonstration separate from the second jury trial.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "JPEG",
+  "size_bytes": 575971,
+  "resolution": "1308 × 2100 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "W2 G4 V3",
+  "id_copy": "metadata/files/W1-windsor-073.jpg",
+  "record_file": "metadata/records/W1.json",
+  "register_page": "metadata/index.html#W1",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Attribution, p. 64",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=72"
+    },
+    {
+      "label": "Book record",
+      "url": "https://www.loc.gov/item/45052393/"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

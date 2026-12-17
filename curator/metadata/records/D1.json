@@ -1,0 +1,50 @@
+{
+  "id": "D1",
+  "group": "Printed evidence",
+  "title": "Date of the statement",
+  "creator_or_custodian": "Obed Hussey in A Brief Narrative, 1854 collection, reprinted in 1897",
+  "locator": "Printed p. 49, closing lines, scan n56.",
+  "what_it_supports": "The printed name and date place the statement in Baltimore on 1 January 1852.",
+  "limit": "A printed signature line cannot authenticate an autograph. This is a detail from a later edition.",
+  "use_and_edits": "Archive and film. Closing lines cropped from the statement, with an interactive year marker.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "source": "https://archive.org/details/briefnarrativeof01stab/page/n56/mode/1up",
+  "related_records": "Full page https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=57 | Activity implementation plays.js | Curatorial decisions curator.js",
+  "local_image": "media/hussey-signature.webp",
+  "sha256_local_image": "71f119e359f01d0563e2ec735463cb8d0da85cbd7cfe8f12acf8ad7e766d4faa",
+  "object_date": "Account dated 1852-01-01. Collection issued in 1854 and reprinted in 1897.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Author of the statement.",
+  "place": "Baltimore, United States. The closing line gives no street location.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "The WebP detail preserves the printed closing lines. In plays.js a marker identifies the statement year. Open the full page for the surrounding text. The original crop coordinates are unknown.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 39938,
+  "resolution": "1400 × 226 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "D2 S5 H2",
+  "id_copy": "metadata/files/D1-hussey-signature.webp",
+  "record_file": "metadata/records/D1.json",
+  "register_page": "metadata/index.html#D1",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Full page",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=57"
+    },
+    {
+      "label": "Activity implementation",
+      "url": "plays.js"
+    },
+    {
+      "label": "Curatorial decisions",
+      "url": "curator.js"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "M1-TILES-CSV",
+  "group": "Cartography",
+  "title": "Vector tile inventory",
+  "description": "42 tile references across the four modern map views. Individual vector tiles are external.",
+  "creator_roles": "Beyond the Medal exhibition team · selection, styling and georeferencing. OpenFreeMap · tile service. OpenMapTiles · schema. OpenStreetMap contributors · data.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only. Source tiles belong to release 20261214_190122_pt of 2026-12-14.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "London, Essex and Windsor",
+  "coordinates": "Grid indices appear in the inventory. See the four map records for projected bounds.",
+  "coordinate_reference_system": "EPSG:3857 · WGS 84 / Pseudo-Mercator, metres.",
+  "source_ids": "M1",
+  "sources": "https://openfreemap.org/ | https://openmaptiles.org/ | https://www.openstreetmap.org/copyright | gis/guide.html",
+  "paradata": "Python recorded the tile zoom, column, row, source URL, attribution and SHA-256 digest of each uncompressed tile. The package checksum here covers the inventory itself.",
+  "rights": "Cartography by Beyond the Medal using OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors under ODbL 1.0.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "CSV",
+  "size_bytes": 11552,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "gis/tiles.csv",
+  "download_filename": "M1-TILES-CSV-tiles.csv",
+  "sha256": "43ff61ad3cd205220b5e0f857ab52caf814d608286fe3923e0385b8bd6af874d",
+  "record_file": "metadata/outputs/M1-TILES-CSV.json",
+  "register_page": "metadata/production.html#M1-TILES-CSV",
+  "source_records": [
+    {
+      "id": "M1",
+      "title": "Modern basemaps",
+      "url": "https://www.openstreetmap.org/copyright",
+      "credit": "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors",
+      "locator": "Planet release 20261214_190122_pt, zooms 10, 13 and 14. See the GIS notes for extents and methods.",
+      "rights": "OpenStreetMap data under ODbL 1.0 · OpenMapTiles schema · Original display styling",
+      "metadata": "metadata/records/M1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "M1-ESSEX-PGW",
+  "group": "Cartography",
+  "title": "Tiptree Hall, Essex · world file",
+  "description": "One of four modern reference views. Historical points form a separate layer.",
+  "creator_roles": "Beyond the Medal exhibition team · selection, styling and georeferencing. OpenFreeMap · tile service. OpenMapTiles · schema. OpenStreetMap contributors · data.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only. Source tiles belong to release 20261214_190122_pt of 2026-12-14.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Tiptree Hall, Essex",
+  "coordinates": "West 76365.171, south 6760991.311, east 89278.232, north 6769255.670 m. Pixel spacing 6.4565 × 6.4565 m.",
+  "coordinate_reference_system": "EPSG:3857 · WGS 84 / Pseudo-Mercator, metres.",
+  "source_ids": "M1 M2",
+  "sources": "https://openfreemap.org/ | https://openmaptiles.org/ | https://www.openstreetmap.org/copyright | gis/guide.html | gis/tiles.csv | gis/essex.png",
+  "paradata": "8 tile entries at zoom 13. The six world-file coefficients place pixel centres in map coordinates. Keep the original basename beside its PNG and projection file.",
+  "rights": "Cartography by Beyond the Medal using OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors under ODbL 1.0.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "PNG world file",
+  "size_bytes": 77,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "gis/essex.pgw",
+  "download_filename": "M1-ESSEX-PGW-essex.pgw",
+  "sha256": "74a007a69d7d7873e47b419f09d14afc024887a0090aaa6b5ecce71df6709795",
+  "record_file": "metadata/outputs/M1-ESSEX-PGW.json",
+  "register_page": "metadata/production.html#M1-ESSEX-PGW",
+  "source_records": [
+    {
+      "id": "M1",
+      "title": "Modern basemaps",
+      "url": "https://www.openstreetmap.org/copyright",
+      "credit": "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors",
+      "locator": "Planet release 20261214_190122_pt, zooms 10, 13 and 14. See the GIS notes for extents and methods.",
+      "rights": "OpenStreetMap data under ODbL 1.0 · OpenMapTiles schema · Original display styling",
+      "metadata": "metadata/records/M1.json"
+    },
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -1,0 +1,131 @@
+{
+  "id": "M2",
+  "group": "Maps, methods and production",
+  "title": "Reference systems and filtering",
+  "creator_or_custodian": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+  "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+  "what_it_supports": "The QGIS lab runs four supplied expressions on the project layer. Each query returns matching records. The project stores longitude before latitude in WGS 84.",
+  "limit": "Keeping uncertain sites off the layer is our curatorial choice.",
+  "use_and_edits": "Filter the points by period. The project keeps two unresolved places in a separate table. Check the badge for QGIS Core or the labelled browser preview.",
+  "rights": "Technical documentation linked only.",
+  "source": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+  "related_records": "Projections https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html | GeoJSON https://www.rfc-editor.org/rfc/rfc7946#section-4 | QGIS Core in the browser https://github.com/qgis/qgis-js/tree/v4.4.0 | Engine credits and reproducibility qgis/README.txt | Unlocated records gis/unlocated.csv | Coordinates gis/places.geojson | Map methods gis/guide.html | Guided QGIS comparison lab.js",
+  "local_image": "Not applicable. This reference has no individual source image.",
+  "sha256_local_image": "Not applicable. This reference has no individual source image.",
+  "object_date": "QGIS 3.44 documentation and RFC 7946. Exact publication dates unknown from the project notes.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Software documentation and technical standard publishers.",
+  "place": "The same landscape as M1. The GeoJSON point layer uses WGS 84, EPSG:4326.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference | P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark | P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark | P4 · Royal Commission Archive · [-0.1776083, 51.4986669] · Sherfield Building, contact address",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "paradata": "The project used pyproj to transform British grid references. The expression \"period\" = '1851' selects P1, P2 and P3. The table keeps U1 and U2 without geometry. QGIS Core 4.4.0 evaluates the browser requests and temporarily filters Places for display. See qgis/README.txt for the exact build, settings and limits.",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "Package resources · CSV, GEOJSON, JS, QGS, TXT, WASM",
+  "size_bytes": 70991893,
+  "resolution": "Not applicable. Linked vector, table and project files.",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "File size is the combined size of the listed local resources. See the item JSON for each file’s dimensions and checksum. Each asset has an ID, a suggested download name and a separate production record.",
+  "related_ids": "M1 J2 S9",
+  "id_copy": "See the individual file records at metadata/production.html. Each JSON filename carries a production ID.",
+  "record_file": "metadata/records/M2.json",
+  "register_page": "metadata/index.html#M2",
+  "associated_files": "gis/places.geojson | gis/unlocated.csv | gis/Beyond_the_Medal.qgs | qgis/README.txt | qgis/qgis-worker.js | qgis/runtime/dist/assets/wasm/qgis-js.wasm",
+  "links": [
+    {
+      "label": "Projections",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html"
+    },
+    {
+      "label": "GeoJSON",
+      "url": "https://www.rfc-editor.org/rfc/rfc7946#section-4"
+    },
+    {
+      "label": "QGIS Core in the browser",
+      "url": "https://github.com/qgis/qgis-js/tree/v4.4.0"
+    },
+    {
+      "label": "Engine credits and reproducibility",
+      "url": "qgis/README.txt"
+    },
+    {
+      "label": "Unlocated records",
+      "url": "gis/unlocated.csv"
+    },
+    {
+      "label": "Coordinates",
+      "url": "gis/places.geojson"
+    },
+    {
+      "label": "Map methods",
+      "url": "gis/guide.html"
+    },
+    {
+      "label": "Guided QGIS comparison",
+      "url": "lab.js"
+    }
+  ],
+  "asset_manifest": [
+    {
+      "path": "gis/places.geojson",
+      "format": "GEOJSON",
+      "bytes": 4268,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "211cf888e31390fa4406a0580a939cbd19b0f644b555db8991bad140402e5ec8",
+      "output_id": "M2-GIS-PLACES-GEOJSON",
+      "metadata": "metadata/outputs/M2-GIS-PLACES-GEOJSON.json",
+      "record": "metadata/production.html#M2-GIS-PLACES-GEOJSON"
+    },
+    {
+      "path": "gis/unlocated.csv",
+      "format": "CSV",
+      "bytes": 396,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "a7fce99f67b91e54efb7afa14ce95ee1661a9b301a3dcf5856a51bdb3caee3bf",
+      "output_id": "M2-GIS-UNLOCATED-CSV",
+      "metadata": "metadata/outputs/M2-GIS-UNLOCATED-CSV.json",
+      "record": "metadata/production.html#M2-GIS-UNLOCATED-CSV"
+    },
+    {
+      "path": "gis/Beyond_the_Medal.qgs",
+      "format": "QGS",
+      "bytes": 38770,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "08522ee94f019b893edbcfa204e35e849479bb62c1c2bad5003818b4952c72b1",
+      "output_id": "M2-GIS-BEYOND-THE-MEDAL-QGS",
+      "metadata": "metadata/outputs/M2-GIS-BEYOND-THE-MEDAL-QGS.json",
+      "record": "metadata/production.html#M2-GIS-BEYOND-THE-MEDAL-QGS"
+    },
+    {
+      "path": "qgis/README.txt",
+      "format": "TXT",
+      "bytes": 5940,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "53b7676d25565c7e10734c32556210e2415131019f05eb874d2155e6ac6b8e73",
+      "output_id": "M2-QGIS-README-TXT",
+      "metadata": "metadata/outputs/M2-QGIS-README-TXT.json",
+      "record": "metadata/production.html#M2-QGIS-README-TXT"
+    },
+    {
+      "path": "qgis/qgis-worker.js",
+      "format": "JS",
+      "bytes": 5639,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "1d3d9232010b628ac339d55385a6884ab454aff82f5397d18ff8acfb94529350",
+      "output_id": "M2-QGIS-QGIS-WORKER-JS",
+      "metadata": "metadata/outputs/M2-QGIS-QGIS-WORKER-JS.json",
+      "record": "metadata/production.html#M2-QGIS-QGIS-WORKER-JS"
+    },
+    {
+      "path": "qgis/runtime/dist/assets/wasm/qgis-js.wasm",
+      "format": "WASM",
+      "bytes": 70936880,
+      "resolution": "No raster dimensions for this file type.",
+      "sha256": "dab3af959a7fec4b47bd901579ba504c42e70fc4c2842f095ff6b76aebee1048",
+      "output_id": "M2-RUNTIME-QGIS-JS-WASM",
+      "metadata": "metadata/outputs/M2-RUNTIME-QGIS-JS-WASM.json",
+      "record": "metadata/production.html#M2-RUNTIME-QGIS-JS-WASM"
+    }
+  ],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

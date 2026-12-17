@@ -1,0 +1,50 @@
+{
+  "id": "H1",
+  "group": "Images and collections",
+  "title": "Cyrus McCormick",
+  "creator_or_custodian": "George Smillie, engraver · Library of Congress",
+  "locator": "LC-USZ62-27710, catalogue 2004672068, digital image cph.3a28500.",
+  "what_it_supports": "The engraving identifies the inventor whose reaper received a Council Medal. The award appears in the report on p. 232.",
+  "limit": "The date of the engraving is uncertain. This portrait does not place McCormick at the trial.",
+  "use_and_edits": "People gallery. Historical portrait. The date of the engraving is uncertain. This portrait does not place McCormick at the trial.",
+  "rights": "Public domain in the US · Library of Congress image, rights cross-checked against Wikimedia Commons",
+  "source": "https://commons.wikimedia.org/wiki/File:Cyrus_McCormick_engraving.jpg",
+  "related_records": "Library record https://www.loc.gov/pictures/item/2004672068/ | Library image https://tile.loc.gov/storage-services/service/pnp/cph/3a20000/3a28000/3a28500/3a28500r.jpg | Award, p. 232 https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+  "local_image": "media/mccormick.jpg",
+  "sha256_local_image": "28b7d679c48ee54be4e0544ba92432d405d432565600c80f4b2f5d5eeeb0072e",
+  "object_date": "Unknown. The cited records do not securely date this engraving.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal · exhibition team",
+  "creator_roles": "Engraver and holding institution.",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "paradata": "We used the Library of Congress JPEG and checked the reproduction number and rights against the Commons description. The award has a separate source in S3.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "JPEG",
+  "size_bytes": 63224,
+  "resolution": "518 × 640 px",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest. Original capture settings unknown. The project lacks a verified capture log.",
+  "related_ids": "H2 S3 V7",
+  "id_copy": "metadata/files/H1-mccormick.jpg",
+  "record_file": "metadata/records/H1.json",
+  "register_page": "metadata/index.html#H1",
+  "associated_files": "No additional packaged resources assigned.",
+  "links": [
+    {
+      "label": "Library record",
+      "url": "https://www.loc.gov/pictures/item/2004672068/"
+    },
+    {
+      "label": "Library image",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/cph/3a20000/3a28000/3a28500/3a28500r.jpg"
+    },
+    {
+      "label": "Award, p. 232",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up"
+    }
+  ],
+  "asset_manifest": [],
+  "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
+}

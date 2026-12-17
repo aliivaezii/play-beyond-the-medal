@@ -1,0 +1,48 @@
+{
+  "id": "M1-REGION-TIF",
+  "group": "Cartography",
+  "title": "London, Essex and Windsor · QGIS raster",
+  "description": "One of four modern reference views. Historical points form a separate layer.",
+  "creator_roles": "Beyond the Medal exhibition team · selection, styling and georeferencing. OpenFreeMap · tile service. OpenMapTiles · schema. OpenStreetMap contributors · data.",
+  "object_date": "2026-12-17 · Curator edition. First creation date unknown. The release identifies the edition only. Source tiles belong to release 20261214_190122_pt of 2026-12-14.",
+  "record_date": "2026-12-17",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "London, Essex and Windsor",
+  "coordinates": "West -87942.398, south 6670794.423, east 103527.126, north 6793334.919 m. Pixel spacing 95.7348 × 95.7348 m.",
+  "coordinate_reference_system": "EPSG:3857 · WGS 84 / Pseudo-Mercator, metres.",
+  "source_ids": "M1 M2",
+  "sources": "https://openfreemap.org/ | https://openmaptiles.org/ | https://www.openstreetmap.org/copyright | gis/guide.html | gis/tiles.csv | gis/region.png",
+  "paradata": "24 tile entries at zoom 10. Rasterio copied the PNG colour bands, georeferencing and credits into a tiled GeoTIFF with lossless DEFLATE. The browser engine reads this format. The RGB pixels match the PNG.",
+  "rights": "Cartography by Beyond the Medal using OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors under ODbL 1.0.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "GeoTIFF",
+  "size_bytes": 2886805,
+  "resolution": "2000 × 1280 px · RGB",
+  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "runtime_file": "qgis/raster/region.tif",
+  "download_filename": "M1-REGION-TIF-region.tif",
+  "sha256": "e7b44bb8f6b84dfd0c08750895d9818ebac220ca392142dc3a179fddfecaf3e2",
+  "record_file": "metadata/outputs/M1-REGION-TIF.json",
+  "register_page": "metadata/production.html#M1-REGION-TIF",
+  "source_records": [
+    {
+      "id": "M1",
+      "title": "Modern basemaps",
+      "url": "https://www.openstreetmap.org/copyright",
+      "credit": "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors",
+      "locator": "Planet release 20261214_190122_pt, zooms 10, 13 and 14. See the GIS notes for extents and methods.",
+      "rights": "OpenStreetMap data under ODbL 1.0 · OpenMapTiles schema · Original display styling",
+      "metadata": "metadata/records/M1.json"
+    },
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

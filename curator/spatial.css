@@ -1,0 +1,1099 @@
+/* Each passage is a window onto a full page, with the original available in the gallery. */
+#library:has(.fieldSheet) {
+  width: min(840px, 94vw);
+}
+#library:has(.fieldSheet) .inside {
+  padding: clamp(18px, 3vh, 32px) clamp(18px, 4vw, 48px) clamp(18px, 4vh, 42px);
+}
+.fieldSheet h2 {
+  margin: 6px 0 16px;
+  font-size: clamp(26px, 3.8vw, 42px);
+}
+.fieldSheet p {
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.45;
+  margin: 13px 0;
+}
+.fieldSheet .fieldScan {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  background: #fffaf0;
+  box-shadow: 0 4px 12px #492f1217;
+}
+.fieldScan rect {
+  fill: #edb33f55;
+  stroke: #9a5312;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.fieldScan rect:hover {
+  fill: #ffa6006b;
+  stroke: #702a0e;
+}
+.fieldSource {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.34;
+  font-size: 13px;
+  color: #644929;
+  margin-top: 3px;
+}
+.fieldSource .plain {
+  flex-shrink: 0;
+  gap: 5px;
+  font-size: 13px;
+  padding: 8px 0;
+  font-weight: 650;
+}
+.fieldSource .plain:hover {
+  text-decoration: underline;
+}
+.fieldChoices .entry {
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 48px;
+  padding: 0.78em 0.55em;
+  font-size: clamp(15px, 1.12vw, 18px);
+}
+.fieldChoices .entry:hover,
+.fieldChoices .entry:focus-visible {
+  background: #e8d7b6;
+  color: #102620;
+}
+.fieldChoices .entry svg {
+  color: #7a4822;
+}
+.fieldResponse:empty {
+  display: none;
+}
+.fieldResponse:not(:empty) {
+  border-left: 3px solid #98351c;
+  color: #6b2617;
+  background: #f7d9bb;
+  padding: 10px 14px;
+  margin-bottom: 0;
+}
+#library .fieldCredit {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 8px 0;
+  color: #614826;
+}
+#library .fieldImage img {
+  object-fit: contain;
+  background: #dfcfac;
+}
+.fieldViews,
+.fieldAccounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.fieldViews figcaption {
+  font-size: 14px;
+  color: #644929;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.fieldView {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #d3d5ba;
+}
+.fieldView > svg,
+.fieldView img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2000/1280;
+  object-fit: cover;
+}
+.fieldView > span {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  bottom: 0;
+  right: 0;
+  padding: 6px 8px;
+  background: #102620ed;
+  color: var(--ivory);
+  font-size: 12px;
+}
+.fieldAttribution {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #584627;
+}
+.fieldAttribution .ref {
+  margin: 0 0 0 3px;
+  padding: 1px 5px;
+  line-height: 1.4;
+  font-size: 12px;
+  color: #643e17;
+  border-color: #956e36;
+}
+.fieldAccounts {
+  background: #ecdebd;
+  padding: 15px;
+}
+.fieldAccounts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+.fieldAccounts > div p {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 5px 0 auto;
+}
+.fieldAccounts > div:first-child .fieldScan {
+  margin-top: 7%;
+}
+#dispatch .inkbtn.fieldLaunch {
+  margin-top: 1.6vh;
+  font-size: clamp(13px, 1.15vw, 19px);
+  padding: 11px 16px;
+  min-height: 40px;
+  background: var(--pale);
+  color: var(--ink);
+  gap: 10px;
+}
+.geo .cartographer {
+  max-height: calc(100dvh - var(--hud) - var(--foot) - 8px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.geo .mapActions {
+  margin-top: 1.4vh;
+}
+.geo .cartographer h2 {
+  margin-bottom: 1.6vh;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .geo .cartographer {
+    max-height: none;
+    justify-content: safe center;
+  }
+  .geo .cartographer h2 {
+    margin-bottom: 0.55vh;
+  }
+  .geo .mapActions {
+    margin-top: 3px;
+  }
+  #dispatch .inkbtn.fieldLaunch {
+    margin-top: 7px;
+    padding: 7px 14px;
+    min-height: 35px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .geo .cartographer h2 {
+    margin-block: 3px;
+  }
+  #dispatch .inkbtn.fieldLaunch {
+    margin-top: 5px;
+    padding: 6px 11px;
+    min-height: 30px;
+  }
+  .geo .mapActions {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 620px) {
+  .fieldSource,
+  .fieldSource .plain {
+    font-size: 12px;
+  }
+  .fieldSheet h2 {
+    margin: 7px 0 13px;
+  }
+  .fieldViews {
+    gap: 9px;
+  }
+  .fieldViews figcaption {
+    font-size: 12px;
+    min-height: 2.9em;
+  }
+  .fieldView > span {
+    font-size: 10px;
+    padding: 4px;
+    gap: 2px;
+  }
+  .fieldAccounts {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 14px;
+  }
+  .fieldAccounts > div:first-child .fieldScan {
+    margin: 0;
+  }
+  .fieldAccounts > div p {
+    margin: 0;
+    font-size: 14px;
+  }
+  .fieldChoices .entry {
+    padding: 0.65em 0.3em;
+  }
+  .fieldSheet .fieldAttribution {
+    font-size: 11px;
+  }
+}
+.fieldReading {
+  display: none;
+}
+.fieldArt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.fieldArt strong {
+  margin-right: 5px;
+}
+.fieldArt button {
+  padding: 7px 10px;
+  gap: 5px;
+  border: 1px solid #bea878;
+}
+.fieldArt button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+.fieldArt button[aria-pressed='false'] svg {
+  visibility: hidden;
+}
+@media (max-width: 620px) {
+  .fieldReading {
+    display: block;
+    margin: 10px 0;
+    padding: 7px 10px;
+    background: #eadcbf;
+    font:
+      17px/1.35 Georgia,
+      serif;
+    color: #33281f;
+  }
+  .fieldArt {
+    font-size: 13px;
+  }
+  .fieldArt button {
+    padding: 7px 5px;
+  }
+  .fieldArt strong {
+    width: 100%;
+  }
+}
+.geo .mapActions {
+  gap: clamp(7px, 1vw, 16px);
+}
+.fieldResources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .geo .mapActions button {
+    font-size: 11px;
+  }
+  .geo .mapActions button:not(.openFieldLab) svg {
+    display: none;
+  }
+}
+@media (min-width: 380px) and (max-width: 620px) {
+  .fieldArt strong {
+    width: auto;
+    margin-right: 0;
+  }
+  .fieldArt button {
+    padding: 7px 4px;
+    gap: 3px;
+  }
+  .fieldSheet:has(.fieldArt) .fieldChoices .entry {
+    padding-block: 7px;
+  }
+  .fieldSheet:has(.fieldArt) > p {
+    margin: 8px 0;
+  }
+}
+
+/* The guided investigation shows a single decision at a time.
+   The full expression editor and free map use the original lab layout. */
+.labScene.guidedScene {
+  grid-template-columns: minmax(0, 1.35fr) minmax(405px, 1fr);
+  min-height: 0;
+}
+.guidedScene .labDisplay {
+  padding: clamp(14px, 3.8vh, 55px) 2.7vw;
+}
+.guidedScene .labViews {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--pale);
+}
+.guidedScene .labFeedback,
+.guideExpression {
+  font:
+    500 clamp(13px, 1.05vw, 19px) / 1.35 DM,
+    Arial,
+    sans-serif;
+  color: var(--pale);
+  margin: 0;
+}
+.guideExpression {
+  color: var(--gold);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: clamp(12px, 0.95vw, 17px);
+}
+#labMapNote:not([hidden]) {
+  display: block;
+  color: var(--pale);
+  font-size: clamp(13px, 1.08vw, 19px);
+  margin-bottom: 5px;
+}
+.guideMarker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+.guideMarker.preview:after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #fff3d4;
+  background: #aa452d;
+}
+.guideMarker.P4.preview:after {
+  background: #166a53;
+  border-radius: 0;
+}
+.guideMarker b {
+  position: absolute;
+  font-size: clamp(11px, 1vw, 17px);
+  color: #112c27;
+  white-space: nowrap;
+  padding: 0.25em 0.6em;
+  background: #fff8e6;
+  box-shadow: 0 2px 6px #40240e47;
+  bottom: calc(100% + 0.35em);
+  line-height: 1.32;
+}
+.guideMarker.P4 b {
+  bottom: auto;
+  top: calc(100% + 0.35em);
+  background: #125745;
+  color: white;
+}
+.guideMarker.P2 b {
+  right: -0.9em;
+}
+.guideMarker.P3 b {
+  left: -0.9em;
+}
+.labWork.labGuided {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 0;
+  padding: clamp(16px, 4vh, 58px) clamp(24px, 3.6vw, 78px);
+  scroll-padding: 12px;
+  background: linear-gradient(122deg, #142e28, #0b201d 75%);
+  font-size: clamp(15px, 1.16vw, 24px);
+}
+.labGuided > * {
+  flex: none;
+}
+.guideProgress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 clamp(16px, 3.5vh, 40px);
+  padding: 0 0 clamp(10px, 2vh, 28px);
+  border-bottom: 1px solid #e8cc973b;
+  list-style: none;
+  color: #c0cbc3;
+  font-size: clamp(12px, 1vw, 18px);
+}
+.guideProgress li {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 550;
+}
+.guideProgress li span {
+  width: 1.8em;
+  height: 1.8em;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #b6c8c180;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.guideProgress li[aria-current] {
+  color: var(--gold);
+}
+.guideProgress li[aria-current] span {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.guideProgress .passed {
+  color: #b4dfbd;
+}
+.guideProgress .passed span {
+  background: #1b503b;
+  border-color: #76b089;
+}
+.labGuided h2 {
+  font-size: clamp(30px, min(3.12vw, 5.6vh), 65px);
+  line-height: 1.08;
+  margin: 0 0 0.38em;
+  text-wrap: balance;
+  outline: none;
+}
+.labGuided p {
+  margin: 0 0 1.15em;
+  font-size: inherit;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+.guideList,
+.guideRows {
+  margin: 1.35em 0;
+  border-block: 1px solid #edd49a57;
+}
+.guideList > *,
+.comparePlace,
+.guideAnswers button {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  grid-template-columns: 1fr auto;
+  gap: 0.7em;
+  font-size: 0.98em;
+  text-align: left;
+  min-height: max(44px, 3.15em);
+  padding: 0.7em 0.35em;
+  line-height: 1.35;
+}
+.guideList > :first-child,
+.guideRows > :first-child {
+  color: var(--gold);
+  font-size: 0.9em;
+  background: #ffdf960c;
+  font-weight: 650;
+  min-height: 2.55em;
+  padding-block: 0.5em;
+}
+.guideList strong {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 550;
+  color: var(--pale);
+}
+.guideList > * + *,
+.guideRows > * + *,
+.guideAnswers button {
+  border-top: 1px solid #e2d5ae33;
+}
+.comparePlace {
+  grid-template-columns: 1fr 4.1em 4.4em 1em;
+  gap: 0.4em;
+}
+.guideRows .comparePlace:first-child {
+  font-size: 0.98em;
+}
+.comparePlace :is(span, b):not(:first-child) {
+  justify-self: center;
+}
+.comparePlace b {
+  font-weight: 450;
+  color: #cde2d2;
+}
+.comparePlace .absent {
+  color: var(--gold);
+  font-weight: 700;
+}
+.guideAnswers button {
+  grid-template-columns: auto 1fr auto;
+}
+.guideAnswers button span {
+  width: 1.8em;
+  height: 1.8em;
+  display: grid;
+  place-items: center;
+  font-size: 0.88em;
+  color: var(--pale);
+  border: 1px solid #edd49a66;
+  border-radius: 50%;
+}
+.labGuided button:not(.brass) svg {
+  color: var(--gold);
+}
+.labGuided button:not(.brass):is(:hover, :focus-visible) {
+  background: #ffdf9614;
+  color: var(--gold);
+}
+.labGuided button.tryAgain {
+  background: #cb8e4a24;
+}
+.guideEvidence,
+.guideCorrect,
+.guideSummary > div {
+  background: #ffffff0b;
+  border-left: 2px solid #e8c178;
+  padding: 0.83em 1em;
+  margin: 1.15em 0;
+}
+.guideEvidence strong,
+.guideSummary strong {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  line-height: 1.32;
+}
+.guideEvidence em {
+  color: var(--ivory);
+  margin-left: auto;
+  font-style: normal;
+  text-transform: capitalize;
+}
+.guideEvidence p,
+.guideSummary p {
+  font-size: 0.95em;
+  line-height: 1.38;
+  margin: 0.45em 0 0;
+}
+.guideEvidence > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1em;
+  margin-top: 0.4em;
+}
+.guideEvidence a {
+  font-size: 0.85em;
+  color: var(--pale);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+}
+.guidePage .guideCorrect,
+.guideSummary > div {
+  border-color: #8ec59d;
+  background: #80c49a12;
+}
+.guidePage .guideCorrect {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin: 1.4em 0;
+}
+.guideCorrect svg {
+  flex: none;
+  align-self: start;
+  margin-top: 3px;
+}
+.guideSummary strong,
+.guideCorrect svg,
+.guideCorrect b {
+  color: #b4dfbd;
+}
+.labGuided .labNext {
+  padding: 0.87em 1.3em;
+  min-height: 46px;
+  font-size: 1em;
+  white-space: normal;
+}
+.labGuided #labReply:not(:empty) {
+  padding: 0.72em 0.95em;
+  color: #ffe3af;
+  background: #824d2f47;
+  line-height: 1.43;
+  margin-top: 0.75em;
+  font-size: 0.93em;
+}
+.guideHint {
+  font-size: 0.9em;
+  color: var(--pale);
+  margin-top: 0.7em;
+}
+.guideHint summary {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 40px;
+  color: var(--gold);
+}
+.guideHint summary::-webkit-details-marker {
+  display: none;
+}
+.guideHint summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.guideHint p {
+  margin: 0;
+  padding: 0 0 0.5em;
+}
+.labWork .labToGuide {
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 8px;
+  min-height: 36px;
+  border-bottom: 1px solid #f6db9959;
+}
+.geo .cartographer[data-task='layer'] .fieldLaunch,
+.geo .cartographer:not([data-task='fieldMap']) #dispatch .fieldLaunch {
+  background: var(--gold);
+}
+.cartographer[data-task='fieldMap'] .fieldLaunch {
+  margin-right: 1em;
+}
+.cartographer[data-task='fieldMap'] .mapActions button {
+  font-size: clamp(12px, 0.97vw, 17px);
+}
+.geo .cartographer .mapActions {
+  flex-wrap: wrap;
+}
+@media (max-width: 980px), (max-height: 690px) {
+  .labWork.labGuided {
+    padding: 18px 2.45vw;
+    font-size: 15px;
+  }
+  .labScene.guidedScene {
+    grid-template-columns: minmax(0, 1.15fr) minmax(355px, 1fr);
+  }
+  .guideProgress {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+  .labGuided h2 {
+    font-size: clamp(25px, 3.1vw, 35px);
+  }
+  .labGuided #labInstruction,
+  .guideEvidence,
+  .guideList,
+  .guideRows {
+    margin-block: 0.75em;
+  }
+  .guideEvidence,
+  .guideSummary > div {
+    padding: 0.75em;
+  }
+  .labGuided .guideAnswers button {
+    padding-block: 0.58em;
+  }
+  .guidedScene .labDisplay {
+    padding: 2vh 1.65vw;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 650px) {
+  .labScene.guidedScene {
+    grid-template-columns: 100%;
+    grid-template-rows: min(30dvh, 310px) minmax(0, 1fr);
+  }
+  .guidedScene .labDisplay {
+    padding: 6px 12px;
+  }
+  .guidedScene .labCanvas {
+    margin: 5px 0;
+  }
+  .guidedScene .labViews {
+    justify-content: center;
+    gap: 11px;
+  }
+  .guidedScene .labFeedback,
+  .guideExpression {
+    font-size: 11px;
+  }
+  .guidedScene .labCredit {
+    font-size: 9px;
+  }
+  .guidedScene #labMapNote:not([hidden]) {
+    font-size: 11px;
+    line-height: 1.25;
+    margin: 1px 0 3px;
+  }
+  .labWork.labGuided {
+    justify-content: flex-start;
+    padding: 15px 5vw 25px;
+    border: 0;
+    border-top: 1px solid #f6db9959;
+  }
+  .labGuided .labNext {
+    width: 100%;
+  }
+  .guideProgress {
+    margin-bottom: 15px;
+  }
+  .labGuided h2 {
+    font-size: clamp(24px, 6.6vw, 31px);
+    text-wrap: pretty;
+  }
+  .guideMarker b {
+    font-size: 10px;
+  }
+  .guideList > *,
+  .comparePlace,
+  .guideAnswers button {
+    font-size: 0.96em;
+    padding: 0.6em 0.2em;
+  }
+  .guideRows .comparePlace:first-child {
+    font-size: 0.96em;
+  }
+  .guideEvidence > div {
+    margin-top: 4px;
+  }
+  .guideSummary > div {
+    margin: 0.75em 0;
+  }
+  .guideHint {
+    margin-top: 5px;
+  }
+  .guideMarker.P1 b {
+    bottom: 100%;
+  }
+  .guideMarker.P4 b {
+    top: 100%;
+  }
+  .guideMarker.P2 b {
+    bottom: auto;
+    top: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .labWork.labGuided {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .guideProgress {
+    font-size: 11px;
+  }
+  .comparePlace {
+    grid-template-columns: 1fr 3.8em 4.1em 1em;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .labScene.guidedScene {
+    grid-template-rows: 24dvh minmax(0, 1fr);
+  }
+  .guidedScene #labMapNote:not([hidden]) {
+    display: none;
+  }
+  .guideMarker b {
+    font-size: 9px;
+    padding: 0.2em 0.35em;
+  }
+  .guideMarker.P3 b {
+    bottom: auto;
+    top: 100%;
+  }
+  .guideList > *,
+  .comparePlace,
+  .guideAnswers button {
+    padding-block: 0.46em;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .labWork.labGuided {
+    padding: 12px 2.35vw;
+    font-size: 14px;
+  }
+  .guidedScene #labMapNote:not([hidden]) {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .guideMarker.P2 b {
+    bottom: auto;
+    top: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guidePage {
+    animation: guideIn 0.25s ease-out;
+  }
+  @keyframes guideIn {
+    from {
+      opacity: 0.3;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* Compact layouts keep the action above the scroll edge and preserve
+   space around the markers at the smaller map scale. */
+@media (max-height: 740px) and (orientation: portrait), (max-width: 760px) and (orientation: landscape) {
+  .guidePage[data-step='filter'] {
+    display: flex;
+    flex-direction: column;
+  }
+  .guidePage[data-step='filter'] .guideList {
+    order: 1;
+    margin: 10px 0 2px;
+  }
+  .guidePage[data-step='filter'] .guideHint {
+    order: 2;
+  }
+  .guidePage[data-step='review'] .guideSummary {
+    margin-bottom: 4px;
+  }
+  .guideProgress {
+    margin-bottom: 9px;
+    padding-bottom: 7px;
+  }
+  .labGuided #labInstruction {
+    margin: 6px 0 9px;
+  }
+  .labGuided .labNext {
+    padding: 9px 13px;
+    min-height: 42px;
+  }
+  .labGuided h2 {
+    font-size: 23px;
+  }
+  .guideList > *,
+  .comparePlace {
+    min-height: 39px;
+  }
+  .guideRows {
+    margin: 10px 0 0;
+  }
+  .guideEvidence,
+  .guideSummary > div {
+    padding: 8px 10px;
+    margin: 9px 0;
+  }
+  .guideEvidence p,
+  .guideSummary p {
+    margin: 4px 0 0;
+  }
+  .guideHint summary {
+    min-height: 35px;
+  }
+}
+@media (max-width: 360px) {
+  .labHeader.gTop > div {
+    gap: 5px;
+  }
+  .labHeader.gTop > div > span {
+    font-size: 13px;
+  }
+  .labHeader.gTop > div > .labEngine {
+    font-size: 11px;
+  }
+}
+@container (height < 158px) {
+  .guidedScene .guideMarker.P2 b {
+    bottom: 100%;
+    top: auto;
+  }
+  .guidedScene .guideMarker.P3 b {
+    top: 100%;
+    bottom: auto;
+  }
+  .guidedScene .guideMarker.P1 b {
+    left: -1em;
+    bottom: 100%;
+    top: auto;
+  }
+  .guidedScene .guideMarker b {
+    font-size: 10px;
+    padding: 0.18em 0.38em;
+  }
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  #library:has(.fieldSheet) .inside {
+    padding-block: 14px;
+  }
+  .fieldSheet .fieldViews .fieldView {
+    max-height: 25vh;
+  }
+  .fieldSheet h2 {
+    margin-bottom: 10px;
+  }
+  .fieldSheet .fieldChoices .entry {
+    padding-block: 9px;
+  }
+  .fieldSheet p {
+    margin-block: 10px;
+  }
+}
+@media (min-width: 761px) {
+  .geo .locator[data-pin='P2'] b {
+    left: auto;
+    right: 9px;
+    transform: none;
+  }
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  .fieldSheet .fieldViews .fieldView > svg,
+  .fieldSheet .fieldViews .fieldView img {
+    max-height: 25vh;
+  }
+}
+
+@media (max-height: 740px) and (orientation: portrait) {
+  .labScene.guidedScene:has(.guideAnswers) {
+    grid-template-rows: 24dvh auto;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-bottom: 6px;
+  }
+  .labWork.labGuided:has(.guideAnswers) {
+    min-height: max-content;
+    overflow: visible;
+  }
+  .guidePage:has(.guideAnswers) #labInstruction {
+    font-size: 13px;
+  }
+}
+.labGuided #labRows #labReply:not(:empty) {
+  display:block;
+  margin:0;
+  min-height:0;
+}
+
+/* Keep the small controls and retry hint clear of the newspaper type. */
+.fieldReview .briefBar {
+  background: #0b1c19eb;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .fieldReview .rArt::after {
+    background: linear-gradient(#0d201b99, transparent 19%, #0d201be0 47%, #0d201b 82%);
+  }
+}
+/* Keyboard controls on the map and its companion document exercise. */
+.geo .locator:focus-visible {
+  outline: 3px solid #082f2b;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px #fff3cc;
+  border-radius: 50%;
+}
+.geo .locator.today:focus-visible {
+  border-radius: 4px;
+}
+.debate #query:focus {
+  outline: none;
+}
+.report .proofHead {
+  gap: 10px;
+}
+.report .juryText {
+  flex-shrink: 0;
+  margin-left: auto;
+  min-height: 28px;
+  padding: 2px 9px;
+  color: #17362d;
+  border: 1px solid #7855309c;
+  border-radius: 2px;
+  letter-spacing: normal;
+  font: 650 clamp(12px, 1vw, 18px) DM, sans-serif;
+}
+.report .juryText:is(:focus-visible, :hover, [aria-pressed='true']) {
+  background: #19382e;
+  color: #fff3d4;
+}
+.debate .proof:not(.readingJury) :is(.passage > span, .juryMark span) {
+  display: none;
+}
+.report .otherWord {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 25px;
+  min-width: 32px;
+  cursor: crosshair;
+}
+.report .juryMark:enabled {
+  box-shadow: inset 0 -2px #873d238f;
+  background: #ffe79739;
+}
+.report:not(.readingJury) .passage {
+  container-type: inline-size;
+}
+/* Keep the underline tied to the scan even when a touch target is larger than its word. */
+.report:not(.readingJury) .juryMark {
+  box-shadow: none;
+}
+.report:not(.readingJury) .juryMark:is(:enabled, .found)::after {
+  content: '';
+  position: absolute;
+  width: 7.6cqw;
+  height: clamp(1px, .34cqw, 3px);
+  left: 50%;
+  top: calc(50% + 1.65cqw);
+  transform: translateX(-50%);
+  background: #792f1bba;
+}
+.report .juryMark:enabled:is(:hover, :focus-visible) {
+  background: #ffca50a8;
+}
+.report .juryMark:focus-visible {
+  outline: 2px solid #522218;
+  outline-offset: 0;
+}
+.report .juryMark:disabled {
+  opacity: 1;
+  cursor: auto;
+}
+.report.readingJury .passage svg {
+  display: none;
+}
+.report.readingJury .passage {
+  font: clamp(17px, min(2vw, 3.2dvh), 40px)/1.56 Georgia, serif;
+  color: #361f15;
+  cursor: text;
+  text-wrap: pretty;
+}
+.report.readingJury .juryMark {
+  position: static;
+  display: inline;
+  transform: none;
+  width: auto !important;
+  height: auto !important;
+  min-height: 1.4em;
+  padding-inline: .13em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .debate .proof.report.readingJury {
+    width: min(81vw, 770px);
+  }
+  .report.readingJury .passage {
+    font-size: clamp(14px, 3.55dvh, 18px);
+    line-height: 1.34;
+  }
+  .report .juryText {
+    min-height: 23px;
+  }
+  .report .otherWord {
+    min-width: 22px;
+    min-height: 17px;
+  }
+}
