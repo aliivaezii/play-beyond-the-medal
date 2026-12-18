@@ -1,0 +1,39 @@
+{
+  "id": "WEB-H4-PREVIEW",
+  "group": "Image previews",
+  "title": "John Joseph Mechi · preview",
+  "description": "Smaller web copy of H4. The source register retains the full exhibition image.",
+  "creator_roles": "Cundall, Downes & Co., London · Rijksmuseum · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Circa 1859–1864, per the catalogue. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "H4",
+  "sources": "media/mechi.jpg | https://id.rijksmuseum.nl/200348912",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Rijksmuseum · Public Domain Mark 1.0",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 56580,
+  "resolution": "648 × 740 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/mechi.jpg.webp",
+  "download_filename": "WEB-H4-PREVIEW-mechi.jpg.webp",
+  "sha256": "5dc3cd2b1959dee31fd44d42c86e09db6e14a02c0ffdb8ee701a4ab0ee1a74ed",
+  "record_file": "metadata/outputs/WEB-H4-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-H4-PREVIEW",
+  "source_records": [
+    {
+      "id": "H4",
+      "title": "John Joseph Mechi",
+      "url": "https://id.rijksmuseum.nl/200348912",
+      "credit": "Cundall, Downes & Co., London · Rijksmuseum",
+      "locator": "RP-F-F25419-B, albumen print opposite p. 9 in A Walk from London to John O’Groat’s, circa 1859 to 1864.",
+      "rights": "Rijksmuseum · Public Domain Mark 1.0",
+      "metadata": "metadata/records/H4.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

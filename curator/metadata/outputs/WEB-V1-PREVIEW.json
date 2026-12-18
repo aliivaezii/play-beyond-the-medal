@@ -1,0 +1,39 @@
+{
+  "id": "WEB-V1-PREVIEW",
+  "group": "Image previews",
+  "title": "Tiptree Hall and Farm, Essex · preview",
+  "description": "Smaller web copy of V1. The source register retains the full exhibition image.",
+  "creator_roles": "William Brown, between 1850 and 1860 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1850–1860, per the catalogue. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown.",
+  "coordinates": "P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "V1",
+  "sources": "media/tiptree-hall.jpg | https://collections.britishart.yale.edu/catalog/tms:1351",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Yale Center for British Art, Paul Mellon Collection · Public domain · Google Art Project via Wikimedia Commons",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 32162,
+  "resolution": "780 × 537 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/tiptree-hall.jpg.webp",
+  "download_filename": "WEB-V1-PREVIEW-tiptree-hall.jpg.webp",
+  "sha256": "3d64dfaffa22135042db527601c3fc1d091c99d4f53718bd84d1bf1cf506ca4d",
+  "record_file": "metadata/outputs/WEB-V1-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-V1-PREVIEW",
+  "source_records": [
+    {
+      "id": "V1",
+      "title": "Tiptree Hall and Farm, Essex",
+      "url": "https://collections.britishart.yale.edu/catalog/tms:1351",
+      "credit": "William Brown, between 1850 and 1860",
+      "locator": "Yale Center for British Art, Paul Mellon Collection, B1994.18.1. See Date, Materials & Techniques and Copyright Status.",
+      "rights": "Yale Center for British Art, Paul Mellon Collection · Public domain · Google Art Project via Wikimedia Commons",
+      "metadata": "metadata/records/V1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

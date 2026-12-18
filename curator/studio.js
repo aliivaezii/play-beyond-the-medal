@@ -327,7 +327,7 @@ function showStories() {
         const progress = state.compositions[i];
         return b(
           'story:' + i,
-          `<img src="media/${records[t.art].img}" alt=""><span class="storyNo">0${i + 1}</span><span class="storyInside"><small>${t.credit}</small><strong>${t.question}</strong><span>${progress?.lead != null ? 'Continue' : 'Choose story'} ${ic('arrow', 18)}</span></span>`,
+          `<img src="small/${records[t.art].img}.webp" alt=""><span class="storyNo">0${i + 1}</span><span class="storyInside"><small>${t.credit}</small><strong>${t.question}</strong><span>${progress?.lead != null ? 'Continue' : 'Choose story'} ${ic('arrow', 18)}</span></span>`,
           'storyFrame',
         );
       })

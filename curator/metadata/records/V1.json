@@ -9,11 +9,11 @@
   "use_and_edits": "Evidence gallery. Period view in map lesson.",
   "rights": "Yale Center for British Art, Paul Mellon Collection · Public domain · Google Art Project via Wikimedia Commons",
   "source": "https://collections.britishart.yale.edu/catalog/tms:1351",
-  "related_records": "Image on Commons https://commons.wikimedia.org/wiki/File:William_Brown_-_Tiptree_Hall_and_Farm,_Essex_-_Google_Art_Project.jpg | Public Domain Mark https://creativecommons.org/publicdomain/mark/1.0/ | Listed hall https://historicengland.org.uk/listing/the-list/list-entry/1224973 | Source image https://upload.wikimedia.org/wikipedia/commons/3/35/William_Brown_-_Tiptree_Hall_and_Farm%2C_Essex_-_Google_Art_Project.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "related_records": "Image on Commons https://commons.wikimedia.org/wiki/File:William_Brown_-_Tiptree_Hall_and_Farm,_Essex_-_Google_Art_Project.jpg | Public Domain Mark https://creativecommons.org/publicdomain/mark/1.0/ | Listed hall https://historicengland.org.uk/listing/the-list/list-entry/1224973 | Source image https://upload.wikimedia.org/wikipedia/commons/3/35/William_Brown_-_Tiptree_Hall_and_Farm%2C_Essex_-_Google_Art_Project.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html | WebP preview · processing and credit metadata/production.html#WEB-V1-PREVIEW",
   "local_image": "media/tiptree-hall.jpg",
   "sha256_local_image": "16d57ce9642487aa4d30f3e06f4248229356cad53fa512c398e465606f9a5fe5",
   "object_date": "1850–1860, per the catalogue.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Painter. The Yale Center for British Art holds the work.",
   "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 7456917,
   "resolution": "5529 × 3805 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-V1-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "J1 G3 H4",
   "id_copy": "metadata/files/V1-tiptree-hall.jpg",
   "record_file": "metadata/records/V1.json",
@@ -55,6 +55,10 @@
     {
       "label": "Map methods",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-V1-PREVIEW"
     }
   ],
   "asset_manifest": [],

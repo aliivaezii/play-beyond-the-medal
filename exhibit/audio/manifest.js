@@ -1,1 +1,0 @@
-window.AdventureClips = {"en":{},"it":{}};

@@ -1,0 +1,48 @@
+{
+  "id": "IT-GAME-LEARNING-JS",
+  "group": "Exhibition and teaching",
+  "title": "Teaching sequence · Italian",
+  "description": "A component of the Italian digital exhibition.",
+  "creator_roles": "Beyond the Medal exhibition team · concept, editing and implementation. Individual roles unknown in the release credits.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 L1",
+  "sources": "learning.js | index.html | production.html | guida.html",
+  "paradata": "JavaScript links lessons to evidence, questions and feedback. The Italian interface retains the same source identifiers.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "JavaScript",
+  "size_bytes": 15442,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/learning.js",
+  "download_filename": "IT-GAME-LEARNING-JS-learning.js",
+  "sha256": "8d5ac4d040bf121b557e4149badcc6e4a1cde99ebf5fb478f7b32792c16bf21e",
+  "record_file": "metadata/outputs/IT-GAME-LEARNING-JS.json",
+  "register_page": "metadata/production.html#IT-GAME-LEARNING-JS",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal / Oltre la medaglia · English and Italian Curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "L1",
+      "title": "The course and the five lessons",
+      "url": "learning.html",
+      "credit": "Digital Heritage · 2026 course materials",
+      "locator": "L2 Time Capsule, pp. 46, 51–56 and 70. L3 Data, Metadata, Paradata, pp. 24 and 30. L4, pp. 4–6. Metadata, 25 November, slide 52.",
+      "rights": "Lecture sources cited by page. No slides reproduced.",
+      "metadata": "metadata/records/L1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "WEB-S8-PREVIEW",
+  "group": "Image previews",
+  "title": "View of Transept, Looking South · preview",
+  "description": "Smaller web copy of S8. The source register retains the full exhibition image.",
+  "creator_roles": "Hugh Owen, artist, and Nicolaas Henneman, printer, as credited by The Met · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1851 · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "S8",
+  "sources": "media/transept-1851.jpg | https://www.metmuseum.org/art/collection/search/263303",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "The Metropolitan Museum of Art · Purchase, Emanuel Gerard Gift, 1982 · Public domain",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 44314,
+  "resolution": "780 × 1081 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/transept-1851.jpg.webp",
+  "download_filename": "WEB-S8-PREVIEW-transept-1851.jpg.webp",
+  "sha256": "cf7a5088599fa15c46e249665020928f74de4da2f532caf03e6d2ca9bfb47b96",
+  "record_file": "metadata/outputs/WEB-S8-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-S8-PREVIEW",
+  "source_records": [
+    {
+      "id": "S8",
+      "title": "View of Transept, Looking South",
+      "url": "https://www.metmuseum.org/art/collection/search/263303",
+      "credit": "Hugh Owen, artist, and Nicolaas Henneman, printer, as credited by The Met",
+      "locator": "The Met, 1982.1010.3, object 263303, Artwork Details, 1851.",
+      "rights": "The Metropolitan Museum of Art · Purchase, Emanuel Gerard Gift, 1982 · Public domain",
+      "metadata": "metadata/records/S8.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

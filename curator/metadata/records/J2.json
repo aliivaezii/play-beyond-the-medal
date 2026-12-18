@@ -9,11 +9,11 @@
   "use_and_edits": "The jury room aligns the selectable “best” with the report wording. The map and film use the press account. A field label citing J2 illustrates the correspondent’s account of the later trial. Guided labels carry a “2 views compared” stamp. Independent writing remains unstamped.",
   "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
   "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
-  "related_records": "Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Unlocated records gis/unlocated.csv | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js | Guided QGIS comparison lab.js",
+  "related_records": "Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Unlocated records gis/unlocated.csv | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js | Guided QGIS comparison lab.js | WebP preview · processing and credit metadata/production.html#WEB-J2-PREVIEW",
   "local_image": "media/rodgers16.jpg",
   "sha256_local_image": "83e466a7b5f58e25589ba440a70031cc1ad5614c16321ffd6e02fd77f2ff00be",
   "object_date": "Account under 21 August 1851, reprinted in 1852.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Newspaper correspondent, individual name unknown in the cited passage. Rodgers reproduced the text.",
   "place": "Pusey’s farm. Exact site unknown. The account gives no precise field (U1).",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 776833,
   "resolution": "1243 × 2100 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-J2-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "S3 J1 H3",
   "id_copy": "metadata/files/J2-rodgers16.jpg",
   "record_file": "metadata/records/J2.json",
@@ -59,6 +59,10 @@
     {
       "label": "Guided QGIS comparison",
       "url": "lab.js"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-J2-PREVIEW"
     }
   ],
   "asset_manifest": [],

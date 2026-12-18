@@ -9,11 +9,11 @@
   "use_and_edits": "Compare the historical plan with the contemporary map. A single corner marker cannot determine the alignment of the entire building.",
   "rights": "Wikimedia Commons · Public Domain Mark 1.0 · Internet Archive britishmetropol00unkngoog",
   "source": "https://upload.wikimedia.org/wikipedia/commons/9/9c/The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf#page=76",
-  "related_records": "Source and rights https://commons.wikimedia.org/wiki/File:The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf | Title page https://upload.wikimedia.org/wikipedia/commons/9/9c/The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf#page=9 | Public Domain Mark https://creativecommons.org/publicdomain/mark/1.0/",
+  "related_records": "Source and rights https://commons.wikimedia.org/wiki/File:The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf | Title page https://upload.wikimedia.org/wikipedia/commons/9/9c/The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf#page=9 | Public Domain Mark https://creativecommons.org/publicdomain/mark/1.0/ | WebP preview · processing and credit metadata/production.html#WEB-M3-PREVIEW",
   "local_image": "media/hyde-1851.jpg",
   "sha256_local_image": "07f71df791f2bc08c0c3a2be75b802ec6cabf5be862597ee0217baf7e3b682ac",
   "object_date": "1851 edition. The project retrieved and checked the source on 2026-12-17.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Arthur Hall, Virtue & Co. published the guide. Individual cartographer unknown from the consulted pages. Google digitised the University of Michigan copy.",
   "place": "Hyde Park, London, England. The visitor map remains in its printed frame.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 351531,
   "resolution": "1659 × 2400 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled copy matches a fresh rendering of the PDF page. The source PDF has SHA-256 4369ad969274af24231d1614b1e79a800f4c929c29b73f2c160daedbaac00dfe.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled copy matches a fresh rendering of the PDF page. The source PDF has SHA-256 4369ad969274af24231d1614b1e79a800f4c929c29b73f2c160daedbaac00dfe. A separate WebP preview reduces transfer size. See WEB-M3-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "G1 G2 V4 M1 P0",
   "id_copy": "metadata/files/M3-hyde-1851.jpg",
   "record_file": "metadata/records/M3.json",
@@ -43,6 +43,10 @@
     {
       "label": "Public Domain Mark",
       "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-M3-PREVIEW"
     }
   ],
   "asset_manifest": [],

@@ -1,0 +1,39 @@
+{
+  "id": "WEB-I1-PREVIEW",
+  "group": "Image previews",
+  "title": "General View of the Interior · preview",
+  "description": "Smaller web copy of I1. The source register retains the full exhibition image.",
+  "creator_roles": "John Absolon and William Telbin, 1 September 1851 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1851-09-01 · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "I1",
+  "sources": "media/interior.jpg | https://www.metmuseum.org/art/collection/search/384432",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "The Metropolitan Museum of Art · Purchase, Anne Stern Gift, 1976 · Public domain",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 107024,
+  "resolution": "780 × 583 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/interior.jpg.webp",
+  "download_filename": "WEB-I1-PREVIEW-interior.jpg.webp",
+  "sha256": "a1c01a0c8261cada7f1c77f711bc44151863b5bf44062979f22d92651d2a8312",
+  "record_file": "metadata/outputs/WEB-I1-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-I1-PREVIEW",
+  "source_records": [
+    {
+      "id": "I1",
+      "title": "General View of the Interior",
+      "url": "https://www.metmuseum.org/art/collection/search/384432",
+      "credit": "John Absolon and William Telbin, 1 September 1851",
+      "locator": "The Met, 1976.664(3), object 384432, Artwork Details and overview. Day & Son, lithographer. Lloyd Brothers & Co., publisher.",
+      "rights": "The Metropolitan Museum of Art · Purchase, Anne Stern Gift, 1976 · Public domain",
+      "metadata": "metadata/records/I1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

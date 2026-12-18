@@ -1,0 +1,39 @@
+{
+  "id": "WEB-V3-PREVIEW",
+  "group": "Image previews",
+  "title": "Copper Horse Statue, King George III, Windsor Great Park · preview",
+  "description": "Smaller web copy of V3. The source register retains the full exhibition image.",
+  "creator_roles": "Colin Park, 21 December 1980 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1980-12-21 · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Windsor Great Park, England. The statue marks the vicinity of a separate demonstration.",
+  "coordinates": "P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "V3",
+  "sources": "media/copper-horse.jpg | https://commons.wikimedia.org/wiki/File:Copper_Horse_Statue,_King_George_III,_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg | https://creativecommons.org/licenses/by-sa/2.0/",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "© Colin Park · Geograph Britain and Ireland · CC BY-SA 2.0 · Resized WebP preview under the same licence.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 57442,
+  "resolution": "780 × 1170 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/copper-horse.jpg.webp",
+  "download_filename": "WEB-V3-PREVIEW-copper-horse.jpg.webp",
+  "sha256": "409b3fb059969b86674844a8dc592b6c11c3a0272098f0ec1f6cf34b247def24",
+  "record_file": "metadata/outputs/WEB-V3-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-V3-PREVIEW",
+  "source_records": [
+    {
+      "id": "V3",
+      "title": "Copper Horse Statue, King George III, Windsor Great Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Copper_Horse_Statue,_King_George_III,_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg",
+      "credit": "Colin Park, 21 December 1980",
+      "locator": "Geograph Britain and Ireland, photograph 6429941. See the date and author in the Commons summary.",
+      "rights": "© Colin Park · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged",
+      "metadata": "metadata/records/V3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

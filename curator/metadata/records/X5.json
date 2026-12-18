@@ -9,11 +9,11 @@
   "use_and_edits": "A later reproduction illustrates a reaper in the film. Original publication date uncertain.",
   "rights": "Commons · Public domain in the US",
   "source": "https://commons.wikimedia.org/wiki/File:Obed_Hussey_reaping_machine.jpg",
-  "related_records": "No additional reference links. See the primary source.",
+  "related_records": "WebP preview · processing and credit metadata/production.html#WEB-X5-PREVIEW",
   "local_image": "media/reaper.webp",
   "sha256_local_image": "16fff4a7a879433000f32d941bea3036a58628fadb711dcc6bcfd2dc6d3e1286",
   "object_date": "Unknown. The linked record distinguishes the reproduction from the publication and does not establish the date of the original drawing.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Illustrator unknown. Greeno edited the later volume.",
   "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
@@ -24,14 +24,19 @@
   "file_format": "WEBP",
   "size_bytes": 287888,
   "resolution": "1170 × 886 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-X5-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "V5 V8 S9",
   "id_copy": "metadata/files/X5-reaper.webp",
   "record_file": "metadata/records/X5.json",
   "register_page": "metadata/index.html#X5",
   "associated_files": "No additional packaged resources assigned.",
-  "links": [],
+  "links": [
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-X5-PREVIEW"
+    }
+  ],
   "asset_manifest": [],
   "link_base": "Resolve internal file paths from the exhibition root beside evidence.csv."
 }

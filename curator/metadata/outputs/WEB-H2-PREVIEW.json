@@ -1,0 +1,39 @@
+{
+  "id": "WEB-H2-PREVIEW",
+  "group": "Image previews",
+  "title": "Obed Hussey · preview",
+  "description": "Smaller web copy of H2. The source register retains the full exhibition image.",
+  "creator_roles": "Artist unconfirmed · Library of Congress, A Brief Narrative of the Invention of Reaping Machines · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1897 printed reproduction. Sitting date unknown because the frontispiece does not supply one. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "H2",
+  "sources": "media/hussey.jpg | https://archive.org/details/briefnarrativeof01stab/page/n5/mode/1up",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Public domain in the US · Library of Congress via Internet Archive",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 69608,
+  "resolution": "682 × 793 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/hussey.jpg.webp",
+  "download_filename": "WEB-H2-PREVIEW-hussey.jpg.webp",
+  "sha256": "6975da10ec6c3056e7a07ef5064346c42e1898f6b811b633a346fc6aa301a541",
+  "record_file": "metadata/outputs/WEB-H2-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-H2-PREVIEW",
+  "source_records": [
+    {
+      "id": "H2",
+      "title": "Obed Hussey",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n5/mode/1up",
+      "credit": "Artist unconfirmed · Library of Congress, A Brief Narrative of the Invention of Reaping Machines",
+      "locator": "LCCN 45052393, 1897 reprint, frontispiece. Scan n5, PDF p. 6.",
+      "rights": "Public domain in the US · Library of Congress via Internet Archive",
+      "metadata": "metadata/records/H2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -9,11 +9,11 @@
   "use_and_edits": "People gallery. Historical portrait. The publication date belongs to Clarke’s biography. This detail omits the printed caption and signature.",
   "rights": "Wellcome Collection · Public Domain Mark 1.0",
   "source": "https://wellcomecollection.org/works/bg9f3tp4",
-  "related_records": "Full portrait and credit https://iiif.wellcomecollection.org/image/b30474826_0002.jp2/full/1200,/0/default.jpg | Report, p. 225 https://archive.org/details/reportsjurieson00grea/page/n356/mode/1up | Image and rights metadata https://iiif.wellcomecollection.org/presentation/b30474826 | IIIF portrait crop https://iiif.wellcomecollection.org/image/b30474826_0002.jp2/301,646,1770,2020/672,/0/default.jpg",
+  "related_records": "Full portrait and credit https://iiif.wellcomecollection.org/image/b30474826_0002.jp2/full/1200,/0/default.jpg | Report, p. 225 https://archive.org/details/reportsjurieson00grea/page/n356/mode/1up | Image and rights metadata https://iiif.wellcomecollection.org/presentation/b30474826 | IIIF portrait crop https://iiif.wellcomecollection.org/image/b30474826_0002.jp2/301,646,1770,2020/672,/0/default.jpg | WebP preview · processing and credit metadata/production.html#WEB-H3-PREVIEW",
   "local_image": "media/pusey.jpg",
   "sha256_local_image": "7e4d2390bdb04321450d36976828c0fc86b7e00ee004ccc7af08dea8da6bc6ce",
   "object_date": "1900 biography. Original sitting date unknown from this plate.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Richmond made the source drawing. Clarke wrote the biography. Wellcome holds the copy.",
   "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 121309,
   "resolution": "673 × 767 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest. A separate WebP preview reduces transfer size. See WEB-H3-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "S3 H5",
   "id_copy": "metadata/files/H3-pusey.jpg",
   "record_file": "metadata/records/H3.json",
@@ -47,6 +47,10 @@
     {
       "label": "IIIF portrait crop",
       "url": "https://iiif.wellcomecollection.org/image/b30474826_0002.jp2/301,646,1770,2020/672,/0/default.jpg"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-H3-PREVIEW"
     }
   ],
   "asset_manifest": [],

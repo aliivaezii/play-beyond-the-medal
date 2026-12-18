@@ -1,0 +1,39 @@
+{
+  "id": "WEB-V7-PREVIEW",
+  "group": "Image previews",
+  "title": "McCormick’s 1845 patent · preview",
+  "description": "Smaller web copy of V7. The source register retains the full exhibition image.",
+  "creator_roles": "Cyrus H. McCormick, 31 January 1845 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1845-01-31 · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "V7",
+  "sources": "media/mccormick-1845.png | https://patentimages.storage.googleapis.com/0d/37/05/ec4e63ec4140fb/US3895.pdf",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Public domain in the US · United States Patent Office via Google Patents · Full sheet rendered in greyscale",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 59772,
+  "resolution": "780 × 1147 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/mccormick-1845.png.webp",
+  "download_filename": "WEB-V7-PREVIEW-mccormick-1845.png.webp",
+  "sha256": "19d7da3a13c8cd2cc0bce4390697a24ded8b06f8052c188be365b4b38319a55e",
+  "record_file": "metadata/outputs/WEB-V7-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-V7-PREVIEW",
+  "source_records": [
+    {
+      "id": "V7",
+      "title": "McCormick’s 1845 patent",
+      "url": "https://patentimages.storage.googleapis.com/0d/37/05/ec4e63ec4140fb/US3895.pdf",
+      "credit": "Cyrus H. McCormick, 31 January 1845",
+      "locator": "United States Patent Office, patent 3,895. PDF p. 1, drawing sheet. Specification begins on p. 2.",
+      "rights": "Public domain in the US · United States Patent Office via Google Patents · Full sheet rendered in greyscale",
+      "metadata": "metadata/records/V7.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

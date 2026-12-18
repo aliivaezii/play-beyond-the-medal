@@ -9,11 +9,11 @@
   "use_and_edits": "Evidence gallery. Original photograph and licence in the place record.",
   "rights": "© Colin Park · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged",
   "source": "https://commons.wikimedia.org/wiki/File:Copper_Horse_Statue,_King_George_III,_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg",
-  "related_records": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/ | Geograph record https://www.geograph.org.uk/photo/6429941 | Listed statue https://historicengland.org.uk/listing/the-list/list-entry/1323671 | Source image https://upload.wikimedia.org/wikipedia/commons/0/0b/Copper_Horse_Statue%2C_King_George_III%2C_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "related_records": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/ | Geograph record https://www.geograph.org.uk/photo/6429941 | Listed statue https://historicengland.org.uk/listing/the-list/list-entry/1323671 | Source image https://upload.wikimedia.org/wikipedia/commons/0/0b/Copper_Horse_Statue%2C_King_George_III%2C_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html | WebP preview · processing and credit metadata/production.html#WEB-V3-PREVIEW",
   "local_image": "media/copper-horse.jpg",
   "sha256_local_image": "f2d3301d24ef19b6ba9aaefbfced7bf45e13ca38bbaeb09190728583812339f2",
   "object_date": "1980-12-21",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Photographer credited by the source.",
   "place": "Windsor Great Park, England. The statue marks the vicinity of a separate demonstration.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 320005,
   "resolution": "1200 × 1800 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-V3-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "G4 W1 W2",
   "id_copy": "metadata/files/V3-copper-horse.jpg",
   "record_file": "metadata/records/V3.json",
@@ -55,6 +55,10 @@
     {
       "label": "Map methods",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-V3-PREVIEW"
     }
   ],
   "asset_manifest": [],

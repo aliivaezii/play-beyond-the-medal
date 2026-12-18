@@ -1,18 +1,28 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Beyond the Medal</title>
-    <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/">
-    <meta name="robots" content="noindex,follow">
-    <script>
-      const target = new URL('../', location.href);
-      const language = new URLSearchParams(location.search).get('lang');
-      if (['en', 'it', 'fa', 'fr', 'de', 'es', 'nl', 'zh', 'tr'].includes(language)) target.searchParams.set('lang', language);
-      location.replace(target.href);
-    </script>
-    <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>
-  </head>
-  <body><a href="../">Play Beyond the Medal · Gioca a Oltre la medaglia</a></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Medal · Oltre la medaglia</title>
+<meta name="theme-color" content="#09211c">
+<link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/curator/">
+<meta property="og:image" content="https://aliivaezii.github.io/play-beyond-the-medal/curator/media/palace-1851.jpg">
+<meta name="description" content="Explore the Great Exhibition of 1851. Esplora la Grande Esposizione del 1851.">
+<script>
+  (function () {
+    var dest = new URL('../curator/',location.href);
+    dest.search = location.search;
+    dest.hash = location.hash;
+    dest.searchParams.delete('edition');
+    var language = dest.searchParams.get('lang');
+    if (language !== null) dest.searchParams.set('lang', language.toLowerCase() === 'it' ? 'it' : 'en');
+    location.replace(dest.href);
+  })();
+</script>
+<style>body{background:#09211c;color:#fff4df;display:grid;min-height:90vh;text-align:center;place-items:center}h1{font:2rem Georgia,serif}a{display:inline-block;font:1.2rem sans-serif;color:#f5d493;padding:1rem}</style>
+</head>
+<body><main><h1>Beyond the Medal</h1>
+<a href="../curator/?lang=en">English</a>
+<a href="../curator/?lang=it" lang="it">Italiano</a>
+</main></body>
 </html>

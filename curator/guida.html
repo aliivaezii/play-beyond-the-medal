@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida alla visita · Oltre la medaglia</title>
+<link rel="stylesheet" href="reference.css">
+<link rel="stylesheet" href="notes.css">
+<style>
+.doc header,.doc .foot,.doc .actions{flex-wrap:wrap;gap:12px 16px}
+.doc section,.doc .section{scroll-margin:18px}
+.doc .opening{display:grid;grid-template-columns:1.04fr 1fr;gap:4%;align-items:center;max-width:none}
+.opening h1{font-size:clamp(38px,4.2vw,60px);margin:16px 0}
+.doc .opening img{aspect-ratio:1.35;object-fit:cover;object-position:58% 60%;margin:0}
+.doc figcaption{line-height:1.5;margin:7px 0 0;color:var(--text)}
+.doc .actions{margin:18px 0 0;gap:9px}
+.doc .outline{font-size:14px;min-height:44px;padding:10px 14px}
+.doc section>div,.doc figure{min-width:0}
+.doc section h2{font-size:clamp(25px,2.1vw,30px)}
+.doc .filmLink{margin:5px 0;gap:9px}
+.doc .filmLink::before{content:"";border-block:5px solid transparent;border-left:8px solid currentColor}
+.doc .route{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 20px;background:var(--ink);border-radius:4px}
+.doc .route li{margin:0}
+.doc main .route a{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--paper);font-size:15px;text-decoration:none;padding:16px 8px}
+.doc .route a:hover{background:#315750}
+.doc .route b{font-size:12px;color:#edce9e;letter-spacing:.06em}
+.doc .extras{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;margin-top:12px}
+.doc .extras a{padding:5px 0}
+.doc .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:17px 0 10px}
+.comparison svg{width:100%;display:block;border-radius:3px}
+.doc .comparison a{display:block}
+.doc .small{font-size:14px;line-height:1.6}
+.doc details{background:#efeada;border-left:3px solid #aa723a;margin:15px 0}
+.doc summary{padding:12px 15px;cursor:pointer;line-height:1.45;font-weight:600}
+.doc summary::marker{color:#8e5828}
+.doc details p{padding:0 16px 14px;margin:0;font-size:15px}
+.doc .foot a{text-decoration:underline}
+.doc a:focus-visible,.doc summary:focus-visible{outline:3px solid #a65c29;outline-offset:3px}
+@media(max-width:850px){
+  .doc .opening{grid-template-columns:1fr;gap:20px}
+  .doc .opening img{aspect-ratio:2.5}
+  .opening h1{max-width:23ch}
+  .doc main .route a{font-size:14px;gap:6px}
+}
+@media(max-width:740px){
+  .doc section{padding-block:22px}
+  .doc section>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .doc section h2{margin:8px 0}
+  .doc .route{display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 20px;padding:5px 8px}
+  .doc main .route a{padding:11px 9px}
+}
+@media(max-width:550px){
+  .doc header .primary{padding:10px 12px;font-size:14px;min-height:44px}
+  .doc .opening img{aspect-ratio:1.9}
+  .doc .opening .outline{padding-inline:11px}
+  .doc .comparison{grid-template-columns:1fr;gap:14px}
+  .doc .eyebrow{letter-spacing:.13em}
+}
+@media print{
+  .doc{width:100%;font-size:10pt}
+  .doc header,.doc .route,.doc .filmLink,.doc .actions,.doc .extras,.doc .foot{display:none}
+  .doc .opening{grid-template-columns:1fr 1fr;gap:4%;padding:14px 0}
+  .doc .opening h1{font-size:28pt}
+  .doc section{grid-template-columns:24% 1fr;gap:4%;padding:12px 0;break-inside:avoid}
+  .doc section h2{font-size:16pt;margin:6px 0}
+  .doc p,.doc details{margin:6px 0}
+  .doc .small,.doc figcaption,.doc details p{font-size:9pt}
+  .doc details::details-content{content-visibility:visible;display:block}
+  .doc summary{padding:7px 10px;display:block}
+  .doc .comparison{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body class="doc wrap">
+<header><strong>Oltre la medaglia</strong><a class="primary" href="index.html?lang=it">Apri la mostra →</a></header>
+<main>
+<div class="section opening">
+  <div>
+    <span class="eyebrow">Patrimonio digitale · Guida alla visita</span>
+    <h1>La medaglia premiava la macchina migliore?</h1>
+    <p>Londra, 1851. Alla Grande Esposizione si confrontano le mietitrici di Cyrus McCormick e Obed Hussey, due macchine per tagliare il grano. La giuria assegna a McCormick una <a href="index.html?lang=it#source-S3" lang="en">Council Medal</a>.</p>
+    <p>Ora curi tu la mostra. Che cosa scriveresti accanto alla mietitrice? Formula un’ipotesi e mettila alla prova con quattro indagini. La quinta tappa è la tua didascalia.</p>
+    <div class="actions">
+      <a class="outline" href="index.html?lang=it#visit">Inizia l’indagine →</a>
+      <a class="outline" href="index.html?lang=it#gallery">Esplora la collezione</a>
+    </div>
+    <div class="extras"><a href="#qgis">QGIS</a><a href="#methods">Fonti e metodo</a><a href="#course">Corso e crediti</a></div>
+  </div>
+  <figure>
+    <a href="index.html?lang=it#source-P0"><img src="media/palace-screen.webp" alt="Visitatori davanti alla facciata di vetro del Crystal Palace a Hyde Park."></a>
+    <figcaption><a href="index.html?lang=it#source-P0">P0 · Read &amp; Co.</a> Il Crystal Palace visto da Knightsbridge Road, Londra, 1851. Particolare della stampa, pubblico dominio.</figcaption>
+  </figure>
+</div>
+<ol class="route" aria-label="Le cinque tappe">
+  <li><a href="#archive"><b>01</b> Archivio</a></li>
+  <li><a href="#map"><b>02</b> Prove sul campo</a></li>
+  <li><a href="#jury"><b>03</b> Giuria</a></li>
+  <li><a href="#photo"><b>04</b> Fotografia</a></li>
+  <li><a href="#exhibition"><b>05</b> Didascalia</a></li>
+</ol>
+<section id="archive">
+  <div><div><span class="caps">01 · Archivio</span><h2>Una copia, tre date</h2></div>
+  <a class="outline filmLink" href="index.html?lang=it#lesson-1">Video 1</a></div>
+  <div>
+    <p>Confronta la <a href="index.html?lang=it#object-D1">data in calce alla dichiarazione di Hussey, p. 49</a>, con le date sul <a href="index.html?lang=it#object-D2">frontespizio</a>. Distingui la dichiarazione, la pubblicazione e la ristampa. Quale copia è arrivata fino a noi?</p>
+    <p>Torna a <a href="index.html?lang=it#object-S5">pagina 48</a>. Hussey difende la sua invenzione. A che cosa ha assistito di persona? Scegli quale passaggio mostrare al pubblico.</p>
+  </div>
+</section>
+<section id="map">
+  <div><div><span class="caps">02 · Prove sul campo</span><h2>Dove si tagliò il grano?</h2></div>
+  <a class="outline filmLink" href="index.html?lang=it#lesson-2">Video 2</a></div>
+  <div>
+    <p>Sulla <a href="index.html?lang=it#map">mappa</a>, scegli «Mostra gli eventi del 1851». Quale indirizzo scompare? Apri «Senza coordinate» e cerca la seconda prova.</p>
+    <p>Leggi la <a href="index.html?lang=it#object-J1">lettera di Johnson, p. 15</a>. La <a href="index.html?lang=it#source-G3">scheda di Historic England</a> localizza Tiptree Hall. Quanto puoi avvicinarti al luogo esatto della prima prova?</p>
+  </div>
+</section>
+<section id="jury">
+  <div><div><span class="caps">03 · Giuria</span><h2>Chi dice «migliore»?</h2></div>
+  <a class="outline filmLink" href="index.html?lang=it#lesson-3">Video 3</a></div>
+  <div>
+    <p>Cerca la parola <i lang="en">best</i> nei due testi. Quale parola ne cambia il senso? Distingui il giudizio del cronista, la regola della giuria e i consigli di Philip Pusey per raccolti diversi.</p>
+    <div class="comparison">
+      <figure><a href="index.html?lang=it#object-J2"><svg viewBox="68 1336 417 62" role="img" aria-label="Il cronista scrive «the best Reaper», la mietitrice migliore."><image href="media/rodgers16.jpg" width="1243" height="2100"/></svg></a><figcaption><a href="index.html?lang=it#source-J2">J2 · Albany Journal, in Rodgers, p. 16</a></figcaption></figure>
+      <figure><a href="index.html?lang=it#object-S3"><svg viewBox="95 1071 505 75" role="img" aria-label="Pusey scrive «not to decide which was the best implement», non stabilire quale fosse l’attrezzo migliore."><image href="media/jury232.jpg" width="1400" height="2187"/></svg></a><figcaption><a href="index.html?lang=it#source-S3">S3 · Pusey, 1852, p. 232, colonna sinistra</a></figcaption></figure>
+    </div>
+    <p class="small">Apri i particolari per leggere le pagine intere. A quale voce vuoi dare la precedenza?</p>
+  </div>
+</section>
+<section id="photo">
+  <div><div><span class="caps">04 · Fotografia</span><h2>Chi resta fuori campo?</h2></div>
+  <a class="outline filmLink" href="index.html?lang=it#lesson-4">Video 4</a></div>
+  <div>
+    <p>Allarga l’inquadratura di <a href="index.html?lang=it#object-S9" lang="en">Following the reaper</a> e individua tre persone. Lo Yorkshire Museum data il negativo al 1900–1912. Quale domanda rivolgeresti a chi lavorava nei campi?</p>
+    <p>La fotografia è un <b>dato</b>. La data e il numero d’inventario YORYM S79 sono <b>metadati</b>. La <a href="metadata/index.html#S9">nota sul motivo del ritaglio</a> è un esempio di <b>paradati</b>.</p>
+  </div>
+</section>
+<section id="exhibition">
+  <div><div><span class="caps">05 · Mostra</span><h2>Scrivi per chi visita</h2></div>
+  <a class="outline filmLink" href="index.html?lang=it#lesson-5">Video 5</a></div>
+  <div>
+    <p>Dopo le quattro indagini, scegli una storia. Confronta due fonti, cita un dettaglio e indica che cosa resta incerto. In modalità guidata componi il testo scegliendo tra le frasi del museo. Il timbro attesta il confronto. Una bozza scritta da te richiede la lettura di una persona.</p>
+    <p><a href="index.html?lang=it&amp;practice=label">Prova la didascalia</a> senza salvare i progressi. Nella visita completa puoi scaricare la didascalia e il <a href="index.html?lang=it#notebook">taccuino</a>. Il browser conserva i progressi sul dispositivo se lo consenti.</p>
+  </div>
+</section>
+<section id="qgis">
+  <div><div><span class="caps">Cartografia</span><h2>Quale mappa stai usando?</h2></div></div>
+  <div>
+    <p>La mappa di gioco usa Leaflet e mostra il territorio di oggi. <a href="index.html?lang=it#palace-map">Confrontala con la pianta del 1851</a>. La targa indica un angolo dell’edificio. Puoi localizzare anche una singola mietitrice?</p>
+    <p>Nel <a href="index.html?lang=it#qgis">laboratorio</a>, leggi l’indicazione in alto. <b>QGIS Core 4.4.0</b> esegue il progetto nel browser. Su telefono o in un browser incompatibile, <b>Anteprima nel browser</b> usa JavaScript sugli stessi dati. Per QGIS Core prova Chrome o Edge aggiornato su computer.</p>
+    <details><summary>Verifica il filtro per anno</summary>
+      <p>Confronta <code>TRUE</code> con <code>"period" = '1851'</code>. Dei quattro punti restano P1, P2 e P3. P4 è il recapito attuale dell’archivio. La seconda prova, U1, compare fra le schede senza coordinate perché il resoconto non identifica il campo.</p>
+      <p><a href="gis/places.geojson">Punti GeoJSON</a> · <a href="gis/unlocated.csv">Schede senza coordinate</a> · <a href="gis/guide.html" hreflang="en">Guida QGIS in inglese</a></p>
+    </details>
+  </div>
+</section>
+<section id="methods">
+  <div><div><span class="caps">Fonti e metodo</span><h2>Dal documento alla mostra</h2></div></div>
+  <div>
+    <p>Nel <a href="index.html?lang=it#sources">catalogo delle fonti</a>, cerca la sigla di un documento. Verifica chi lo ha prodotto, dove leggere il passaggio e quali conclusioni permette. Il <a href="index.html?lang=it#methods">documentario finale di due minuti</a> mostra come abbiamo scelto le prove.</p>
+    <p class="small">Approfondimenti in inglese · <a href="metadata/index.html" hreflang="en">Registro dei metadati</a> · <a href="evidence.csv">Fonti in CSV</a> · <a href="production.html#methods" hreflang="en">Scene e riferimenti</a> · <a href="metadata/production.html" hreflang="en">Registro di produzione</a></p>
+  </div>
+</section>
+<section id="course">
+  <div><div><span class="caps">Corso e crediti</span><h2>Chi guida la visita?</h2></div></div>
+  <div>
+    <p>Mira è una guida immaginaria di oggi. ImageGen ha generato il suo ritratto e la scrivania. L’intelligenza artificiale ha contribuito anche alla programmazione, ai testi, alla traduzione e ai test.</p>
+    <p>Per doppiare Mira e i film in italiano abbiamo usato la voce sintetica <code>if_sara</code> di Kokoro. Rhubarb sincronizza i movimenti della bocca della guida. I sottotitoli italiani sono impressi nei film. I documenti e alcune scritte nelle immagini restano in inglese.</p>
+    <p class="small">Il percorso riprende <i lang="en">Time Capsule</i>, lezione 2, pp. 51–56, e <i lang="en">Data, Metadata, Paradata for Heritage</i>, lezione 3, pp. 24–25 e 30. La lezione 5, pp. 39–42, presenta il museo virtuale dell’UNESCO che ha ispirato il passaggio dalla galleria al singolo oggetto.</p>
+    <p class="small"><a href="index.html?lang=it#source-A1">A1 · Guida digitale</a> · <a href="production.html#course" hreflang="en">Bibliografia del corso in inglese</a> · <a href="production.html#credits" hreflang="en">Strumenti, musica e licenze in inglese</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <a href="index.html?lang=it#visit">Inizia l’indagine</a>
+  <a href="index.html?lang=it#gallery">Esplora la collezione</a>
+  <a href="learning.html" hreflang="en" lang="en">Visitor guide in English</a>
+</footer>
+</body>
+</html>

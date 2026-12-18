@@ -9,11 +9,11 @@
   "use_and_edits": "Archive and film. Closing lines cropped from the statement, with an interactive year marker.",
   "rights": "Library of Congress · LCCN 45052393 · Public domain",
   "source": "https://archive.org/details/briefnarrativeof01stab/page/n56/mode/1up",
-  "related_records": "Full page https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=57 | Activity implementation plays.js | Curatorial decisions curator.js",
+  "related_records": "Full page https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=57 | Activity implementation plays.js | Curatorial decisions curator.js | WebP preview · processing and credit metadata/production.html#WEB-D1-PREVIEW",
   "local_image": "media/hussey-signature.webp",
   "sha256_local_image": "71f119e359f01d0563e2ec735463cb8d0da85cbd7cfe8f12acf8ad7e766d4faa",
   "object_date": "Account dated 1852-01-01. Collection issued in 1854 and reprinted in 1897.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Author of the statement.",
   "place": "Baltimore, United States. The closing line gives no street location.",
@@ -24,8 +24,8 @@
   "file_format": "WEBP",
   "size_bytes": 39938,
   "resolution": "1400 × 226 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-D1-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "D2 S5 H2",
   "id_copy": "metadata/files/D1-hussey-signature.webp",
   "record_file": "metadata/records/D1.json",
@@ -43,6 +43,10 @@
     {
       "label": "Curatorial decisions",
       "url": "curator.js"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-D1-PREVIEW"
     }
   ],
   "asset_manifest": [],

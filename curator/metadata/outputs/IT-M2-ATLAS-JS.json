@@ -1,0 +1,129 @@
+{
+  "id": "IT-M2-ATLAS-JS",
+  "group": "Map project and data",
+  "title": "Browser atlas · Italian",
+  "description": "Three historical landmarks and a modern archive contact. The points indicate references with different levels of precision.",
+  "creator_roles": "Beyond the Medal exhibition team · concept, editing and implementation. Individual roles unknown in the release credits.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "London, Essex and Windsor",
+  "coordinates": "P1 [-0.16732, 51.50236] · P2 [0.740371, 51.799666] · P3 [-0.609323, 51.445091] · P4 [-0.1776083, 51.4986669]",
+  "coordinate_reference_system": "EPSG:4326 · WGS 84, longitude then latitude in decimal degrees.",
+  "source_ids": "M2 M1 G2 G3 G4 G5 G7 J1 S3 W1 W2",
+  "sources": "atlas.js | gis/guide.html | gis/places.geojson | gis/unlocated.csv | qgis/README.txt | https://www.rfc-editor.org/rfc/rfc7946#section-4",
+  "paradata": "The team used pyproj to transform British grid references. Each feature records its method, evidence, uncertainty and credit. The JavaScript feature collection matches the GeoJSON and includes map extents. The Italian interface retains the same source identifiers.",
+  "rights": "Use the item credits and rights in the source records. Cartography by Beyond the Medal using OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors under ODbL 1.0.",
+  "consent": "No participant recording or personal response data in this file.",
+  "file_format": "JavaScript",
+  "size_bytes": 5062,
+  "resolution": "Not applicable. This file has no fixed pixel grid.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/atlas.js",
+  "download_filename": "IT-M2-ATLAS-JS-atlas.js",
+  "sha256": "99e878b4293fba2fe5efd9eb582458942c206bad6d3b51fc509644cfc2fbd246",
+  "record_file": "metadata/outputs/IT-M2-ATLAS-JS.json",
+  "register_page": "metadata/production.html#IT-M2-ATLAS-JS",
+  "source_records": [
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    },
+    {
+      "id": "M1",
+      "title": "Modern basemaps",
+      "url": "https://www.openstreetmap.org/copyright",
+      "credit": "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors",
+      "locator": "Planet release 20261214_190122_pt, zooms 10, 13 and 14. See the GIS notes for extents and methods.",
+      "rights": "OpenStreetMap data under ODbL 1.0 · OpenMapTiles schema · Original display styling",
+      "metadata": "metadata/records/M1.json"
+    },
+    {
+      "id": "G2",
+      "title": "The south-east plaque",
+      "url": "https://www.geograph.org.uk/photo/2920156",
+      "credit": "David Hawgood, Geograph Britain and Ireland, 27 April 2012",
+      "locator": "Geograph 2920156, Subject Location, TQ 2730 7975.",
+      "rights": "Geograph · CC BY-SA 2.0 · Coordinate only",
+      "metadata": "metadata/records/G2.json"
+    },
+    {
+      "id": "G3",
+      "title": "Tiptree Hall",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1224973",
+      "credit": "Historic England, National Heritage List for England",
+      "locator": "List entry 1224973, Location and Details. National Grid reference TL 89052 14776.",
+      "rights": "Contains public sector information licensed under the Open Government Licence v3.0. No map tiles copied.",
+      "metadata": "metadata/records/G3.json"
+    },
+    {
+      "id": "G4",
+      "title": "Statue of George III",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1323671",
+      "credit": "Historic England, National Heritage List for England",
+      "locator": "List entry 1323671, Location and Details. National Grid reference SU 96744 72706.",
+      "rights": "Contains public sector information licensed under the Open Government Licence v3.0. No map tiles copied.",
+      "metadata": "metadata/records/G4.json"
+    },
+    {
+      "id": "G5",
+      "title": "Archive of the Royal Commission for the Exhibition of 1851",
+      "url": "https://royalcommission1851.org/history-archive",
+      "credit": "Royal Commission for the Exhibition of 1851",
+      "locator": "History & Archive, Archive and Contact Us.",
+      "rights": "Institutional record linked only.",
+      "metadata": "metadata/records/G5.json"
+    },
+    {
+      "id": "G7",
+      "title": "Sherfield Building",
+      "url": "https://www.openstreetmap.org/way/110085221",
+      "credit": "OpenStreetMap contributors",
+      "locator": "Way 110085221, matched by building name and postcode via Nominatim.",
+      "rights": "© OpenStreetMap contributors · Open Database Licence 1.0",
+      "metadata": "metadata/records/G7.json"
+    },
+    {
+      "id": "J1",
+      "title": "A juror visits Mechi’s farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+      "credit": "B. P. Johnson, letter of 29 July 1851, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 15, first paragraph of the letter. PDF p. 21.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J1.json"
+    },
+    {
+      "id": "S3",
+      "title": "How the jury judged the reapers",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+      "credit": "Philip Pusey, Reports by the Juries (1852)",
+      "locator": "Class IX, p. 232, left column, from the first trial through the crop advice. Author on p. 225.",
+      "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+      "metadata": "metadata/records/S3.json"
+    },
+    {
+      "id": "W1",
+      "title": "A demonstration at Windsor",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=73",
+      "credit": "London Daily News account in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed pp. 64–66, especially p. 65, final paragraph. PDF p. 73.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/W1.json"
+    },
+    {
+      "id": "W2",
+      "title": "A limit on the comparison",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=74",
+      "credit": "Grey, letter dated 13 November 1851, in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed p. 66, certificate at the foot of the page. PDF p. 74.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/W2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

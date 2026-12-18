@@ -9,11 +9,11 @@
   "use_and_edits": "Evidence gallery. Original photograph and licence in the place record.",
   "rights": "© Shadowssettle · Wikimedia Commons · CC BY-SA 4.0 · Original photograph, unchanged",
   "source": "https://commons.wikimedia.org/wiki/File:Sherfield_Building_over_Queen%27s_Lawn_from_Imperial_College_Road.jpg",
-  "related_records": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ | Commission contact https://royalcommission1851.org/history-archive | Source image https://upload.wikimedia.org/wikipedia/commons/1/12/Sherfield_Building_over_Queen%27s_Lawn_from_Imperial_College_Road.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "related_records": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ | Commission contact https://royalcommission1851.org/history-archive | Source image https://upload.wikimedia.org/wikipedia/commons/1/12/Sherfield_Building_over_Queen%27s_Lawn_from_Imperial_College_Road.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html | WebP preview · processing and credit metadata/production.html#WEB-V2-PREVIEW",
   "local_image": "media/sherfield.jpg",
   "sha256_local_image": "2cd88a1c7bfc63b4616b1f82ce9bd77e7b384247bb72577db7100b36366c9599",
   "object_date": "2020-04-17",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Photographer credited by the source.",
   "place": "Sherfield Building, London, England. This is the present contact building. The room is unknown.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 3962505,
   "resolution": "4437 × 3328 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-V2-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "G5 G7",
   "id_copy": "metadata/files/V2-sherfield.jpg",
   "record_file": "metadata/records/V2.json",
@@ -51,6 +51,10 @@
     {
       "label": "Map methods",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-V2-PREVIEW"
     }
   ],
   "asset_manifest": [],

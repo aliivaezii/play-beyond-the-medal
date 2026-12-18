@@ -1,0 +1,39 @@
+{
+  "id": "WEB-M3-PREVIEW",
+  "group": "Image previews",
+  "title": "Hyde Park in 1851 · preview",
+  "description": "Smaller web copy of M3. The source register retains the full exhibition image.",
+  "creator_roles": "The British Metropolis in 1851 · Arthur Hall, Virtue & Co., London, 1851 · University of Michigan copy digitised by Google · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1851 edition. The project retrieved and checked the source on 2026-12-17. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Hyde Park, London, England. The visitor map remains in its printed frame.",
+  "coordinates": "Unknown for this sheet. No ground control points assigned. See G2 for a modern plaque position.",
+  "coordinate_reference_system": "Original projection unknown. The digital copy has no assigned spatial reference system.",
+  "source_ids": "M3",
+  "sources": "media/hyde-1851.jpg | https://upload.wikimedia.org/wikipedia/commons/9/9c/The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf#page=76",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Wikimedia Commons · Public Domain Mark 1.0 · Internet Archive britishmetropol00unkngoog",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 46158,
+  "resolution": "780 × 1129 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/hyde-1851.jpg.webp",
+  "download_filename": "WEB-M3-PREVIEW-hyde-1851.jpg.webp",
+  "sha256": "101845c5354acb716d5517dcdd3de21a6e695ce5f5db114e7806982f7fca150e",
+  "record_file": "metadata/outputs/WEB-M3-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-M3-PREVIEW",
+  "source_records": [
+    {
+      "id": "M3",
+      "title": "Hyde Park in 1851",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/The_British_Metropolis_in_1851-_A_Classified_Guide_to_London_-_So_Arranged_as_to_Show%2C_in_..._%28IA_britishmetropol00unkngoog%29.pdf#page=76",
+      "credit": "The British Metropolis in 1851 · Arthur Hall, Virtue & Co., London, 1851 · University of Michigan copy digitised by Google",
+      "locator": "Wikimedia Commons PDF p. 76, left panel of the West End map. The hatched Exhibition Building is near rows 4 and 5. Title leaf on PDF p. 9.",
+      "rights": "Wikimedia Commons · Public Domain Mark 1.0 · Internet Archive britishmetropol00unkngoog",
+      "metadata": "metadata/records/M3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

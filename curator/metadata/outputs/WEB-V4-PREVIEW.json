@@ -1,0 +1,39 @@
+{
+  "id": "WEB-V4-PREVIEW",
+  "group": "Image previews",
+  "title": "Plaque showing S-E corner of 1851 Crystal Palace in Hyde Park · preview",
+  "description": "Smaller web copy of V4. The source register retains the full exhibition image.",
+  "creator_roles": "David Hawgood, 27 April 2012 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "2012-04-27 · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "V4",
+  "sources": "media/palace-plaque.jpg | https://commons.wikimedia.org/wiki/File:Plaque_showing_S-E_corner_of_1851_Crystal_Palace_in_Hyde_Park_-_geograph.org.uk_-_2920156.jpg | https://creativecommons.org/licenses/by-sa/2.0/",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "© David Hawgood · Geograph Britain and Ireland · CC BY-SA 2.0 · Resized WebP preview under the same licence.",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 150720,
+  "resolution": "780 × 605 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/palace-plaque.jpg.webp",
+  "download_filename": "WEB-V4-PREVIEW-palace-plaque.jpg.webp",
+  "sha256": "b8ed18bc6ef8d9777513af3ad0d6aaa450320615e02ff23a5d507e07e0b1566e",
+  "record_file": "metadata/outputs/WEB-V4-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-V4-PREVIEW",
+  "source_records": [
+    {
+      "id": "V4",
+      "title": "Plaque showing S-E corner of 1851 Crystal Palace in Hyde Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaque_showing_S-E_corner_of_1851_Crystal_Palace_in_Hyde_Park_-_geograph.org.uk_-_2920156.jpg",
+      "credit": "David Hawgood, 27 April 2012",
+      "locator": "Geograph Britain and Ireland, photograph 2920156. Subject location TQ 2730 7975.",
+      "rights": "© David Hawgood · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged",
+      "metadata": "metadata/records/V4.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

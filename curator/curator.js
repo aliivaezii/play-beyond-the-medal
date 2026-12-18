@@ -390,7 +390,7 @@ function evidenceStrip() {
       return f
         ? b(
             'wing:' + i,
-            `<img src="media/${records[f.art].img}" alt=""><span>${numerals[i]}</span>`,
+            `<img src="small/${records[f.art].img}.webp" alt=""><span>${numerals[i]}</span>`,
             'miniPiece',
             'aria-label="Open ' + chapters[i] + ' in my gallery"',
           )
@@ -417,7 +417,7 @@ function myRoom(focus) {
      const item = items[i];
      return b(
        'wing:' + i,
-       `<span class="hung">${item ? '<img src="media/' + records[item.art].img + '" alt="' + clean(titleOf(item.art)) + '">' : numerals[i]}</span><span class="ticket">${chapters[i]}${item ? ' · ' + item.art : ''}</span>`,
+       `<span class="hung">${item ? '<img src="small/' + records[item.art].img + '.webp" alt="' + clean(titleOf(item.art)) + '">' : numerals[i]}</span><span class="ticket">${chapters[i]}${item ? ' · ' + item.art : ''}</span>`,
        'framePiece',
        item ? 'aria-pressed="' + (k === i) + '"' : 'disabled',
      );
@@ -443,7 +443,7 @@ function epilogue() {
     view = state.portfolio[2],
     ask = state.portfolio[3] || { art: 'S9' };
   document.body.dataset.scene = 'afterword';
-  stage.innerHTML = `<section class="endStory"><div class="endArt"><img src="media/${records[ask.art].img}" alt="${clean(titleOf(ask.art))}"><small>${ask.art} &nbsp; · &nbsp; ${titleOf(ask.art)}<br>${ask.art === 'S9' ? '1900–1912 · A different harvest' : 'Later illustration · Scene date unknown'}</small></div>
+  stage.innerHTML = `<section class="endStory"><div class="endArt"><img src="small/${records[ask.art].img}.webp" alt="${clean(titleOf(ask.art))}"><small>${ask.art} &nbsp; · &nbsp; ${titleOf(ask.art)}<br>${ask.art === 'S9' ? '1900–1912 · A different harvest' : 'Later illustration · Scene date unknown'}</small></div>
  <div class="endCopy"><div class="over">Afterword &nbsp; / &nbsp; ${f.guided ? 'Your exhibition' : 'Visitor draft · Pending human review'}</div>
  <h2>${exhibits[f.focus].title}</h2><p class="endClaim">${clean(f.text)}</p><p>${clean(f.limit)} &nbsp; ${ref(f.cite)}</p>
  <div class="endLine"><b>${f.guided ? 'Selected reasoning · Museum wording' : 'My reasoning'}</b><p>${clean(f.reason)}</p>

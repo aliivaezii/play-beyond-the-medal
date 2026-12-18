@@ -40,7 +40,7 @@ function pointInfo(id) {
   const v = records[image];
   panel(`<div class="over">${id} &nbsp; / &nbsp; ${p.period === '1851' ? 'Event in 1851' : 'Present-day contact'}</div>
     <h2>${placeTitle(p)}</h2>
-    <button class="placeImage fieldImage" data-act="shelf:${image}"><img src="media/${v.img}" alt="${v.title}"><span>Inspect image ↗</span></button>
+    <button class="placeImage fieldImage" data-act="shelf:${image}"><img src="small/${v.img}.webp" alt="${v.title}"><span>Inspect image ↗</span></button>
     <p class="fieldCredit"><b>${date}</b> ${ref(image)}<br>${v.rights}</p>
     <p>${p.precision}. ${p.method}</p><blockquote>${p.limit}</blockquote>
     <small>Longitude, latitude · WGS 84<br>${f.geometry.coordinates.join(', ')}</small>
@@ -261,7 +261,7 @@ function spatialPrecision() {
     <h2>What can the pin mark?</h2>
     <div class="fieldViews">
       <figure><figcaption>1850–1860 · William Brown</figcaption>
-        ${b('shelf:V1', '<img src="media/tiptree-hall.jpg" alt="Brown’s elevated view of Tiptree Hall and its surrounding fields"><span>' + ic('zoom', 14) + ' Inspect painting</span>', 'fieldView')}
+        ${b('shelf:V1', '<img src="small/tiptree-hall.jpg.webp" alt="Brown’s elevated view of Tiptree Hall and its surrounding fields"><span>' + ic('zoom', 14) + ' Inspect painting</span>', 'fieldView')}
       </figure>
       <figure><figcaption>2026 · Map, north up</figcaption>
         ${b('fieldScale', spatialMap(), 'fieldView', 'aria-pressed="false"')}

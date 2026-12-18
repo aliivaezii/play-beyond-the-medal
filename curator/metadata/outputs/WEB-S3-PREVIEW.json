@@ -1,0 +1,39 @@
+{
+  "id": "WEB-S3-PREVIEW",
+  "group": "Image previews",
+  "title": "How the jury judged the reapers · preview",
+  "description": "Smaller web copy of S3. The source register retains the full exhibition image.",
+  "creator_roles": "Philip Pusey, Reports by the Juries (1852) · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1852 report on the 1851 trials. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown. The second site is unresolved (U1).",
+  "coordinates": "P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "S3",
+  "sources": "media/jury232.jpg | https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 206534,
+  "resolution": "780 × 1219 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/jury232.jpg.webp",
+  "download_filename": "WEB-S3-PREVIEW-jury232.jpg.webp",
+  "sha256": "3e526ba01accb8416d9bba7e6cb2619de610ebf3ada7d41a6172c63cdc1bc487",
+  "record_file": "metadata/outputs/WEB-S3-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-S3-PREVIEW",
+  "source_records": [
+    {
+      "id": "S3",
+      "title": "How the jury judged the reapers",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+      "credit": "Philip Pusey, Reports by the Juries (1852)",
+      "locator": "Class IX, p. 232, left column, from the first trial through the crop advice. Author on p. 225.",
+      "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+      "metadata": "metadata/records/S3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

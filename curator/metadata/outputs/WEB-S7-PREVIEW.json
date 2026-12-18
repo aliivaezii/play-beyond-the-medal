@@ -1,0 +1,39 @@
+{
+  "id": "WEB-S7-PREVIEW",
+  "group": "Image previews",
+  "title": "View of North-West Corner of Building · preview",
+  "description": "Smaller web copy of S7. The source register retains the full exhibition image.",
+  "creator_roles": "1851 photograph, reproduced in the 1852 jury reports · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Photograph from 1851, reproduced in the 1852 reports. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
+  "coordinates": "P1 · Crystal Palace · [-0.16732, 51.50236] · South-east corner plaque, 10 m grid reference",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "S7",
+  "sources": "media/palace-1851.jpg | https://commons.wikimedia.org/wiki/File:Great_Exhibition,_NW_corner_of_building,_HF_Talbot,_1851.jpg",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Wikimedia Commons via Bonhams · Public domain in the US",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 24620,
+  "resolution": "780 × 546 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/palace-1851.jpg.webp",
+  "download_filename": "WEB-S7-PREVIEW-palace-1851.jpg.webp",
+  "sha256": "0552e2efff097bf2c2658fd2818679b3eb15be11a81c7e85754b0caf6b62fce2",
+  "record_file": "metadata/outputs/WEB-S7-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-S7-PREVIEW",
+  "source_records": [
+    {
+      "id": "S7",
+      "title": "View of North-West Corner of Building",
+      "url": "https://commons.wikimedia.org/wiki/File:Great_Exhibition,_NW_corner_of_building,_HF_Talbot,_1851.jpg",
+      "credit": "1851 photograph, reproduced in the 1852 jury reports",
+      "locator": "Mounted print, caption below image. Royal Collection Trust, RCIN 2800047, description and inscription.",
+      "rights": "Wikimedia Commons via Bonhams · Public domain in the US",
+      "metadata": "metadata/records/S7.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

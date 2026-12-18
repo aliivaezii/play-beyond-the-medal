@@ -2,7 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script src="./coi.js"></script>
+    <script>
+    (() => {
+      const language = new URLSearchParams(location.search).get('lang');
+      let it = language === 'it';
+      try {
+        if (!language) it = localStorage.getItem('btm-curator-language') === 'it';
+        else if (['en','it'].includes(language)) localStorage.setItem('btm-curator-language',language);
+      } catch {}
+      document.documentElement.lang = it?'it':'en';
+    })();
+    </script>
+    <script src="./coi.js?v=4"></script>
     <link rel="canonical" href="https://aliivaezii.github.io/play-beyond-the-medal/curator/">
     <meta name="description" content="Did winning the medal mean this machine was the best? Read original accounts, investigate the field trials in QGIS and create your own museum label.">
     <meta property="og:title" content="Beyond the Medal · Curator edition">
@@ -16,31 +27,31 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23efce8a'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23132e2b'/%3E%3Ctext x='31' y='44' font-size='36' text-anchor='middle' fill='%23efce8a'%3EM%3C/text%3E%3C/svg%3E"
     />
-    <title>Beyond the Medal • Curator edition 3 • London 1851</title>
-    <link rel="preload" as="image" href="media/palace-screen.webp" />
+    <title>Beyond the Medal • Curator edition 4 • London 1851</title>
+    <link rel="preload" as="image" href="small/palace.jpg.webp" media="(max-width:760px)" />
 
     <link rel="stylesheet" href="leaflet/leaflet.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="exhibit.css" />
-    <link rel="stylesheet" href="salon.css" />
-    <link rel="stylesheet" href="curator.css" />
-    <link rel="stylesheet" href="spatial.css" />
-    <link rel="stylesheet" href="defence.css" />
-    <link rel="stylesheet" href="studio.css" />
-    <link rel="stylesheet" href="reward.css" />
+    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="exhibit.css?v=4" />
+    <link rel="stylesheet" href="salon.css?v=4" />
+    <link rel="stylesheet" href="curator.css?v=4" />
+    <link rel="stylesheet" href="spatial.css?v=4" />
+    <link rel="stylesheet" href="defence.css?v=4" />
+    <link rel="stylesheet" href="studio.css?v=4" />
+    <link rel="stylesheet" href="reward.css?v=4" />
+  <link rel="stylesheet" href="mobile.css?v=4" />
   </head>
   <body>
     <main id="stage" tabindex="-1"></main>
-    <dialog id="editions" aria-labelledby="edition-title">
-      <form method="dialog"><button autofocus aria-label="Close">×</button></form>
-      <h2 id="edition-title">Beyond the Medal</h2>
-      <p>You’re playing the Curator edition in English. <a href="#sources" onclick="this.closest('dialog').close()">View the sources</a></p>
-      <h3>Story edition</h3>
-      <p>Join Niko in the earlier game. Choose a language to start or resume your visit. Each edition saves progress separately.</p>
-      <div class="edLang"><a lang="en" href="../?edition=story&amp;lang=en">English</a><a lang="it" href="../?edition=story&amp;lang=it">Italiano</a><a lang="fa" href="../?edition=story&amp;lang=fa">فارسی</a><a lang="fr" href="../?edition=story&amp;lang=fr">Français</a><a lang="de" href="../?edition=story&amp;lang=de">Deutsch</a><a lang="es" href="../?edition=story&amp;lang=es">Español</a><a lang="nl" href="../?edition=story&amp;lang=nl">Nederlands</a><a lang="zh" href="../?edition=story&amp;lang=zh">中文</a><a lang="tr" href="../?edition=story&amp;lang=tr">Türkçe</a></div>
-      <h3>Created by</h3>
-      <p>Ali Vaezi, Nastaran Mousavi Jad, Fatemeh Sadeghi and Mersedeh Najmabadi</p>
-      <small>Digital Heritage · Politecnico di Torino<br>Ali Vaezi also visits TU/e for thesis research.</small>
+    <dialog id="editions" aria-labelledby="credits-title">
+      <form method="dialog"><button class="dismiss" aria-label="Close / Chiudi">×</button></form>
+      <h2 id="credits-title">Beyond the Medal</h2>
+      <p>Ali Vaezi, Nastaran Mousavi Jad, Fatemeh Sadeghi, Mersedeh Najmabadi</p>
+      <p>Digital Heritage · Politecnico di Torino</p>
+      <p lang="en">Ali Vaezi is also visiting TU/e for thesis research. Each language saves progress separately on this device.</p>
+      <p lang="it">Ali Vaezi svolge anche ricerche per la tesi alla TU/e. Ogni lingua salva i progressi separatamente su questo dispositivo.</p>
+      <a lang="en" href="learning.html">Visitor guide</a><a lang="it" href="guida.html">Guida alla visita</a> ·
+      <a href="#sources" onclick="this.closest('dialog').close()"><span lang="en">Sources</span><span lang="it">Fonti</span></a>
     </dialog>
     <canvas id="dust" aria-hidden="true"></canvas>
     <header id="hud" hidden></header>
@@ -67,26 +78,40 @@
     <div id="curtain" hidden aria-hidden="true"></div>
     <dialog id="museum" aria-label="Explore the collection"></dialog>
     <dialog id="library" aria-label="Exhibition guide"></dialog>
-    <noscript>Enable JavaScript to enter the exhibition.</noscript>
+    <noscript>Enable JavaScript to enter the exhibition. Attiva JavaScript per entrare nella mostra.</noscript>
+    <div id="loading" role="status"><span lang="en">Opening the exhibition…</span><span lang="it">Apertura della mostra…</span></div>
     <script>
-      if (location.protocol === 'file:') document.write('<script src="offline.js"><\/script>');
+    (()=>{
+      const italian = document.documentElement.lang === 'it';
+      const loading = document.getElementById('loading');
+      if(italian){
+        document.title='Oltre la medaglia • Londra 1851';
+        document.querySelector('#credits-title').textContent='Oltre la medaglia';
+        document.querySelector('#host .actor').setAttribute('aria-label','Riascolta Mira');
+        document.querySelector('#host .name span').textContent='Guida della mostra';
+        document.querySelector('#library').setAttribute('aria-label','Guida alla mostra');
+        document.querySelector('#museum').setAttribute('aria-label','Esplora la raccolta');
+      }
+      function failed(){
+        loading.innerHTML = '<a href="">'+(italian?'Verifica la connessione e riprova':'Check your connection and retry')+'</a>';
+        loading.hidden=false;
+      }
+      let broken=false;
+      const names=['leaflet/leaflet.js','player.js'];
+      if(!matchMedia('(pointer:coarse)').matches && innerWidth>760)names.push('cast-renderer.js');
+      names.push(...["atlas", "sources", "voices", "methods", "learning", "gallery", "salon", "plays", "spatial", "lab", "curator", "defence", "studio", "reward", "game"].map(name=>(italian?'it/':'')+name+'.js'));
+      names.forEach((name,i)=>{
+        const tag=document.createElement('script');
+        tag.async=false;
+        tag.src=name+'?v=4';
+        tag.onerror=()=>{broken=true;failed()};
+        if(i===names.length-1)tag.onload=()=>{
+          if(broken||typeof boot!=='function')failed();
+          else loading.hidden=true;
+        };
+        document.body.appendChild(tag);
+      });
+    })();
     </script>
-    <script src="leaflet/leaflet.js"></script>
-    <script src="atlas.js"></script>
-    <script src="sources.js"></script>
-    <script src="voices.js"></script>
-    <script src="methods.js"></script>
-    <script src="cast-renderer.js"></script>
-    <script src="learning.js"></script>
-    <script src="gallery.js"></script>
-    <script src="salon.js"></script>
-    <script src="plays.js"></script>
-    <script src="spatial.js"></script>
-    <script src="lab.js"></script>
-    <script src="curator.js"></script>
-    <script src="defence.js"></script>
-    <script src="studio.js"></script>
-    <script src="reward.js"></script>
-    <script src="game.js"></script>
   </body>
 </html>

@@ -9,11 +9,11 @@
   "use_and_edits": "Film, frame exercise and label 3. Cropping, enlargement and marking are editorial choices.",
   "rights": "York Museums Trust · Public Domain Mark 1.0",
   "source": "https://commons.wikimedia.org/wiki/File:Following_the_reaper_YORYM-S79.jpg",
-  "related_records": "Unlocated records gis/unlocated.csv | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js",
+  "related_records": "Unlocated records gis/unlocated.csv | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js | WebP preview · processing and credit metadata/production.html#WEB-S9-PREVIEW",
   "local_image": "media/field-1900-1912.jpg",
   "sha256_local_image": "1807f26932058df51940b20303bfc366eab202d17ee87dca77359069da9cfb47",
   "object_date": "1900–1912. The catalogue supplies a range.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Photographer or collaborators. The catalogue leaves attribution open.",
   "place": "Unknown. The museum record gives no verified camera location (U2).",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 461794,
   "resolution": "1500 × 1200 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-S9-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "X5 L1",
   "id_copy": "metadata/files/S9-field-1900-1912.jpg",
   "record_file": "metadata/records/S9.json",
@@ -51,6 +51,10 @@
     {
       "label": "Guided label choices",
       "url": "studio.js"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-S9-PREVIEW"
     }
   ],
   "asset_manifest": [],

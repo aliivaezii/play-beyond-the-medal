@@ -1,0 +1,39 @@
+{
+  "id": "IT-A1-VOICE-REWARD-MP3",
+  "group": "Guide, voice and score",
+  "title": "Mira · Reward · Italian",
+  "description": "Italian guide cue. “La tua didascalia è in mostra. Salvala ed esporta il taccuino. Il film finale ti porta dietro le quinte.”",
+  "creator_roles": "Beyond the Medal exhibition team · script and voice direction. Kokoro generated the voice. Individual script credits unknown.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1",
+  "sources": "guide/reward.mp3 | it/voices.js | https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md | https://github.com/DanielSWolf/rhubarb-lip-sync | production.html",
+  "paradata": "Kokoro if_sara at speed 1.01 generated the voice. LAME encoded the MP3 at -V 4. Rhubarb phonetic recognition supplied mouth timings.",
+  "rights": "AI-assisted teaching material. The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "Mira is a fictional guide with a synthetic voice. No live performance was recorded.",
+  "file_format": "MP3 · MPEG Audio Layer III",
+  "size_bytes": 56880,
+  "resolution": "24,000 Hz · mono",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/guide/reward.mp3",
+  "download_filename": "IT-A1-VOICE-REWARD-MP3-reward.mp3",
+  "sha256": "3a70a623a246472fbdb09469f7b4710dec9c13d71023b17e4878d7e3e2984b05",
+  "record_file": "metadata/outputs/IT-A1-VOICE-REWARD-MP3.json",
+  "register_page": "metadata/production.html#IT-A1-VOICE-REWARD-MP3",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal / Oltre la medaglia · English and Italian Curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

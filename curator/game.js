@@ -111,6 +111,7 @@ const completed = (i) => state.done.includes(i),
 let sound,
   voice = new Audio(),
   music = new Audio('media/exploration.mp3');
+music.preload = 'none';
 music.loop = true;
 music.volume = 0.13;
 function audioReady() {
@@ -229,6 +230,7 @@ function menuBar() {
   drawAudio();
 }
 function cleanup() {
+  releaseCinema();
   notify('');
   clearTimeout(timer);
   drag = null;
@@ -237,7 +239,6 @@ function cleanup() {
   voiceName = '';
   call.innerHTML = '';
   hud.hidden = true;
-  if ($('video')) $('video').pause();
   if (scope) {
     scope.remove();
     scope = null;
@@ -257,7 +258,9 @@ function title() {
  <div class="flourish" aria-hidden="true"><i>✦</i></div><p>The Great Exhibition</p>
  <p class="titleQuestion">Did winning the medal mean this machine was the best?</p>
  ${b('start', `<span>${state.pending != null || state.done.length || state.where ? 'Continue' : 'Start'}</span>${ic('arrow', 24)}`, 'start')}</div>
- <button type="button" class="editions" aria-haspopup="dialog" aria-controls="editions" onclick="document.getElementById('editions').showModal()">Languages &amp; credits</button>
+ <div class="launchBar"><a lang="en" href="?lang=en" ${isItalian?'':'aria-current="true"'}>English</a><a lang="it" href="?lang=it" ${isItalian?'aria-current="true"':''}>Italiano</a>
+ ${b('films',ic('play',16)+words(' Films',' Film'),'screenings')}
+ <button type="button" class="credits" data-act="credits" aria-label="${words('Credits','Crediti')}">${ic('info',19)}</button></div>
  <small class="imprint">Hyde Park &nbsp; / &nbsp; Read &amp; Co. &nbsp; · &nbsp; 1851</small></div>`;
 }
 const historyCuts = [
@@ -295,6 +298,7 @@ function activeSource(t) {
   if (lessonNow >= 0) {
     const badge = $('#evidenceLink');
     if (!badge) return;
+    if(badge.dataset.act === 'lessonNotes:' + lessonNow) return;
     badge.dataset.act = 'lessonNotes:' + lessonNow;
     badge.innerHTML = ic('book', 16) + ' Sources';
     badge.title = lessons[lessonNow].theme;
@@ -332,73 +336,7 @@ function movie(end = false, preview = -1, lesson = -1) {
   cur = -2;
   filmEnd = end;
   document.body.dataset.scene = 'movie';
-  const file =
-    (lesson >= 0 ? 'lesson' + (lesson + 1) : end ? 'cinema' : 'prologue') +
-    (innerWidth < innerHeight * 0.87 ? '-mobile' : '');
-  stage.innerHTML = `<section class="movie"><video src="media/${file}.mp4" playsinline preload="auto" aria-label="English ${lesson >= 0 ? 'learning' : end ? 'closing' : 'opening'} film with open captions"></video>
- <div id="filmPeople"></div><div class="filmTop"><div class="filmLinks">${b('transcript', ic('book') + ' Transcript', 'plain')}${b('', '', 'plain', 'id="evidenceLink"')}</div>${b('skip', (lesson >= 0 ? 'Try the question' : screening ? 'Title screen' : end ? 'Your afterword' : filmPrev >= 0 ? 'Return to game' : 'Your assignment') + ic('skip', 19), 'skip')}</div>
- <div class="filmBottom">${tool('pause', 'pause', 'Pause film')}<time>0:00</time><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Film position"><time class="duration">${lesson >= 0 ? '' : end ? '2:00' : '1:37'}</time>${tool('mute', 'sound', 'Mute sound')}${tool('expand', 'fullscreen', 'Toggle fullscreen')}</div>
- <div id="playback" hidden>${b('pause', ic('play', 25) + ' Play', 'brass')}</div></section>`;
-  const v = $('video'),
-    slider = $('#seek');
-  v.muted = muted;
-  drawAudio();
-  const time = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-  v.onloadedmetadata = () => {
-    if (v === $('video')) $('.filmBottom .duration').textContent = time(Math.round(v.duration));
-  };
-  activeSource(0);
-  v.ontimeupdate = () => {
-    if (v !== $('video')) return;
-    activeSource(v.currentTime);
-    if (v.duration) {
-      slider.value = (1000 * v.currentTime) / v.duration;
-      $('.filmBottom time').textContent = time(v.currentTime);
-    }
-  };
-  slider.oninput = () => {
-    if (v.duration) v.currentTime = (+slider.value * v.duration) / 1000;
-  };
-  v.onplay = v.onpause = () => {
-    if (v !== $('video')) return;
-    $('#playback').hidden = !v.paused;
-    const btn = $('[data-act=pause]');
-    btn.innerHTML = ic(v.paused ? 'play' : 'pause');
-    btn.setAttribute('aria-label', v.paused ? 'Play film' : 'Pause film');
-  };
-  v.onended = leaveFilm;
-  v.onclick = toggleFilm;
-  if (screening) {
-    const cue = lesson >= 0 ? 0 : makingOf[preview].start / 24;
-    $('#playback').hidden = false;
-    const play = $('[data-act=pause]');
-    play.innerHTML = ic('play');
-    play.setAttribute('aria-label', 'Play film');
-    const seekPreview = () => {
-      if (v !== $('video')) return;
-      const poster = cue + 2.4;
-      v.currentTime = poster;
-      activeSource(poster);
-      v.addEventListener(
-        'play',
-        () => {
-          if (Math.abs(v.currentTime - poster) < 0.1) v.currentTime = cue;
-        },
-        { once: true },
-      );
-    };
-    if (v.readyState) seekPreview();
-    else v.addEventListener('loadedmetadata', seekPreview, { once: true });
-    return;
-  }
-  v.play().catch(() => {
-    if (v === $('video')) $('#playback').hidden = false;
-  });
-}
-function toggleFilm() {
-  const v = $('video');
-  if (!v) return;
-  v.paused ? v.play().catch(() => {}) : v.pause();
+  showCinema(end, preview, lesson);
 }
 function leaveFilm() {
   if (lessonNow >= 0 && cur === -2) {
@@ -442,6 +380,7 @@ function enter(i, instant = false) {
   }
   setTimeout(() => {
     cleanup();
+    window.AdventureCast?.select('mira');
     cur = i;
     state.where = i;
     save();
@@ -482,16 +421,13 @@ function panel(html) {
   $('.rim button').focus({ preventScroll: true });
 }
 lib.onclose = () => {
-  if (menuVideo && $('video'))
-    $('video')
-      .play()
-      .catch(() => {});
+  if (menuVideo && $('video')) requestFilm();
   menuVideo = false;
 };
 function menu() {
   panel(`<h2>Your investigation</h2><p>${hints[cur] || 'Examine the evidence, then make an exhibition.'}</p>
  ${chapters.map((c, i) => b('chapter:' + i, `<i>${numerals[i]}</i><span>${c}</span>${completed(i) ? ic('check') : i === 4 && next() !== 4 ? ic('lock') : ic('arrow')}`, 'entry', i === 4 && next() !== 4 ? 'disabled' : '')).join('')}
- <div class="stack">${b('instructions', ic('help') + ' Instructions and learning goals', 'plain')}${b('shelf', ic('fold') + ' Explore collection', 'plain')}${b('wing', ic('award') + ' My gallery', 'plain') + b('notebook', ic('book') + ' My notebook', 'plain') + b('gisLab', ic('map') + ' QGIS lab', 'plain') + b('palaceMap', 'London · 1851 and now', 'plain')}${aLink('learning.html', 'Visitor guide')}${b('intro', ic('play') + ' Replay opening film', 'plain')}${b('library', ic('book') + ' Source catalogue', 'plain')}${aLink('gis/guide.html', 'QGIS field guide')}${aLink('production.html', 'Credits and methods')}${b('home', ic('back') + ' Title screen', 'plain')}${b('reset', 'Restart investigation', 'plain')}</div>`);
+ <div class="stack">${b('instructions', ic('help') + ' Instructions and learning goals', 'plain')}${b('shelf', ic('fold') + ' Explore collection', 'plain')}${b('wing', ic('award') + ' My gallery', 'plain') + b('notebook', ic('book') + ' My notebook', 'plain') + b('gisLab', ic('map') + ' QGIS lab', 'plain') + b('palaceMap', 'London · 1851 and now', 'plain')}${aLink('learning.html', 'Visitor guide')}${b('intro', ic('play') + ' Replay opening film', 'plain')}${b('films', ic('play') + ' Film library', 'plain')}${b('library', ic('book') + ' Source catalogue', 'plain')}${aLink('gis/guide.html', 'QGIS field guide')}${aLink('production.html', 'Credits and methods')}${b('home', ic('back') + ' Title screen', 'plain')}${b('reset', 'Restart investigation', 'plain')}</div>`);
 }
 function library(all = false) {
   const ids =
@@ -516,18 +452,9 @@ function record(id) {
   if (!r) return;
   panel(`${b('library', ic('back', 15) + ' Sources', 'plain')}<h2>${r.title}</h2><p>${r.owner}</p>
  ${r.img ? b('shelf:' + id, ic('zoom') + ' Inspect, compare and take notes', 'inkbtn') : ''}
- ${r.img ? `<a class="sheet" href="media/${r.img}" target="_blank" rel="noopener"><img src="media/${r.img}" alt="${r.title}"><span>${ic('zoom')} Open full image</span></a>` : ''}
+ ${r.img ? `<a class="sheet" href="media/${r.img}" target="_blank" rel="noopener"><img src="small/${r.img}.webp" alt="${r.title}"><span>${ic('zoom')} Open full image</span></a>` : ''}
  <h3>${id} &nbsp; / &nbsp; Where to look</h3><p>${r.locator}</p><p>${r.reading}</p><blockquote>${r.limit}</blockquote><small>${r.rights}</small>
  <div class="stack">${aLink('metadata/index.html#' + id, 'Metadata, processing and rights') + aLink(r.url, 'Source record')}${r.extra.map(([l, u]) => aLink(u, l)).join('')}</div>`);
-}
-function jump(t) {
-  const v = $('video');
-  if (!v) return;
-  v.currentTime = t;
-  activeSource(t);
-  menuVideo = false;
-  lib.close();
-  v.play().catch(() => {});
 }
 function transcript() {
   const lines = lessonNow >= 0 ? lessonCues[lessonNow + 1] : filmEnd ? makingOf : screenplay;
@@ -550,6 +477,7 @@ async function expand() {
 }
 
 function specks() {
+  if (matchMedia('(pointer:coarse)').matches || reduce.matches || innerWidth < 760) return;
   const c = $('#dust'),
     g = c.getContext('2d'),
     dots = Array.from({ length: 64 }, () => [
@@ -561,7 +489,7 @@ function specks() {
   let last = 0;
   function loop(t) {
     requestAnimationFrame(loop);
-    if (document.hidden || t - last < 40) return;
+    if (document.hidden || cur === -2 || t - last < 55) return;
     last = t;
     if (c.width !== innerWidth || c.height !== innerHeight) {
       c.width = innerWidth;
@@ -609,13 +537,12 @@ document.addEventListener('click', (e) => {
   if (extraAction(act, k)) return;
   switch (act) {
     case 'start':
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (!matchMedia('(pointer:coarse)').matches && !reduce.matches && !document.fullscreenElement && !document.webkitFullscreenElement) {
         const el = document.documentElement;
         try {
           (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch(() => {});
         } catch {}
       }
-      window.AdventureCast?.select('mira');
       if (state.pending != null) startLesson(state.pending);
       else if (state.done.length || state.where) enter(state.where);
       else {
@@ -623,6 +550,26 @@ document.addEventListener('click', (e) => {
         movie();
       }
       break;
+    case 'films':
+      filmIndex();
+      break;
+    case 'credits':
+      $('#editions').showModal();
+      break;
+    case 'watch': {
+      menuVideo=false;
+      lib.close();
+      filmPrev=-1;
+      const n=Number(k);
+      if (n>0 && n<6) startLesson(n-1,true);
+      else movie(n===6,0);
+      requestFilm();
+      break;
+    }
+    case 'filmRead':currentCinema?.read();break;
+    case 'filmPrev':currentCinema?.step(-1);break;
+    case 'filmNext':currentCinema?.step(1);break;
+    case 'filmResume':currentCinema?.resume();break;
     case 'menu':
       menu();
       break;
@@ -707,6 +654,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key.toLowerCase() === 'm' && cur !== -1) setMute();
   if (e.key.toLowerCase() === 'f' && cur !== -1) expand();
 });
+window.addEventListener('pagehide',()=>{music.pause();hush();$('video')?.pause()});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     music.pause();
@@ -720,6 +668,8 @@ function boot() {
   if (museum().open) museum().close();
   let id = location.hash.slice(1);
   if (labelPreview || (id === 'finale' && next() === 4)) enter(4, true);
+  else if (id === 'films') filmIndex();
+  else if (id === 'opening') movie(false,0);
   else if (id === 'visit') orientation();
   else if (id === 'gallery') collectionCommand('shelf');
   else if (id === 'notebook') notebook();

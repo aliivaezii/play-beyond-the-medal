@@ -9,11 +9,11 @@
   "use_and_edits": "The map and film use Johnson’s letter to identify the first farm. A field label citing J1 or G3 illustrates that visit with a detail from Johnson’s page. Guided labels carry a “2 views compared” stamp. Independent writing remains unstamped.",
   "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
   "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
-  "related_records": "Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Coordinates gis/places.geojson | Map methods gis/guide.html | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js",
+  "related_records": "Edition and rights https://commons.wikimedia.org/wiki/File:American_superiority_at_the_World%27s_fair_(IA_americansuperior00rodg).pdf | Coordinates gis/places.geojson | Map methods gis/guide.html | Activity implementation plays.js | Curatorial decisions curator.js | Final reading and independent writing defence.js | Guided label choices studio.js | WebP preview · processing and credit metadata/production.html#WEB-J1-H5-PREVIEW",
   "local_image": "media/rodgers15.jpg",
   "sha256_local_image": "6dd1dbb01dc9e5f02bffe5553f598ba3a0b1476d3727cc37fbcead7df325ef53",
   "object_date": "Letter dated 1851-07-29. Reprinted in 1852. The visit was on 1851-07-24.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Juror and letter writer. Rodgers reproduced the text.",
   "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown. Johnson wrote from London.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 911217,
   "resolution": "1243 × 2100 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-J1-H5-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "H5 G3 V1 J2 S3",
   "id_copy": "metadata/files/J1-rodgers15.jpg",
   "record_file": "metadata/records/J1.json",
@@ -59,6 +59,10 @@
     {
       "label": "Guided label choices",
       "url": "studio.js"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-J1-H5-PREVIEW"
     }
   ],
   "asset_manifest": [],

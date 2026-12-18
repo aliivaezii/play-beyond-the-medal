@@ -1,0 +1,39 @@
+{
+  "id": "WEB-W2-PREVIEW",
+  "group": "Image previews",
+  "title": "A limit on the comparison · preview",
+  "description": "Smaller web copy of W2. The source register retains the full exhibition image.",
+  "creator_roles": "Grey, letter dated 13 November 1851, in A Brief Narrative, 1854 collection, reprinted in 1897 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Certificate dated 1851-11-13. Collection issued in 1854, reprinted in 1897. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Windsor Great Park, England. The statue marks the vicinity of a separate demonstration.",
+  "coordinates": "P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "W2",
+  "sources": "media/windsor-074.jpg | https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=74",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 96420,
+  "resolution": "780 × 1253 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/windsor-074.jpg.webp",
+  "download_filename": "WEB-W2-PREVIEW-windsor-074.jpg.webp",
+  "sha256": "3153789d96186e296f571eabd591f83ceb0cf753f38a4c6d5ed5f5bdb50c2889",
+  "record_file": "metadata/outputs/WEB-W2-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-W2-PREVIEW",
+  "source_records": [
+    {
+      "id": "W2",
+      "title": "A limit on the comparison",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=74",
+      "credit": "Grey, letter dated 13 November 1851, in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed p. 66, certificate at the foot of the page. PDF p. 74.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/W2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -387,7 +387,7 @@ function renderExhibit() {
     rail(room) +
     `<div class="gBody ${comparison ? 'two' : ''}">
  <div class="gField"><div class="artBay">${exhibitFigure(id)}${comparison ? exhibitFigure(other) : ''}</div>
- <div class="gRail">${tool('prior', 'back', 'Previous object')}<div class="strip">${ids.map((k) => b('shelf:' + k, '<img alt="" src="media/' + records[k].img + '">', 'thumb', 'aria-label="' + clean(titleOf(k)) + '" aria-pressed="' + (id === k) + '"')).join('')}</div>${tool('following', 'arrow', 'Next object')}</div></div>
+ <div class="gRail">${tool('prior', 'back', 'Previous object')}<div class="strip">${ids.map((k) => b('shelf:' + k, '<img alt="" src="small/' + records[k].img + '.webp">', 'thumb', 'aria-label="' + clean(titleOf(k)) + '" aria-pressed="' + (id === k) + '"')).join('')}</div>${tool('following', 'arrow', 'Next object')}</div></div>
  <div class="gText"><div class="over">${id} &nbsp; / &nbsp; ${roles[id] || rooms[room][0]}</div><h2>${titleOf(id)}</h2>
  ${caseIndex >= 0 ? b('resumeStudy', ic('back', 15) + ' Return to question', 'plain') : ''}
  <div class="gActions">${['M3', 'V4'].includes(id) ? b('palaceMap', 'Compare maps', 'gTab') : ''}${b('pin:' + id, ic('fold', 16) + '<span>' + (state.kept.includes(id) ? 'Saved' : 'Save object') + '</span>', 'gTab', 'aria-pressed="' + state.kept.includes(id) + '"')}${b('compare', ic('eye', 17) + (comparison ? 'Single view' : 'Compare'), 'gTab', 'aria-pressed="' + comparison + '"')}</div>
@@ -477,7 +477,7 @@ function notebook() {
  ${b('export', ic('download') + ' Export notes and sources', 'brass')}
  <div class="gLinks">${aLink('evidence.csv', 'Evidence register') + aLink('metadata/index.html', 'Metadata')}${aLink('learning.html', 'Visitor guide')}${aLink('gis/guide.html', 'QGIS exercise')}</div>
  ${lessons.map(notebookPage).join('')}</div>
- <div><h3>${ids.length} saved ${ids.length === 1 ? 'record' : 'records'}</h3>${ids.map((k) => `<article class="keep">${records[k].img ? '<img src="media/' + records[k].img + '" alt="">' : ''}<div>${b('shelf:' + k, k + ' · ' + titleOf(k) + ' ' + ic('arrow', 15), 'gJump')}<p>${clean(state.notes[k] || records[k].locator)}</p></div></article>`).join('') || '<p>Your first observation can start with one of these objects.</p>'}
+ <div><h3>${ids.length} saved ${ids.length === 1 ? 'record' : 'records'}</h3>${ids.map((k) => `<article class="keep">${records[k].img ? '<img src="small/' + records[k].img + '.webp" alt="">' : ''}<div>${b('shelf:' + k, k + ' · ' + titleOf(k) + ' ' + ic('arrow', 15), 'gJump')}<p>${clean(state.notes[k] || records[k].locator)}</p></div></article>`).join('') || '<p>Your first observation can start with one of these objects.</p>'}
  <div class="gLinks">${b('shelf:H1', 'Inventors', 'gTab')}${b('shelf:V5', 'Reapers', 'gTab')}${b('shelf:V1', 'The farm', 'gTab')}${b('shelf:S3', 'The report', 'gTab')}</div></div></div>`;
   museum().scrollTop = 0;
 }

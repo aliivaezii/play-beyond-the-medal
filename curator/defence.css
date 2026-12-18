@@ -4,7 +4,7 @@
   grid-template-rows: auto 1fr;
   background:
     linear-gradient(110deg, #0d241fee, #0b201cf9),
-    url(media/interior.jpg) center/cover;
+    url(small/interior.jpg.webp) center/cover;
   overflow: auto;
   scrollbar-color: #b8955b #153732;
 }

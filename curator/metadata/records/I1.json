@@ -9,11 +9,11 @@
   "use_and_edits": "Intro, closing film, label 1 and exhibition backdrop. Enlarged and cropped with contemporary typography.",
   "rights": "The Metropolitan Museum of Art · Purchase, Anne Stern Gift, 1976 · Public domain",
   "source": "https://www.metmuseum.org/art/collection/search/384432",
-  "related_records": "Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "related_records": "Coordinates gis/places.geojson | Map methods gis/guide.html | WebP preview · processing and credit metadata/production.html#WEB-I1-PREVIEW",
   "local_image": "media/interior.jpg",
   "sha256_local_image": "521b2cdff6b927555e5232622142834e3ff289dfa6166a7bcbd333695c92661c",
   "object_date": "1851-09-01",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Artists. Day & Son lithographed the view. Lloyd Brothers & Co. published it.",
   "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 5634109,
   "resolution": "3811 × 2848 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-I1-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "S8 P0 V4 G1",
   "id_copy": "metadata/files/I1-interior.jpg",
   "record_file": "metadata/records/I1.json",
@@ -39,6 +39,10 @@
     {
       "label": "Map methods",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-I1-PREVIEW"
     }
   ],
   "asset_manifest": [],

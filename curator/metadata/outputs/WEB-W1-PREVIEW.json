@@ -1,0 +1,39 @@
+{
+  "id": "WEB-W1-PREVIEW",
+  "group": "Image previews",
+  "title": "A demonstration at Windsor · preview",
+  "description": "Smaller web copy of W1. The source register retains the full exhibition image.",
+  "creator_roles": "London Daily News account in A Brief Narrative, 1854 collection, reprinted in 1897 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1851 demonstration. Exact day unknown from this excerpt. Collection issued in 1854, reprinted in 1897. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Windsor Great Park, England. The statue marks the vicinity of a separate demonstration.",
+  "coordinates": "P3 · Windsor Great Park · [-0.609323, 51.445091] · George III statue, nearby landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "W1",
+  "sources": "media/windsor-073.jpg | https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=73",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 117336,
+  "resolution": "780 × 1253 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/windsor-073.jpg.webp",
+  "download_filename": "WEB-W1-PREVIEW-windsor-073.jpg.webp",
+  "sha256": "e89f470cd80aa64182bfbe93361083e2c6bc400c6157517167d3e96754f8ea75",
+  "record_file": "metadata/outputs/WEB-W1-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-W1-PREVIEW",
+  "source_records": [
+    {
+      "id": "W1",
+      "title": "A demonstration at Windsor",
+      "url": "https://tile.loc.gov/storage-services/public/gdcmassbookdig/briefnarrativeof01stab/briefnarrativeof01stab.pdf#page=73",
+      "credit": "London Daily News account in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed pp. 64–66, especially p. 65, final paragraph. PDF p. 73.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/W1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

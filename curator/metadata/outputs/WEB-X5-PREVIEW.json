@@ -1,0 +1,39 @@
+{
+  "id": "WEB-X5-PREVIEW",
+  "group": "Image previews",
+  "title": "Hussey’s Reaping Machine · preview",
+  "description": "Smaller web copy of X5. The source register retains the full exhibition image.",
+  "creator_roles": "Original illustrator unidentified. Reproduced in a volume edited by Follett Lamberton Greeno. · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Unknown. The linked record distinguishes the reproduction from the publication and does not establish the date of the original drawing. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "X5",
+  "sources": "media/reaper.webp | https://commons.wikimedia.org/wiki/File:Obed_Hussey_reaping_machine.jpg",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Commons · Public domain in the US",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 87434,
+  "resolution": "780 × 591 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/reaper.webp.webp",
+  "download_filename": "WEB-X5-PREVIEW-reaper.webp.webp",
+  "sha256": "499eda416f206d9f6eb492bbbe6199241ce12e7b99d4cb2947fdf5e227557ca7",
+  "record_file": "metadata/outputs/WEB-X5-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-X5-PREVIEW",
+  "source_records": [
+    {
+      "id": "X5",
+      "title": "Hussey’s Reaping Machine",
+      "url": "https://commons.wikimedia.org/wiki/File:Obed_Hussey_reaping_machine.jpg",
+      "credit": "Original illustrator unidentified. Reproduced in a volume edited by Follett Lamberton Greeno.",
+      "locator": "Commons, image description and source. Plate between pp. 12 and 13.",
+      "rights": "Commons · Public domain in the US",
+      "metadata": "metadata/records/X5.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -355,9 +355,9 @@ source(
   3,
   'A1',
   'Guide, music and films',
-  'Beyond the Medal · English curator edition',
+  'Beyond the Medal · English and Italian Curator edition',
   'Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.',
-  'Mira is a fictional present-day guide. Her voice is synthetic (Kokoro bf_emma). The project created the illustrated guide and desk with ImageGen. The animated portrait uses a WebGL relief with Rhubarb speech cues.',
+  'Mira is a fictional present-day guide. Her voice is synthetic (Kokoro bf_emma in English and if_sara in Italian). The project created the illustrated guide and desk with ImageGen. The animated portrait uses a WebGL relief with Rhubarb speech cues.',
   'The guide offers modern readings. The effects, music, stamps and highlighted words have no documentary status.',
   'Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.',
   'production.html',
@@ -509,7 +509,7 @@ const newCollection = [
     reading: 'The photograph shows the Sherfield Building across Queen’s Lawn at Imperial College London.',
     limit:
       'The Royal Commission lists this building as its contact address. The photograph cannot identify an archive room or document the 1851 exhibition.',
-    rights: '© Shadowssettle · Wikimedia Commons · CC BY-SA 4.0 · Original photograph, unchanged',
+    rights: '© Shadowssettle · Wikimedia Commons · CC BY-SA 4.0 · Downloadable original unchanged · preview resized',
     url: 'https://commons.wikimedia.org/wiki/File:Sherfield_Building_over_Queen%27s_Lawn_from_Imperial_College_Road.jpg',
     extra: [
       ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
@@ -526,7 +526,7 @@ const newCollection = [
     reading: 'The photograph shows the statue of George III on horseback above its stone base.',
     limit:
       'The newspaper places a demonstration behind the statue. This later photograph gives no record of the reaper’s path.',
-    rights: '© Colin Park · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged',
+    rights: '© Colin Park · Geograph Britain and Ireland · CC BY-SA 2.0 · Downloadable original unchanged · preview resized',
     url: 'https://commons.wikimedia.org/wiki/File:Copper_Horse_Statue,_King_George_III,_Windsor_Great_Park_-_geograph.org.uk_-_6429941.jpg',
     extra: [
       ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'],
@@ -543,7 +543,7 @@ const newCollection = [
     reading:
       'The plaque marks the south-east corner of the Crystal Palace in Hyde Park. Look for the red right angle.',
     limit: 'This modern memorial marks a corner. It cannot locate a machine inside the exhibition building.',
-    rights: '© David Hawgood · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged',
+    rights: '© David Hawgood · Geograph Britain and Ireland · CC BY-SA 2.0 · Downloadable original unchanged · preview resized',
     url: 'https://commons.wikimedia.org/wiki/File:Plaque_showing_S-E_corner_of_1851_Crystal_Palace_in_Hyde_Park_-_geograph.org.uk_-_2920156.jpg',
     extra: [
       ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'],

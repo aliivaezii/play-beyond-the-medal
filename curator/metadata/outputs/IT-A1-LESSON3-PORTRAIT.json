@@ -1,0 +1,57 @@
+{
+  "id": "IT-A1-LESSON3-PORTRAIT",
+  "group": "Films and captions",
+  "title": "Who called the reaper best? · portrait · Italian",
+  "description": "The press verdict and the jury criterion answer different questions.",
+  "creator_roles": "Beyond the Medal exhibition team · script and voice direction. Kokoro generated the voice. Individual script credits unknown. The team edited the pictures and soundtrack.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 J2 S3",
+  "sources": "media/lesson3-mobile.mp4 | production.html | it/voices.js | it/media/lesson3.vtt | https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md | https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e | media/exploration.mp3",
+  "paradata": "Kokoro if_sara at speed 1.01. FFmpeg atempo adjusted speech where needed. The team mixed exploration.mp3 under the narration and added Italian titles and open captions. AAC target 112 kb/s. FFmpeg encoded H.264 Main 3.1 at 24 fps with libx264, CRF 23, YUV 4:2:0 and fast start.",
+  "rights": "VSCO 2 Community Edition samples are CC0. The sample licence does not establish a licence for the mixed score. The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "Mira is a fictional guide with a synthetic voice. No live performance was recorded. Consent of people shown in historical material is unknown from the production notes. See individual source records.",
+  "file_format": "MP4 · H.264 video, AAC audio",
+  "size_bytes": 1864985,
+  "resolution": "540 × 960 px · 450 frames at 24 fps · 18.750 s of video",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/media/lesson3-mobile.mp4",
+  "download_filename": "IT-A1-LESSON3-PORTRAIT-lesson3-mobile.mp4",
+  "sha256": "124e9162d36dac56996555a11a143c86b7f865c3a5266746b8b8218d47591f79",
+  "record_file": "metadata/outputs/IT-A1-LESSON3-PORTRAIT.json",
+  "register_page": "metadata/production.html#IT-A1-LESSON3-PORTRAIT",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal / Oltre la medaglia · English and Italian Curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "J2",
+      "title": "A correspondent ranks the machines",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+      "credit": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 16, section introduced by the 21 August date, final paragraph above India Rubber Fabrics. PDF p. 22.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J2.json"
+    },
+    {
+      "id": "S3",
+      "title": "How the jury judged the reapers",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+      "credit": "Philip Pusey, Reports by the Juries (1852)",
+      "locator": "Class IX, p. 232, left column, from the first trial through the crop advice. Author on p. 225.",
+      "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+      "metadata": "metadata/records/S3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

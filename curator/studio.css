@@ -12,7 +12,7 @@
   flex-direction: column;
   background:
     radial-gradient(ellipse at 38% 36%, #2d4d40c9, #0d241fee 62%, #091d1bfa),
-    url(media/interior.jpg) center/cover;
+    url(small/interior.jpg.webp) center/cover;
   line-height: 1.45;
   scrollbar-color: #a88b58 #102b26;
   scrollbar-width: thin;

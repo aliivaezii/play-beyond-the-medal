@@ -9,11 +9,11 @@
   "use_and_edits": "Evidence gallery. Compare the 1845 drawing with V8.",
   "rights": "Public domain in the US · United States Patent Office via Google Patents · Full sheet rendered in greyscale",
   "source": "https://patentimages.storage.googleapis.com/0d/37/05/ec4e63ec4140fb/US3895.pdf",
-  "related_records": "Patent record https://patents.google.com/patent/US3895A/en",
+  "related_records": "Patent record https://patents.google.com/patent/US3895A/en | WebP preview · processing and credit metadata/production.html#WEB-V7-PREVIEW",
   "local_image": "media/mccormick-1845.png",
   "sha256_local_image": "e9ff4b5ed68a6d06701d975872bef4cc44b79a561a144d68fe0d61e5865a83ae",
   "object_date": "1845-01-31",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Named inventor. The United States Patent Office issued the patent.",
   "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
@@ -24,8 +24,8 @@
   "file_format": "PNG",
   "size_bytes": 249419,
   "resolution": "1856 × 2727 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. A separate WebP preview reduces transfer size. See WEB-V7-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "V5 V8 H1",
   "id_copy": "metadata/files/V7-mccormick-1845.png",
   "record_file": "metadata/records/V7.json",
@@ -35,6 +35,10 @@
     {
       "label": "Patent record",
       "url": "https://patents.google.com/patent/US3895A/en"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-V7-PREVIEW"
     }
   ],
   "asset_manifest": [],

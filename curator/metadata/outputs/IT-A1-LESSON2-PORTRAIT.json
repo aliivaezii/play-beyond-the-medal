@@ -1,0 +1,93 @@
+{
+  "id": "IT-A1-LESSON2-PORTRAIT",
+  "group": "Films and captions",
+  "title": "Reading a map selection · portrait · Italian",
+  "description": "A date filter and a missing position remove records for different reasons.",
+  "creator_roles": "Beyond the Medal exhibition team · script and voice direction. Kokoro generated the voice. Individual script credits unknown. The team edited the pictures and soundtrack.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 M1 M2 G3 J1 J2 S3",
+  "sources": "media/lesson2-mobile.mp4 | production.html | it/voices.js | it/media/lesson2.vtt | https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md | https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e | media/exploration.mp3",
+  "paradata": "Kokoro if_sara at speed 1.01. FFmpeg atempo adjusted speech where needed. The team mixed exploration.mp3 under the narration and added Italian titles and open captions. AAC target 112 kb/s. FFmpeg encoded H.264 Main 3.1 at 24 fps with libx264, CRF 23, YUV 4:2:0 and fast start.",
+  "rights": "VSCO 2 Community Edition samples are CC0. The sample licence does not establish a licence for the mixed score. The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms. Cartography by Beyond the Medal using OpenFreeMap and © OpenMapTiles. Data © OpenStreetMap contributors under ODbL 1.0.",
+  "consent": "Mira is a fictional guide with a synthetic voice. No live performance was recorded. Consent of people shown in historical material is unknown from the production notes. See individual source records.",
+  "file_format": "MP4 · H.264 video, AAC audio",
+  "size_bytes": 1659493,
+  "resolution": "540 × 960 px · 552 frames at 24 fps · 23.000 s of video",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/media/lesson2-mobile.mp4",
+  "download_filename": "IT-A1-LESSON2-PORTRAIT-lesson2-mobile.mp4",
+  "sha256": "8fedddd1f4b8ca169bd5fc146ab7743c7cdeae0521fa526160cee5a0f2963b6f",
+  "record_file": "metadata/outputs/IT-A1-LESSON2-PORTRAIT.json",
+  "register_page": "metadata/production.html#IT-A1-LESSON2-PORTRAIT",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal / Oltre la medaglia · English and Italian Curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "M1",
+      "title": "Modern basemaps",
+      "url": "https://www.openstreetmap.org/copyright",
+      "credit": "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors",
+      "locator": "Planet release 20261214_190122_pt, zooms 10, 13 and 14. See the GIS notes for extents and methods.",
+      "rights": "OpenStreetMap data under ODbL 1.0 · OpenMapTiles schema · Original display styling",
+      "metadata": "metadata/records/M1.json"
+    },
+    {
+      "id": "M2",
+      "title": "Reference systems and filtering",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorselection.html",
+      "credit": "QGIS documentation 3.44, qgis-js 4.4.0 and the GeoJSON standard",
+      "locator": "QGIS User Guide, Working with Projections and Vector selection, Select by expression. RFC 7946 §§3.1.1 and 4.",
+      "rights": "Technical documentation linked only.",
+      "metadata": "metadata/records/M2.json"
+    },
+    {
+      "id": "G3",
+      "title": "Tiptree Hall",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1224973",
+      "credit": "Historic England, National Heritage List for England",
+      "locator": "List entry 1224973, Location and Details. National Grid reference TL 89052 14776.",
+      "rights": "Contains public sector information licensed under the Open Government Licence v3.0. No map tiles copied.",
+      "metadata": "metadata/records/G3.json"
+    },
+    {
+      "id": "J1",
+      "title": "A juror visits Mechi’s farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+      "credit": "B. P. Johnson, letter of 29 July 1851, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 15, first paragraph of the letter. PDF p. 21.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J1.json"
+    },
+    {
+      "id": "J2",
+      "title": "A correspondent ranks the machines",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+      "credit": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 16, section introduced by the 21 August date, final paragraph above India Rubber Fabrics. PDF p. 22.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J2.json"
+    },
+    {
+      "id": "S3",
+      "title": "How the jury judged the reapers",
+      "url": "https://archive.org/details/reportsjurieson00grea/page/n363/mode/1up",
+      "credit": "Philip Pusey, Reports by the Juries (1852)",
+      "locator": "Class IX, p. 232, left column, from the first trial through the crop advice. Author on p. 225.",
+      "rights": "Smithsonian Libraries and Archives · Internet Archive · Public domain",
+      "metadata": "metadata/records/S3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -9,11 +9,11 @@
   "use_and_edits": "Evidence gallery. Original photograph and licence in the place record.",
   "rights": "© David Hawgood · Geograph Britain and Ireland · CC BY-SA 2.0 · Original photograph, unchanged",
   "source": "https://commons.wikimedia.org/wiki/File:Plaque_showing_S-E_corner_of_1851_Crystal_Palace_in_Hyde_Park_-_geograph.org.uk_-_2920156.jpg",
-  "related_records": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/ | Geograph record https://www.geograph.org.uk/photo/2920156 | Source image https://upload.wikimedia.org/wikipedia/commons/8/8f/Plaque_showing_S-E_corner_of_1851_Crystal_Palace_in_Hyde_Park_-_geograph.org.uk_-_2920156.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "related_records": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/ | Geograph record https://www.geograph.org.uk/photo/2920156 | Source image https://upload.wikimedia.org/wikipedia/commons/8/8f/Plaque_showing_S-E_corner_of_1851_Crystal_Palace_in_Hyde_Park_-_geograph.org.uk_-_2920156.jpg | Coordinates gis/places.geojson | Map methods gis/guide.html | WebP preview · processing and credit metadata/production.html#WEB-V4-PREVIEW",
   "local_image": "media/palace-plaque.jpg",
   "sha256_local_image": "5d398b800437a591ba6adfca6660db1037c05a2ad9969fb540ad8141af466588",
   "object_date": "2012-04-27",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Photographer credited by the source.",
   "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 2764835,
   "resolution": "3500 × 2712 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-V4-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "G1 G2 P0",
   "id_copy": "metadata/files/V4-palace-plaque.jpg",
   "record_file": "metadata/records/V4.json",
@@ -51,6 +51,10 @@
     {
       "label": "Map methods",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-V4-PREVIEW"
     }
   ],
   "asset_manifest": [],

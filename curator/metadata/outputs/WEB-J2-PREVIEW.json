@@ -1,0 +1,39 @@
+{
+  "id": "WEB-J2-PREVIEW",
+  "group": "Image previews",
+  "title": "A correspondent ranks the machines · preview",
+  "description": "Smaller web copy of J2. The source register retains the full exhibition image.",
+  "creator_roles": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852) · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Account under 21 August 1851, reprinted in 1852. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Pusey’s farm. Exact site unknown. The account gives no precise field (U1).",
+  "coordinates": "Unknown. See the unlocated records table.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "J2",
+  "sources": "media/rodgers16.jpg | https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 175186,
+  "resolution": "780 × 1318 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/rodgers16.jpg.webp",
+  "download_filename": "WEB-J2-PREVIEW-rodgers16.jpg.webp",
+  "sha256": "91670a95de77a3d824011daef6a2860be1f66da05e28e76da3208075889dd1f9",
+  "record_file": "metadata/outputs/WEB-J2-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-J2-PREVIEW",
+  "source_records": [
+    {
+      "id": "J2",
+      "title": "A correspondent ranks the machines",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=22",
+      "credit": "Albany Journal correspondent, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 16, section introduced by the 21 August date, final paragraph above India Rubber Fabrics. PDF p. 22.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

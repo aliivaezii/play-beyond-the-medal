@@ -1,0 +1,66 @@
+{
+  "id": "IT-A1-LESSON1-VTT",
+  "group": "Films and captions",
+  "title": "Which date belongs to the document? · captions · Italian",
+  "description": "Timed Italian text for the two film layouts. The date of a statement, its collection and its reprint refer to different events.",
+  "creator_roles": "Beyond the Medal exhibition team · Italian text and timing. Individual caption editor unknown.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 S5 D1 D2",
+  "sources": "media/lesson1.vtt | production.html | it/voices.js | it/media/lesson1.mp4 | it/media/lesson1-mobile.mp4",
+  "paradata": "The script was split into cues on the video timeline and exported as UTF-8 WebVTT. The films also carry visible captions.",
+  "rights": "The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "Mira is a fictional guide with a synthetic voice. No live performance was recorded.",
+  "file_format": "WebVTT",
+  "size_bytes": 380,
+  "resolution": "3 Italian cues · millisecond timestamps · last cue ends at 00:00:22.083",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/media/lesson1.vtt",
+  "download_filename": "IT-A1-LESSON1-VTT-lesson1.vtt",
+  "sha256": "5fa2076cc95cb92ce7e6a755211b47096f12e0aed50c8309e395ad0e9b59116c",
+  "record_file": "metadata/outputs/IT-A1-LESSON1-VTT.json",
+  "register_page": "metadata/production.html#IT-A1-LESSON1-VTT",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal / Oltre la medaglia · English and Italian Curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "S5",
+      "title": "Hussey’s account",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up",
+      "credit": "Obed Hussey in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed p. 48, opening and final paragraphs. Scan n55.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/S5.json"
+    },
+    {
+      "id": "D1",
+      "title": "Date of the statement",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n56/mode/1up",
+      "credit": "Obed Hussey in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed p. 49, closing lines, scan n56.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/D1.json"
+    },
+    {
+      "id": "D2",
+      "title": "Date of this edition",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up",
+      "credit": "A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Title leaf, lower imprint, scan n8.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/D2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

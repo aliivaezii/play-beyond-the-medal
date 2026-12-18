@@ -1,0 +1,39 @@
+{
+  "id": "WEB-D1-PREVIEW",
+  "group": "Image previews",
+  "title": "Date of the statement · preview",
+  "description": "Smaller web copy of D1. The source register retains the full exhibition image.",
+  "creator_roles": "Obed Hussey in A Brief Narrative, 1854 collection, reprinted in 1897 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Account dated 1852-01-01. Collection issued in 1854 and reprinted in 1897. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Baltimore, United States. The closing line gives no street location.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "D1",
+  "sources": "media/hussey-signature.webp | https://archive.org/details/briefnarrativeof01stab/page/n56/mode/1up",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 11240,
+  "resolution": "780 × 126 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/hussey-signature.webp.webp",
+  "download_filename": "WEB-D1-PREVIEW-hussey-signature.webp.webp",
+  "sha256": "b75749e5e9974b9daf283c2e1cdcec6483469a8a054f21e4cba0908af426dfc5",
+  "record_file": "metadata/outputs/WEB-D1-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-D1-PREVIEW",
+  "source_records": [
+    {
+      "id": "D1",
+      "title": "Date of the statement",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n56/mode/1up",
+      "credit": "Obed Hussey in A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Printed p. 49, closing lines, scan n56.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/D1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

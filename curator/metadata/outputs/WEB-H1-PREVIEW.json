@@ -1,0 +1,39 @@
+{
+  "id": "WEB-H1-PREVIEW",
+  "group": "Image previews",
+  "title": "Cyrus McCormick · preview",
+  "description": "Smaller web copy of H1. The source register retains the full exhibition image.",
+  "creator_roles": "George Smillie, engraver · Library of Congress · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Unknown. The cited records do not securely date this engraving. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "H1",
+  "sources": "media/mccormick.jpg | https://commons.wikimedia.org/wiki/File:Cyrus_McCormick_engraving.jpg",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Public domain in the US · Library of Congress image, rights cross-checked against Wikimedia Commons",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 77138,
+  "resolution": "518 × 640 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/mccormick.jpg.webp",
+  "download_filename": "WEB-H1-PREVIEW-mccormick.jpg.webp",
+  "sha256": "c8da08466915ecd07878ccb4178fb9709de3384497faf39a6e170ee155824691",
+  "record_file": "metadata/outputs/WEB-H1-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-H1-PREVIEW",
+  "source_records": [
+    {
+      "id": "H1",
+      "title": "Cyrus McCormick",
+      "url": "https://commons.wikimedia.org/wiki/File:Cyrus_McCormick_engraving.jpg",
+      "credit": "George Smillie, engraver · Library of Congress",
+      "locator": "LC-USZ62-27710, catalogue 2004672068, digital image cph.3a28500.",
+      "rights": "Public domain in the US · Library of Congress image, rights cross-checked against Wikimedia Commons",
+      "metadata": "metadata/records/H1.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

@@ -1472,7 +1472,7 @@ nav button:hover,
   background:
     linear-gradient(90deg, #061d1df0 0%, #102722ba 32%, #0d191754 67%),
     linear-gradient(0deg, #061817b0, transparent 56%),
-    url(media/interior.jpg) center 52% / cover;
+    url(small/interior.jpg.webp) center 52% / cover;
   animation: drift 20s infinite alternate ease-in-out;
 }
 .exhibitCopy {
@@ -2914,32 +2914,4 @@ dialog:has(.bigPlate) .inside {
   .filmTop {
     padding-inline: 9px;
   }
-}
-
-/* Editions on the public landing page. */
-.landing .editions {
-  position:absolute; z-index:4; top:max(calc(var(--edge) + 10px), env(safe-area-inset-top));
-  right:calc(var(--edge) + 14px); color:var(--ivory);
-  font:550 14px/1.2 DM, sans-serif; background:#0b211feb; padding:11px 16px;
-  min-height:42px; border:1px solid #edc68199; border-radius:24px;
-}
-.landing .editions:hover,.landing .editions:focus-visible { color:var(--gold); border-color:currentColor }
-#editions {
-  position:fixed; inset:0; margin:auto; max-width:calc(100vw - 32px);
-  width:540px; max-height:88dvh; height:fit-content; overflow:auto;
-  padding:clamp(22px,4vw,36px); color:var(--ivory); background:#102a26;
-  border:1px solid #edc68199; text-align:left; font:400 16px/1.45 DM,sans-serif;
-}
-#editions::backdrop {background:#071915ba}
-#editions h2,#editions h3 {font:400 28px/1.25 var(--serif); color:var(--gold); margin:0 40px 10px 0}
-#editions h3 {font-size:22px; margin:23px 0 7px}
-#editions p {margin:0 0 12px}
-#editions small {font-size:14px; color:var(--pale)}
-#editions form button {position:absolute; right:12px; top:12px; width:44px; height:44px; color:var(--ivory); font:400 28px Arial; background:none}
-#editions .edLang {display:flex; flex-wrap:wrap; column-gap:18px}
-#editions a {color:var(--pale); text-decoration:underline; text-underline-offset:4px;}
-#editions .edLang a {line-height:42px}
-#editions a:hover {color:white}
-@media (max-width:560px),(max-height:480px) {
-  .landing .editions {font-size:13px; padding:9px 13px; right:calc(var(--edge) + 8px); min-height:38px}
 }

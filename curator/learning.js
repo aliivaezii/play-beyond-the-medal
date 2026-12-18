@@ -128,11 +128,6 @@ function startLesson(i, solo = false) {
     state.pending = i;
     save();
   }
-  if (!solo && reduce.matches) {
-    lessonNow = i;
-    review(i);
-    return;
-  }
   movie(false, solo ? 0 : -1, i);
 }
 function review(i) {
@@ -145,7 +140,7 @@ function review(i) {
   const l = currentLesson(i),
     id = l.object;
   document.body.dataset.scene = 'review';
-  stage.innerHTML = `<section class="reflection${i === 1 ? ' fieldReview' : ''}"><div class="rArt" style="background-image:url('media/${records[id].img}')"></div>
+  stage.innerHTML = `<section class="reflection${i === 1 ? ' fieldReview' : ''}"><div class="rArt" style="background-image:url('small/${records[id].img}.webp')"></div>
  <div class="briefBar"><div>${palace}<span>Field note &nbsp; / &nbsp; ${numerals[i]}</span></div><div>${b('shelf:' + id, ic('eye') + ' Inspect', 'plain')}${b('againLesson', ic('play', 18) + ' Replay', 'plain')}${tool('expand', 'fullscreen', 'Toggle fullscreen')}</div></div>
  <div class="recall"><div class="over">${chapters[i]} &nbsp; / &nbsp; ${l.theme}</div><h2>${l.challenge}</h2>
  <div class="responses">${l.options.map((s, k) => b('answer:' + k, '<i>' + String.fromCharCode(65 + k) + '</i><span>' + s + '</span>' + ic('arrow'), 'reply')).join('')}</div>
@@ -197,7 +192,7 @@ function lessonRecord(n) {
   let l = currentLesson(n);
   panel(`<div class="over">Practice film &nbsp; / &nbsp; ${chapters[n]}</div><h2>${l.theme}</h2><p>${l.result}</p><p>${l.course}</p>
  ${[...new Set([...l.refs, ...evidenceAt[n + 1]])].map((k) => b('src:' + k, '<b>' + k + '</b><span>' + records[k].title + '</span>' + ic('arrow', 17), 'entry')).join('')}
- <div class="stack">${aLink('learning.html', 'Visitor guide and practice')}${aLink('media/lesson' + (n + 1) + '.mp4', 'Film file')}${aLink('media/lesson' + (n + 1) + '.vtt', 'Caption file')}</div>`);
+ <div class="stack">${aLink('learning.html', 'Visitor guide and practice')}${aLink(filmBase+'lesson' + (n + 1) + '.mp4', 'Film file')}${aLink(filmBase+'lesson' + (n + 1) + '.vtt', 'Caption file')}</div>`);
 }
 
 function queryLine() {
@@ -267,7 +262,7 @@ function portraits(ids) {
     .map((id) =>
       b(
         'shelf:' + id,
-        `<img src="media/${records[id].img}" alt=""><span>${{ H1: 'McCormick', H2: 'Hussey', H3: 'Pusey', H4: 'Mechi', H5: 'Johnson’s letter', V1: 'Tiptree Hall', V5: 'McCormick', X5: 'Hussey', D2: 'The imprint', S3: 'Jury report' }[id] || titleOf(id)}</span>`,
+        `<img src="small/${records[id].img}.webp" alt=""><span>${{ H1: 'McCormick', H2: 'Hussey', H3: 'Pusey', H4: 'Mechi', H5: 'Johnson’s letter', V1: 'Tiptree Hall', V5: 'McCormick', X5: 'Hussey', D2: 'The imprint', S3: 'Jury report' }[id] || titleOf(id)}</span>`,
         'likeness',
         'aria-label="Inspect ' + clean(titleOf(id)) + '"',
       ),

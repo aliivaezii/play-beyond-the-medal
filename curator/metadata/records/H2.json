@@ -9,11 +9,11 @@
   "use_and_edits": "People gallery. Historical portrait. This detail comes from a later edition. The date of the sitting is unknown.",
   "rights": "Public domain in the US · Library of Congress via Internet Archive",
   "source": "https://archive.org/details/briefnarrativeof01stab/page/n5/mode/1up",
-  "related_records": "Reprint year https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up | Hussey’s account https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up | Library record https://www.loc.gov/item/45052393/",
+  "related_records": "Reprint year https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up | Hussey’s account https://archive.org/details/briefnarrativeof01stab/page/n55/mode/1up | Library record https://www.loc.gov/item/45052393/ | WebP preview · processing and credit metadata/production.html#WEB-H2-PREVIEW",
   "local_image": "media/hussey.jpg",
   "sha256_local_image": "dfae3e62702e846acef66952593149bcbe8c65082b262499b63001d51c40190d",
   "object_date": "1897 printed reproduction. Sitting date unknown because the frontispiece does not supply one.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Artist unknown. The Library of Congress supplied the volume.",
   "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 132430,
   "resolution": "682 × 793 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the portrait manifest. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-H2-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "D2 S5 H1",
   "id_copy": "metadata/files/H2-hussey.jpg",
   "record_file": "metadata/records/H2.json",
@@ -43,6 +43,10 @@
     {
       "label": "Library record",
       "url": "https://www.loc.gov/item/45052393/"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-H2-PREVIEW"
     }
   ],
   "asset_manifest": [],

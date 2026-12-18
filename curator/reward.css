@@ -19,7 +19,7 @@
   background:
     linear-gradient(90deg, #041613eb 0%, #061f1ae3 34%, #06161370 72%, #061410b8),
     linear-gradient(0deg, #061812e6, #09211da8 33%, #10211d80 78%, #031510af),
-    url(media/interior.jpg) center 44% / cover;
+    url(small/interior.jpg.webp) center 44% / cover;
 }
 .sealCurtain::after {
   content: '';

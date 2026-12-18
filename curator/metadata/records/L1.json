@@ -9,11 +9,11 @@
   "use_and_edits": "Course and design rationale. See learning.html for page locators.",
   "rights": "Lecture sources cited by page. No slides reproduced.",
   "source": "learning.html",
-  "related_records": "Visitor guide learning.html | QGIS practice gis/guide.html",
+  "related_records": "Visitor guide learning.html | QGIS practice gis/guide.html | Guida alla visita · italiano guida.html",
   "local_image": "Not applicable. This reference has no individual source image.",
   "sha256_local_image": "Not applicable. This reference has no individual source image.",
   "object_date": "2026 course. Minimum metadata lecture given 2026-11-25.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Course lecturers supplied the teaching material. The exhibition team designed the activities.",
   "place": "No geographic feature. This record describes a teaching or production method.",
@@ -24,7 +24,7 @@
   "file_format": "Reference only. External files are not bundled.",
   "size_bytes": "Not applicable. No local source binary.",
   "resolution": "Not applicable. No local source binary.",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
   "file_history": "Register entry and links. Source publication details appear in the locator.",
   "related_ids": "S3 J2 D1 S9 M2",
   "id_copy": "Not applicable. This reference has no individual source image.",
@@ -39,6 +39,10 @@
     {
       "label": "QGIS practice",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "Guida alla visita · italiano",
+      "url": "guida.html"
     }
   ],
   "asset_manifest": [],

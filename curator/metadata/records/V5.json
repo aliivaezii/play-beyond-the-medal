@@ -9,11 +9,11 @@
   "use_and_edits": "Evidence gallery. Opening assignment. Later reproduction of a pre-trial design.",
   "rights": "Wikimedia Commons · Public domain in the US",
   "source": "https://commons.wikimedia.org/wiki/File:McCormick_Reaper,_1845.jpg",
-  "related_records": "Iles, p. 300 https://books.google.com/books?id=UV0oAAAAYAAJ&pg=PA300 | Source image https://upload.wikimedia.org/wikipedia/commons/0/0e/McCormick_Reaper%2C_1845.jpg",
+  "related_records": "Iles, p. 300 https://books.google.com/books?id=UV0oAAAAYAAJ&pg=PA300 | Source image https://upload.wikimedia.org/wikipedia/commons/0/0e/McCormick_Reaper%2C_1845.jpg | WebP preview · processing and credit metadata/production.html#WEB-V5-PREVIEW",
   "local_image": "media/mccormick-reaper.jpg",
   "sha256_local_image": "9442cdba5a05e775686aea90297e866c14a33c2cd6cf5f2562be68aae77c1757",
   "object_date": "1845 design reproduced in 1912.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Inventor and later reproducing author.",
   "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 353673,
   "resolution": "1778 × 898 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Also verified against the source-preparation file. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-V5-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "V7 X5 H1",
   "id_copy": "metadata/files/V5-mccormick-reaper.jpg",
   "record_file": "metadata/records/V5.json",
@@ -39,6 +39,10 @@
     {
       "label": "Source image",
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/McCormick_Reaper%2C_1845.jpg"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-V5-PREVIEW"
     }
   ],
   "asset_manifest": [],

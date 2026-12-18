@@ -1,0 +1,39 @@
+{
+  "id": "WEB-V8-PREVIEW",
+  "group": "Image previews",
+  "title": "Hussey’s 1833 patent · preview",
+  "description": "Smaller web copy of V8. The source register retains the full exhibition image.",
+  "creator_roles": "Obed Hussey, 31 December 1833 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1833-12-31 · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "V8",
+  "sources": "media/hussey-1833.png | https://patentimages.storage.googleapis.com/54/76/d0/c1713b6c04152d/USX7928.pdf",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Public domain in the US · United States Patent Office via Google Patents · Full sheet rendered in greyscale",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 29660,
+  "resolution": "780 × 1147 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/hussey-1833.png.webp",
+  "download_filename": "WEB-V8-PREVIEW-hussey-1833.png.webp",
+  "sha256": "4dde21ca6193d7305d45f5c6f4194955d2eef0a8513a38d98f8044e958f2f2f6",
+  "record_file": "metadata/outputs/WEB-V8-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-V8-PREVIEW",
+  "source_records": [
+    {
+      "id": "V8",
+      "title": "Hussey’s 1833 patent",
+      "url": "https://patentimages.storage.googleapis.com/54/76/d0/c1713b6c04152d/USX7928.pdf",
+      "credit": "Obed Hussey, 31 December 1833",
+      "locator": "United States Patent Office, patent 7928X. PDF p. 1, drawing sheet. Specification begins on p. 2.",
+      "rights": "Public domain in the US · United States Patent Office via Google Patents · Full sheet rendered in greyscale",
+      "metadata": "metadata/records/V8.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

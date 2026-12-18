@@ -1,0 +1,39 @@
+{
+  "id": "WEB-V5-PREVIEW",
+  "group": "Image previews",
+  "title": "McCormick Reaper, 1845 · preview",
+  "description": "Smaller web copy of V5. The source register retains the full exhibition image.",
+  "creator_roles": "Cyrus Hall McCormick, patent drawing reproduced by George Iles · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1845 design reproduced in 1912. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The object describes a machine and supplies no verified trial position.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "V5",
+  "sources": "media/mccormick-reaper.jpg | https://commons.wikimedia.org/wiki/File:McCormick_Reaper,_1845.jpg",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Wikimedia Commons · Public domain in the US",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 23192,
+  "resolution": "780 × 394 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/mccormick-reaper.jpg.webp",
+  "download_filename": "WEB-V5-PREVIEW-mccormick-reaper.jpg.webp",
+  "sha256": "c7c0df5ce53009d8a11b6032e9f0b51a1b091e91bf2b17070a92a1e3037e4563",
+  "record_file": "metadata/outputs/WEB-V5-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-V5-PREVIEW",
+  "source_records": [
+    {
+      "id": "V5",
+      "title": "McCormick Reaper, 1845",
+      "url": "https://commons.wikimedia.org/wiki/File:McCormick_Reaper,_1845.jpg",
+      "credit": "Cyrus Hall McCormick, patent drawing reproduced by George Iles",
+      "locator": "Leading American Inventors (1912), p. 300, as identified in the Commons summary.",
+      "rights": "Wikimedia Commons · Public domain in the US",
+      "metadata": "metadata/records/V5.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

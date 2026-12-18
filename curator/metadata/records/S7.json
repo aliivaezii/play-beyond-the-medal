@@ -9,11 +9,11 @@
   "use_and_edits": "Supplementary exterior photograph. Available through the catalogue.",
   "rights": "Wikimedia Commons via Bonhams · Public domain in the US",
   "source": "https://commons.wikimedia.org/wiki/File:Great_Exhibition,_NW_corner_of_building,_HF_Talbot,_1851.jpg",
-  "related_records": "Royal Collection https://albert.rct.uk/collections/photographs-collection/exhibitions-and-records-of-works-of-art/crystal-palace-during-the-great-exhibition-1851-view-of-north-west-corner-of-the-building | The Met’s attribution https://www.metmuseum.org/art/collection/search/263302 | Coordinates gis/places.geojson | Map methods gis/guide.html",
+  "related_records": "Royal Collection https://albert.rct.uk/collections/photographs-collection/exhibitions-and-records-of-works-of-art/crystal-palace-during-the-great-exhibition-1851-view-of-north-west-corner-of-the-building | The Met’s attribution https://www.metmuseum.org/art/collection/search/263302 | Coordinates gis/places.geojson | Map methods gis/guide.html | WebP preview · processing and credit metadata/production.html#WEB-S7-PREVIEW",
   "local_image": "media/palace-1851.jpg",
   "sha256_local_image": "341eb9329c283458463a4fc38940d4077f02137b9bc99f411d07d1b58abfe94c",
   "object_date": "Photograph from 1851, reproduced in the 1852 reports.",
-  "record_date": "2026-12-17",
+  "record_date": "2026-12-18",
   "record_editor": "Beyond the Medal · exhibition team",
   "creator_roles": "Photographer unknown here because the catalogue attributions differ.",
   "place": "Hyde Park, London, England. The map uses the south-east corner plaque as a landmark.",
@@ -24,8 +24,8 @@
   "file_format": "JPEG",
   "size_bytes": 322465,
   "resolution": "2532 × 1770 px",
-  "version": "Curator EN · Public revision 3 · 2026-12-17",
-  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log.",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "file_history": "The ID-labelled download is byte-identical to the exhibition file. SHA-256 matches the preceding Gallery edition. Original capture settings unknown. The project lacks a verified capture log. A separate WebP preview reduces transfer size. See WEB-S7-PREVIEW for its dimensions, edits and credit.",
   "related_ids": "P0 S8 G1",
   "id_copy": "metadata/files/S7-palace-1851.jpg",
   "record_file": "metadata/records/S7.json",
@@ -47,6 +47,10 @@
     {
       "label": "Map methods",
       "url": "gis/guide.html"
+    },
+    {
+      "label": "WebP preview · processing and credit",
+      "url": "metadata/production.html#WEB-S7-PREVIEW"
     }
   ],
   "asset_manifest": [],

@@ -1,0 +1,48 @@
+{
+  "id": "IT-A1-LESSON4-WIDE",
+  "group": "Films and captions",
+  "title": "People beyond the crop · landscape · Italian",
+  "description": "An editorial crop changes the visibility of people in a later harvest photograph.",
+  "creator_roles": "Beyond the Medal exhibition team · script and voice direction. Kokoro generated the voice. Individual script credits unknown. The team edited the pictures and soundtrack.",
+  "object_date": "2026-12-18 · English and Italian web edition.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Digital production. No surveyed location belongs to this file.",
+  "coordinates": "Not applicable. No coordinate geometry.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "A1 S9",
+  "sources": "media/lesson4.mp4 | production.html | it/voices.js | it/media/lesson4.vtt | https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md | https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e | media/exploration.mp3",
+  "paradata": "Kokoro if_sara at speed 1.01. FFmpeg atempo adjusted speech where needed. The team mixed exploration.mp3 under the narration and added Italian titles and open captions. AAC target 112 kb/s. FFmpeg encoded H.264 Main 3.1 at 24 fps with libx264, CRF 23, YUV 4:2:0 and fast start.",
+  "rights": "VSCO 2 Community Edition samples are CC0. The sample licence does not establish a licence for the mixed score. The exhibition supplies no general reuse licence for original project work. Refer to the linked records for third-party terms.",
+  "consent": "Mira is a fictional guide with a synthetic voice. No live performance was recorded. Consent of people shown in historical material is unknown from the production notes. See individual source records.",
+  "file_format": "MP4 · H.264 video, AAC audio",
+  "size_bytes": 1909151,
+  "resolution": "1152 × 648 px · 486 frames at 24 fps · 20.250 s of video",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "it/media/lesson4.mp4",
+  "download_filename": "IT-A1-LESSON4-WIDE-lesson4.mp4",
+  "sha256": "0d0ddc34fadd2a8d1e227225d4b62df60aa004dcde1cb95facca14ec7d6099d4",
+  "record_file": "metadata/outputs/IT-A1-LESSON4-WIDE.json",
+  "register_page": "metadata/production.html#IT-A1-LESSON4-WIDE",
+  "source_records": [
+    {
+      "id": "A1",
+      "title": "Guide, music and films",
+      "url": "production.html",
+      "credit": "Beyond the Medal / Oltre la medaglia · English and Italian Curator edition",
+      "locator": "Opening assignment, V5, J2 and I1. Historical film, P0, I1, X5, J1, S3, J2, D1, D2, S8, M1 and S9. The closing film covers source comparison, metadata, paradata, mapping, interaction design and tests. See the scene guide for all sources and exact timings.",
+      "rights": "Original score using VSCO 2 Community Edition samples, CC0. Gloock and DM Sans, SIL Open Font Licence.",
+      "metadata": "metadata/records/A1.json"
+    },
+    {
+      "id": "S9",
+      "title": "Following the reaper",
+      "url": "https://commons.wikimedia.org/wiki/File:Following_the_reaper_YORYM-S79.jpg",
+      "credit": "Sydney Harold Smith or collaborators, 1900–1912",
+      "locator": "Yorkshire Museum, YORYM S79. York Museums Trust contribution, Description, Date, Accession number and Permission.",
+      "rights": "York Museums Trust · Public Domain Mark 1.0",
+      "metadata": "metadata/records/S9.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

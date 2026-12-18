@@ -1,0 +1,48 @@
+{
+  "id": "WEB-J1-H5-PREVIEW",
+  "group": "Image previews",
+  "title": "A juror visits Mechi’s farm · preview",
+  "description": "Smaller web copy of J1 H5. The source register retains the full exhibition image.",
+  "creator_roles": "B. P. Johnson, letter of 29 July 1851, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852) · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "Letter dated 1851-07-29. Reprinted in 1852. The visit was on 1851-07-24. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "Tiptree Hall, Essex, England. The point identifies the hall. The cutting strip remains unknown. Johnson wrote from London.",
+  "coordinates": "P2 · Tiptree Hall · [0.740371, 51.799666] · Listed hall, farm landmark",
+  "coordinate_reference_system": "WGS 84 · EPSG:4326 · [longitude, latitude] in degrees.",
+  "source_ids": "J1 H5",
+  "sources": "media/rodgers15.jpg | https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 212648,
+  "resolution": "780 × 1318 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/rodgers15.jpg.webp",
+  "download_filename": "WEB-J1-H5-PREVIEW-rodgers15.jpg.webp",
+  "sha256": "5051a28a396ea452b044a3339676f92079d1592d9ade4aa9ffeeb01964f1307f",
+  "record_file": "metadata/outputs/WEB-J1-H5-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-J1-H5-PREVIEW",
+  "source_records": [
+    {
+      "id": "J1",
+      "title": "A juror visits Mechi’s farm",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+      "credit": "B. P. Johnson, letter of 29 July 1851, reprinted in Charles T. Rodgers, American Superiority at the World’s Fair (1852)",
+      "locator": "Printed p. 15, first paragraph of the letter. PDF p. 21.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/J1.json"
+    },
+    {
+      "id": "H5",
+      "title": "Benjamin P. Johnson’s letter",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/American_superiority_at_the_World%27s_fair_%28IA_americansuperior00rodg%29.pdf#page=21",
+      "credit": "B. P. Johnson, London, 29 July 1851 · Reprinted by Charles T. Rodgers in 1852",
+      "locator": "American Superiority at the World’s Fair, p. 15, introduction and first paragraph. M. R. Patrick’s memorial, pp. 73, 83–84, confirms his identity.",
+      "rights": "Library of Congress · LCCN 05024733 · Public domain in the US",
+      "metadata": "metadata/records/H5.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

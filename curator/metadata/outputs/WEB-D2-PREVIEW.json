@@ -1,0 +1,39 @@
+{
+  "id": "WEB-D2-PREVIEW",
+  "group": "Image previews",
+  "title": "Date of this edition · preview",
+  "description": "Smaller web copy of D2. The source register retains the full exhibition image.",
+  "creator_roles": "A Brief Narrative, 1854 collection, reprinted in 1897 · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1854 collection. The scanned copy is the 1897 reprint. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. This detail records publication history.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "D2",
+  "sources": "media/hussey-reprint.webp | https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Library of Congress · LCCN 45052393 · Public domain",
+  "consent": "No individual participant data collected for this reference.",
+  "file_format": "WEBP",
+  "size_bytes": 12742,
+  "resolution": "780 × 431 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/hussey-reprint.webp.webp",
+  "download_filename": "WEB-D2-PREVIEW-hussey-reprint.webp.webp",
+  "sha256": "f62c1d8003ac038d28c105d42be53fc5adbfaf0f1a048b7700f1943a4f018a44",
+  "record_file": "metadata/outputs/WEB-D2-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-D2-PREVIEW",
+  "source_records": [
+    {
+      "id": "D2",
+      "title": "Date of this edition",
+      "url": "https://archive.org/details/briefnarrativeof01stab/page/n8/mode/1up",
+      "credit": "A Brief Narrative, 1854 collection, reprinted in 1897",
+      "locator": "Title leaf, lower imprint, scan n8.",
+      "rights": "Library of Congress · LCCN 45052393 · Public domain",
+      "metadata": "metadata/records/D2.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}

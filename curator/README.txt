@@ -1,15 +1,19 @@
 BEYOND THE MEDAL
-London 1851 · English Curator edition · Public revision 3 · 17 December 2026
+London 1851 · Curator edition · English and Italian · Public revision 4 · 18 December 2026
 
 Did winning the medal mean this machine was the best? Investigate the records and make a museum label that another visitor can check.
 
 PLAY IN YOUR BROWSER
-Open index.html. No account or desktop installation is required. Start with the guided visit or use index.html#qgis for free map practice. An internet connection is needed for the exhibition files and external references.
+Open the hosted index.html. Choose English or Italiano at the top. Each language keeps its own progress. Choose Films to play any of the seven films. You can pause, read the illustrated text or reopen the film at the same passage. Use Retry film or Open MP4 if your browser cannot play it inline.
+
+Per giocare in italiano, scegli Italiano in alto o apri index.html?lang=it. Scegli Film per vedere uno dei sette video. In pausa, scegli Leggi la storia per sfogliare il testo illustrato. Puoi tornare al film dallo stesso passaggio. Per le istruzioni complete, apri guida.html.
+
+No account or desktop installation is required. Start with the guided visit or use index.html#qgis for free map practice. An internet connection is needed for the exhibition files and external references.
 
 The QGIS lab runs on your device. For the live engine, use a recent desktop Chrome or Edge. Check the badge in the lab. QGIS Core 4.4.0 identifies the live engine. Browser preview uses JavaScript to filter the same records. The guided investigation is available in both modes. See qgis/README.txt for browser requirements and licences.
 
 YOUR INVESTIGATION
-Choose Start. The film explains the history and your assignment. Select Your assignment to jump to the briefing. Make a prediction, expand the route instructions, then choose Enter the archive. Each of the first four investigations ends with a short film and a question. You can try again. With reduced motion enabled, choose Replay at the question to see the lesson.
+Choose Start. The film explains the history and your assignment. Select Your assignment to jump to the briefing. Make a prediction, expand the route instructions, then choose Enter the archive. Each of the first four investigations ends with a short film and a question. You can try again. With reduced motion enabled, press Play film to start the lesson.
 
 I. Archive. Match printed years, examine Hussey’s explanation and choose a passage for display.
 II. Field trials. On the map, choose Start guided QGIS or Resume guided QGIS.
@@ -32,6 +36,7 @@ Press F for fullscreen or M for mute when the stage has focus. Tap Mira to repla
 Progress and notes are stored in the browser when permitted. Use the same browser and address to continue. The game stores your writing on this device when browser storage is enabled. Export your work before restarting or changing devices. Review free text for identifying details before sharing it. The wording prompts cover a few common errors. A human reader must assess the argument. Use a fresh browser session for each new visitor.
 
 VISITOR RESOURCES
+guida.html presenta le cinque sale e i film in italiano.
 learning.html introduces the five rooms and practice films.
 production.html gives scene timings, production methods and credits.
 gis/guide.html covers map practice and the optional desktop project.

@@ -1,0 +1,39 @@
+{
+  "id": "WEB-H3-PREVIEW",
+  "group": "Image previews",
+  "title": "Philip Pusey · preview",
+  "description": "Smaller web copy of H3. The source register retains the full exhibition image.",
+  "creator_roles": "After a crayon drawing by George Richmond · Wellcome Collection · Source. Beyond the Medal exhibition team · WebP conversion.",
+  "object_date": "1900 biography. Original sitting date unknown from this plate. · WebP access copy 2026-12-18.",
+  "record_date": "2026-12-18",
+  "record_editor": "Beyond the Medal exhibition team · production catalogue",
+  "place": "No mapped site. The portrait does not locate a trial or establish attendance.",
+  "coordinates": "Not applicable. This item has no mapped point.",
+  "coordinate_reference_system": "Not applicable. No coordinate geometry.",
+  "source_ids": "H3",
+  "sources": "media/pusey.jpg | https://wellcomecollection.org/works/bg9f3tp4",
+  "paradata": "Converted the full image with cwebp at quality 80. The width is capped at 780 pixels. The aspect ratio is preserved.",
+  "rights": "Wellcome Collection · Public Domain Mark 1.0",
+  "consent": "Individual consent unknown. The collection record supplies reuse terms for the image, without individual consent documentation in the project notes.",
+  "file_format": "WEBP",
+  "size_bytes": 105408,
+  "resolution": "673 × 767 px",
+  "version": "Curator EN/IT · Public revision 4 · 2026-12-18",
+  "runtime_file": "small/pusey.jpg.webp",
+  "download_filename": "WEB-H3-PREVIEW-pusey.jpg.webp",
+  "sha256": "9e648fd828bde18a99eb76699d22847669f2ee18e2d5dd5f2df8aac6d45a32fe",
+  "record_file": "metadata/outputs/WEB-H3-PREVIEW.json",
+  "register_page": "metadata/production.html#WEB-H3-PREVIEW",
+  "source_records": [
+    {
+      "id": "H3",
+      "title": "Philip Pusey",
+      "url": "https://wellcomecollection.org/works/bg9f3tp4",
+      "credit": "After a crayon drawing by George Richmond · Wellcome Collection",
+      "locator": "Sir Ernest Clarke, Philip Pusey (1900), frontispiece, canvas 2, b30474826. The credit appears beneath the drawing.",
+      "rights": "Wellcome Collection · Public Domain Mark 1.0",
+      "metadata": "metadata/records/H3.json"
+    }
+  ],
+  "paths": "All project paths start beside the exhibition index.html. The proposed filename adds an ID. Some browsers retain the runtime filename."
+}
